@@ -1,56 +1,72 @@
-# Welcome to your Expo app 👋
+# Lexio
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Türkçe konuşanlar için görsel odaklı İngilizce kelime öğrenme uygulaması. Her kelime tam ekran bir kart: bir fotoğraf, kelimenin kendisi, Türkçe karşılığı, telaffuzu ve kullanımını gösteren bir örnek cümle. Altta sessizce çalışan bir aralıklı tekrar motoru hangi kelimenin ne zaman geri geleceğine karar verir.
 
-## Get started
+> Durum: **geliştirme aşamasında.** 20 adımlık yol haritasının 1. adımı tamamlandı (proje iskeleti). Henüz özellik kodu yok.
 
-1. Install dependencies
+## Ürün
 
-   ```bash
-   npm install
-   ```
+- **Kelime destesi** — kartları kaydırarak cevapla: sağa "biliyorum", sola "bilmiyorum".
+- **Aralıklı tekrar** — yanlış bilinen kelimeler artan aralıklarla geri döner (1, 2, 4, 8, 16, 35, 90 gün).
+- **AI hikâye üreteci** — zorlandığın kelimelerden doğal, seviyene uygun kısa hikâyeler. Vurgulanan kelimelere dokunarak anlamını gör.
+- **Günlük hedef ve seri** — abartılı oyunlaştırma yok; üç dürüst sayı: öğrenilen kelime, seri, seviye ilerlemesi.
 
-2. Start the app
+Tam ürün konsepti, mimari, veritabanı şeması ve yol haritası: [`docs/lexio-plan.html`](docs/lexio-plan.html)
 
-   ```bash
-   npx expo start
-   ```
+## Teknoloji
 
-In the output, you'll find options to open the app in a
+| Katman | Seçim |
+| --- | --- |
+| Uygulama | Expo SDK 57, React Native 0.86, React 19, TypeScript (strict) |
+| Navigasyon | Expo Router (dosya tabanlı, tipli rotalar) |
+| Animasyon | Reanimated 4 + Gesture Handler (kaydırma tamamen UI thread'de) |
+| Yerel veri | expo-sqlite + Drizzle — kelime korpusu ve tüm ilerleme cihazda |
+| Durum | Zustand (oturum) + TanStack Query (yalnızca uzak veri) |
+| Backend | Supabase — Postgres + RLS, Auth, Storage, Edge Functions |
+| AI | Claude (`claude-opus-5`), yalnızca Edge Functions üzerinden |
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+Mimarinin temel fikri: **içerik düzlemi ile kullanıcı düzlemini ayırmak.** Tanımlar, çeviriler, görseller ve sesler bir kez, çevrimdışı bir toplu iş hattında üretilir ve uygulamaya salt-okunur bir SQLite dosyası olarak gömülür. Çalışan uygulama kelime başına içerik veya görsel üretmez — bu yüzden hem çevrimdışı çalışır hem de maliyeti kullanıcı sayısıyla artmaz.
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Kurulum
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Şu anki bağımlılıklar Expo Go ile uyumlu. 6. adımdan (expo-sqlite) sonra development build gerekir:
 
-### Other setup steps
+```bash
+npx eas init
+npx eas build --profile development --platform android
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Komutlar
 
-## Learn more
+| Komut | Ne yapar |
+| --- | --- |
+| `npm start` | Metro geliştirme sunucusu |
+| `npm run typecheck` | `tsc --noEmit` |
+| `npm run lint` | `expo lint` |
+| `npm run doctor` | `expo-doctor` — bağımlılık ve config denetimi |
 
-To learn more about developing your project with Expo, look at the following resources:
+## Yapı
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```
+src/
+├─ app/              expo-router rotaları — yalnızca yönlendirme
+│  ├─ (onboarding)/  welcome · level · goals · auth
+│  ├─ (tabs)/        ana sayfa · öğren · hikâyeler · profil
+│  ├─ word/[id]      story/[id]      review
+│  └─ saved · categories · stats · settings
+├─ components/ui/    tasarım sistemi ilkelleri
+├─ theme/            renk, boşluk ve yarıçap token'ları
+└─ hooks/
+```
 
-## Join the community
+Adlandırma: rotalar küçük harf (birer URL oldukları için), bileşenler PascalCase. İş mantığı `app/` içine girmez — böylece navigasyon yapısı mantığa dokunmadan değiştirilebilir.
 
-Join our community of developers creating universal apps.
+## Notlar
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- `com.lexio.app` paket kimliği geçicidir; mağaza gönderiminden önce kesinleştirilmeli.
+- Gizli anahtarlar yalnızca Supabase Edge Function secrets içinde tutulur. `EXPO_PUBLIC_*` ile başlayan her değişken JS paketine gömülür ve herkes tarafından okunabilir.
