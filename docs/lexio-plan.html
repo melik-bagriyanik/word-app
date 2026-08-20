@@ -1,0 +1,1381 @@
+<title>Lexio Build Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+  :root{
+    --ground:#F6F7F5; --surface:#FFFFFF; --surface-2:#EDEFEA; --line:#DCE1D9;
+    --ink:#16201C; --ink-2:#4C5B54; --ink-3:#78867E;
+    --accent:#0E6A55; --accent-soft:#E2EFE9; --accent-line:#B6D6C8;
+    --amber:#8A5A00; --amber-soft:#F6EEDC;
+    --rose:#A02F45; --rose-soft:#F7E5E8;
+    --indigo:#2E5486; --indigo-soft:#E5EBF4;
+    --plum:#6A3A76; --plum-soft:#F0E6F3;
+    --shadow:0 1px 2px rgba(22,32,28,.05), 0 8px 24px -12px rgba(22,32,28,.14);
+    --measure:70ch;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ground:#0D1311; --surface:#141C19; --surface-2:#1B2521; --line:#27332E;
+      --ink:#E9EEEB; --ink-2:#A7B4AD; --ink-3:#7C8A83;
+      --accent:#4FD3A8; --accent-soft:#12261F; --accent-line:#1E4235;
+      --amber:#D9A544; --amber-soft:#241C0E;
+      --rose:#E88097; --rose-soft:#2A1418;
+      --indigo:#8CB0E0; --indigo-soft:#121C29;
+      --plum:#C295D0; --plum-soft:#1F1524;
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#0D1311; --surface:#141C19; --surface-2:#1B2521; --line:#27332E;
+    --ink:#E9EEEB; --ink-2:#A7B4AD; --ink-3:#7C8A83;
+    --accent:#4FD3A8; --accent-soft:#12261F; --accent-line:#1E4235;
+    --amber:#D9A544; --amber-soft:#241C0E;
+    --rose:#E88097; --rose-soft:#2A1418;
+    --indigo:#8CB0E0; --indigo-soft:#121C29;
+    --plum:#C295D0; --plum-soft:#1F1524;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+  }
+
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--ground); color:var(--ink);
+    font-family:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+    font-size:16.5px; line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{display:block; max-width:1180px; margin:0 auto; padding:0 24px 120px}
+  @media (min-width:1080px){
+    .wrap{display:grid; grid-template-columns:212px minmax(0,1fr); gap:56px; align-items:start; padding:0 32px 140px}
+  }
+
+  .masthead{grid-column:1/-1; padding:72px 0 40px; border-bottom:1px solid var(--line); margin-bottom:48px}
+  .kicker{
+    font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:11.5px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--accent); margin:0 0 20px;
+  }
+  h1{
+    font-family:Literata,Georgia,serif; font-weight:700; font-size:clamp(40px,6.4vw,68px);
+    line-height:1.03; letter-spacing:-.022em; margin:0 0 20px; text-wrap:balance; max-width:24ch;
+  }
+  .standfirst{font-size:19px; line-height:1.55; color:var(--ink-2); max-width:60ch; margin:0 0 28px}
+  .meta{display:flex; flex-wrap:wrap; gap:8px}
+  .pill{
+    font-family:"IBM Plex Mono",monospace; font-size:11.5px; letter-spacing:.04em;
+    border:1px solid var(--line); border-radius:100px; padding:4px 11px; color:var(--ink-2);
+    background:var(--surface);
+  }
+  .pill.on{border-color:var(--accent-line); background:var(--accent-soft); color:var(--accent)}
+
+  nav.toc{display:none}
+  @media (min-width:1080px){
+    nav.toc{display:block; position:sticky; top:28px}
+    nav.toc p{
+      font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.14em;
+      text-transform:uppercase; color:var(--ink-3); margin:0 0 14px;
+    }
+    nav.toc ol{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:1px}
+    nav.toc a{
+      display:grid; grid-template-columns:26px 1fr; gap:4px; text-decoration:none;
+      color:var(--ink-2); font-size:13.2px; line-height:1.35; padding:5px 6px 5px 0; border-radius:5px;
+    }
+    nav.toc a span{font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--ink-3); padding-top:2px}
+    nav.toc a:hover{color:var(--accent); background:var(--accent-soft)}
+    nav.toc a:hover span{color:var(--accent)}
+  }
+
+  main{min-width:0}
+  section{padding-top:8px; margin-bottom:64px; scroll-margin-top:24px}
+  .eyebrow{display:flex; align-items:baseline; gap:12px; margin-bottom:12px}
+  .num{
+    font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--accent);
+    border:1px solid var(--accent-line); background:var(--accent-soft);
+    border-radius:4px; padding:1px 7px; flex:none;
+  }
+  .eyebrow em{
+    font-style:normal; font-family:"IBM Plex Mono",monospace; font-size:11px;
+    letter-spacing:.13em; text-transform:uppercase; color:var(--ink-3);
+  }
+  h2{
+    font-family:Literata,Georgia,serif; font-weight:600; font-size:clamp(25px,3.2vw,33px);
+    line-height:1.18; letter-spacing:-.015em; margin:0 0 16px; text-wrap:balance;
+  }
+  h3{
+    font-family:Literata,Georgia,serif; font-weight:600; font-size:19.5px; line-height:1.3;
+    margin:36px 0 10px; letter-spacing:-.008em;
+  }
+  h4{
+    font-family:"IBM Plex Mono",monospace; font-weight:500; font-size:12px; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--ink-3); margin:28px 0 8px;
+  }
+  p,ul,ol{max-width:var(--measure)}
+  p{margin:0 0 14px}
+  ul,ol{margin:0 0 14px; padding-left:21px}
+  li{margin-bottom:5px}
+  li::marker{color:var(--ink-3)}
+  strong{font-weight:600; color:var(--ink)}
+  a{color:var(--accent)}
+  code{
+    font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:.875em;
+    background:var(--surface-2); border:1px solid var(--line); border-radius:4px; padding:.08em .34em;
+  }
+  hr{border:0; border-top:1px solid var(--line); margin:40px 0}
+
+  .decision{
+    background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--accent);
+    border-radius:0 10px 10px 0; padding:16px 18px; margin:20px 0; box-shadow:var(--shadow);
+    max-width:var(--measure);
+  }
+  .decision > b{
+    display:block; font-family:"IBM Plex Mono",monospace; font-weight:500; font-size:10.5px;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:7px;
+  }
+  .decision p:last-child, .decision ul:last-child{margin-bottom:0}
+  .warn{border-left-color:var(--amber)}
+  .warn > b{color:var(--amber)}
+
+  .scroll{overflow-x:auto; margin:20px 0; border:1px solid var(--line); border-radius:10px; background:var(--surface)}
+  table{border-collapse:collapse; width:100%; font-size:14.2px; min-width:560px}
+  th,td{text-align:left; padding:10px 14px; border-bottom:1px solid var(--line); vertical-align:top}
+  thead th{
+    font-family:"IBM Plex Mono",monospace; font-weight:500; font-size:10.5px; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--ink-3); background:var(--surface-2); white-space:nowrap;
+  }
+  tbody tr:last-child td{border-bottom:0}
+  td code{background:transparent; border:0; padding:0; color:var(--ink)}
+  .num-col{font-variant-numeric:tabular-nums; white-space:nowrap}
+
+  pre{
+    font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:12.6px; line-height:1.62;
+    background:var(--surface); color:var(--ink-2); border:1px solid var(--line); border-radius:10px;
+    padding:16px 18px; overflow-x:auto; margin:20px 0; box-shadow:var(--shadow);
+  }
+  pre b{color:var(--ink); font-weight:500}
+  pre i{color:var(--ink-3); font-style:normal}
+  pre u{color:var(--accent); text-decoration:none}
+
+  .phases{display:grid; gap:16px; margin:24px 0; max-width:none}
+  @media (min-width:760px){.phases{grid-template-columns:repeat(3,1fr)}}
+  .phase{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:18px; box-shadow:var(--shadow)}
+  .phase header{display:flex; align-items:center; gap:9px; margin-bottom:4px}
+  .dot{width:9px; height:9px; border-radius:50%; flex:none}
+  .p1 .dot{background:var(--accent)} .p2 .dot{background:var(--indigo)} .p3 .dot{background:var(--plum)}
+  .phase h5{
+    margin:0; font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.12em;
+    text-transform:uppercase; font-weight:500;
+  }
+  .p1 h5{color:var(--accent)} .p2 h5{color:var(--indigo)} .p3 h5{color:var(--plum)}
+  .phase .when{font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--ink-3); margin:0 0 12px}
+  .phase ul{margin:0; padding-left:17px; font-size:14px; max-width:none}
+
+  .tag{
+    font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.05em; border-radius:4px;
+    padding:1.5px 6px; white-space:nowrap; border:1px solid transparent;
+  }
+  .t-mvp{background:var(--accent-soft); color:var(--accent); border-color:var(--accent-line)}
+  .t-p2{background:var(--indigo-soft); color:var(--indigo)}
+  .t-p3{background:var(--plum-soft); color:var(--plum)}
+  .t-out{background:var(--rose-soft); color:var(--rose)}
+  .sev-hi{color:var(--rose); font-weight:600}
+  .sev-md{color:var(--amber); font-weight:600}
+  .sev-lo{color:var(--ink-3); font-weight:600}
+  .cols{display:grid; gap:0 40px; max-width:none}
+  @media (min-width:720px){.cols{grid-template-columns:1fr 1fr}}
+  .cols > div > :is(p,ul,ol){max-width:none}
+  footer{
+    grid-column:1/-1; border-top:1px solid var(--line); padding-top:24px; margin-top:24px;
+    font-size:13.5px; color:var(--ink-3); max-width:70ch;
+  }
+  a:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:3px}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+</style>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="kicker">Mobile architecture &middot; pre-build plan</p>
+  <h1>Lexio: an image-first vocabulary engine</h1>
+  <p class="standfirst">A complete build plan for an AI-assisted English vocabulary app aimed at Turkish speakers &mdash; Expo, React Native, TypeScript, Supabase, Claude. Every open question is answered with one decision, not a menu of options.</p>
+  <div class="meta">
+    <span class="pill on">Expo SDK 54+</span>
+    <span class="pill">React Native &middot; New Architecture</span>
+    <span class="pill">TypeScript strict</span>
+    <span class="pill">Supabase</span>
+    <span class="pill">claude-opus-5</span>
+    <span class="pill">MVP target: 7 weeks</span>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Contents">
+  <p>Contents</p>
+  <ol>
+    <li><a href="#s1"><span>01</span>Product concept</a></li>
+    <li><a href="#s2"><span>02</span>Tech stack</a></li>
+    <li><a href="#s3"><span>03</span>Architecture</a></li>
+    <li><a href="#s4"><span>04</span>Database schema</a></li>
+    <li><a href="#s5"><span>05</span>Code architecture</a></li>
+    <li><a href="#s6"><span>06</span>Design system &amp; screens</a></li>
+    <li><a href="#s7"><span>07</span>Core user flow</a></li>
+    <li><a href="#s8"><span>08</span>API &amp; AI strategy</a></li>
+    <li><a href="#s9"><span>09</span>Image strategy</a></li>
+    <li><a href="#s10"><span>10</span>Spaced repetition</a></li>
+    <li><a href="#s11"><span>11</span>MVP scope</a></li>
+    <li><a href="#s12"><span>12</span>Roadmap</a></li>
+    <li><a href="#s13"><span>13</span>Build order</a></li>
+    <li><a href="#s14"><span>14</span>Technical risks</a></li>
+    <li><a href="#s15"><span>15</span>Cost control</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!-- ============ 01 ============ -->
+<section id="s1">
+  <div class="eyebrow"><span class="num">01</span><em>Product concept</em></div>
+  <h2>What the product actually is</h2>
+
+  <p><strong>Lexio</strong> is a vocabulary app where a single word occupies the whole screen &mdash; one photograph, one word, its Turkish meaning, its sound, and one sentence that proves how it is used. You swipe through words the way you swipe through a photo feed, and a memory engine quietly decides which words come back and when.</p>
+
+  <p>The one-line positioning: <em>a beautiful photo feed that happens to be a memory system.</em> The card is the product; everything else is scaffolding around it.</p>
+
+  <h4>Who it is for</h4>
+  <p>Turkish speakers aged 18&ndash;35, roughly A2&ndash;C1, who already read some English and want a bigger active vocabulary &mdash; for IELTS/TOEFL, for work, for watching things without subtitles. They are design-literate, they own a phone they like, and they have already abandoned two vocabulary apps that felt like homework.</p>
+
+  <h4>Why this instead of the incumbents</h4>
+  <ul>
+    <li><strong>Turkish-native scaffolding.</strong> Meaning and example translation in Turkish, on the card, without a tap. Most premium vocabulary apps are English-monolingual, which pushes learners back to Google Translate.</li>
+    <li><strong>Image-first, not icon-first.</strong> Every word ships with a real, considered image &mdash; including abstract words, which is where competitors give up and show a cartoon.</li>
+    <li><strong>The story is the reward, not the lesson.</strong> Your own hard words come back as a short AI story you actually want to read. This is the retention hook and the thing that gets screenshotted.</li>
+  </ul>
+
+  <div class="decision">
+    <b>Core loop</b>
+    <p>Swipe deck &rarr; the engine schedules what you missed &rarr; daily goal and streak give the session an end &rarr; once you have 5+ struggling words, a story is unlocked that uses exactly those words. Learning feeds the story; the story reinforces the learning.</p>
+  </div>
+
+  <p>Deliberately <strong>not</strong> in the concept: no cartoon mascot, no gems/hearts/lives economy, no social leaderboard, no lesson tree. The gamification is limited to three honest numbers &mdash; words learned, streak, level progress.</p>
+</section>
+
+<!-- ============ 02 ============ -->
+<section id="s2">
+  <div class="eyebrow"><span class="num">02</span><em>Tech stack</em></div>
+  <h2>Recommended stack, with a reason for every line</h2>
+
+  <p>Install everything with <code>npx expo install &lt;pkg&gt;</code> rather than <code>npm install</code>, so versions resolve against the installed SDK. Do not hand-pin versions; the SDK's version map is the source of truth. Scaffold with <code>npx create-expo-app@latest --template default</code> (TypeScript + Expo Router preconfigured), then verify the SDK version it produced &mdash; treat "SDK 54+" below as "whatever the template just installed", and check the release notes for the New Architecture and Reanimated notes before adding native libraries.</p>
+
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Package</th><th>Role</th><th>Why it is necessary</th><th>Phase</th></tr></thead>
+      <tbody>
+        <tr><td><code>expo</code>, <code>react-native</code>, <code>typescript</code></td><td>Platform</td><td>Mandated. New Architecture on (default), TS in <code>strict</code> mode with <code>noUncheckedIndexedAccess</code>.</td><td><span class="tag t-mvp">MVP</span></td></tr>
+        <tr><td><code>expo-router</code></td><td>Navigation</td><td>File-based routes, typed links, deep links for free (needed later for shared stories). Gives us tabs + modal + stack without a hand-written navigator tree.</td><td><span class="tag t-mvp">MVP</span></td></tr>
+        <tr><td><code>react-native-reanimated</code> + <code>react-native-worklets</code></td><td>Animation</td><td>The swipe deck must animate on the UI thread. JS-driven <code>Animated</code> drops frames while SQLite writes and image decodes happen. Non-negotiable for the core interaction. Reanimated 4 requires the separate worklets package and the New Architecture.</td><td><span class="tag t-mvp">MVP</span></td></tr>
+        <tr><td><code>react-native-gesture-handler</code></td><td>Gestures</td><td>Native pan/tap recognition with proper simultaneous-gesture composition (drag the card while the sheet can still claim a vertical gesture). RN's <code>PanResponder</code> cannot do this cleanly.</td><td><span class="tag t-mvp">MVP</span></td></tr>
+        <tr><td><code>expo-image</code></td><td>Images</td><td>Two-layer (memory + disk) cache, blurhash placeholders, <code>recyclingKey</code>, <code>prefetch()</code>. Our app is a photo feed; this is the single highest-leverage dependency.</td><td><span class="tag t-mvp">MVP</span></td></tr>
+        <tr><td><code>expo-sqlite</code> + <code>drizzle-orm</code></td><td>Local database</td><td>The word corpus and all progress live on-device. Enables offline use, instant "what is due now" queries, and near-zero backend egress. Drizzle gives typed queries and migrations without a heavy ORM runtime.</td><td><span class="tag t-mvp">MVP</span></td></tr>
+        <tr><td><code>expo-audio</code></td><td>Pronunciation playback</td><td>Plays the pre-generated word MP3s. This replaces <code>expo-av</code>, which is deprecated &mdash; do not start new code on <code>expo-av</code>.</td><td><span class="tag t-mvp">MVP</span></td></tr>
+        <tr><td><code>expo-speech</code></td><td>Sentence TTS</td><td>On-device TTS for example sentences and story paragraphs. Free, offline, zero per-request cost &mdash; it removes an entire TTS bill.</td><td><span class="tag t-mvp">MVP</span></td></tr>
+        <tr><td><code>zustand</code></td><td>Client state</td><td>Session state (current deck position, swipe queue, today's counters, settings). ~1&nbsp;kB, no providers, selector-based subscriptions so a counter update doesn't re-render the card. Chosen over Redux Toolkit: RTK's reducer/slice/thunk ceremony buys nothing here because the server cache is TanStack Query's job, not the store's.</td><td><span class="tag t-mvp">MVP</span></td></tr>
+        <tr><td><code>@tanstack/react-query</code></td><td>Server state</td><td>Only for genuinely remote data: story generation, AI explanations, profile sync. Gives retries, dedup, mutation state, and persistence. Local SQLite reads do <em>not</em> go through it.</td><td><span class="tag t-mvp">MVP</span></td></tr>
+        <tr><td><code>@supabase/supabase-js</code></td><td>Backend client</td><td>Auth, Postgres, Storage, Edge Function invocation in one client.</td><td><span class="tag t-mvp">MVP</span></td></tr>
+        <tr><td><code>expo-secure-store</code> + <code>@react-native-async-storage/async-storage</code></td><td>Key storage</td><td>SecureStore (Keychain/Keystore) for the auth session via a chunked adapter; AsyncStorage for Zustand persistence and the TanStack Query cache. Both are needed &mdash; see the size caveat in &sect;14.</td><td><span class="tag t-mvp">MVP</span></td></tr>
+        <tr><td><code>@gorhom/bottom-sheet</code></td><td>Word detail</td><td>The detail view is a sheet over the card, not a new screen &mdash; it preserves deck context. Gesture-driven, Reanimated-based, correct keyboard handling.</td><td><span class="tag t-mvp">MVP</span></td></tr>
+        <tr><td><code>@shopify/flash-list</code></td><td>Long lists</td><td>Saved words, category browsing, story history. Recycles cells, unlike <code>FlatList</code>, which matters at 2,000+ rows with images.</td><td><span class="tag t-mvp">MVP</span></td></tr>
+        <tr><td><code>expo-haptics</code></td><td>Feedback</td><td>A light impact at the swipe commit threshold is what makes the card feel physical. Cheap; disproportionate perceived-quality gain.</td><td><span class="tag t-mvp">MVP</span></td></tr>
+        <tr><td><code>expo-font</code>, <code>lucide-react-native</code>, <code>react-native-svg</code></td><td>Typography &amp; icons</td><td>Custom faces are central to the design; Lucide gives one consistent minimal stroke set instead of mixing icon families.</td><td><span class="tag t-mvp">MVP</span></td></tr>
+        <tr><td><code>react-native-safe-area-context</code>, <code>react-native-screens</code></td><td>Layout plumbing</td><td>Peer dependencies of Expo Router; needed for correct full-bleed cards under notches.</td><td><span class="tag t-mvp">MVP</span></td></tr>
+        <tr><td><code>@sentry/react-native</code></td><td>Crash reporting</td><td>You cannot debug gesture/animation crashes from store reviews. Install before the first TestFlight build, not after.</td><td><span class="tag t-mvp">MVP</span></td></tr>
+        <tr><td><code>expo-updates</code></td><td>OTA</td><td>Ship JS fixes without a review cycle during the first weeks of testing.</td><td><span class="tag t-mvp">MVP</span></td></tr>
+        <tr><td><code>expo-notifications</code></td><td>Daily reminder</td><td>One local notification per day for the streak. Local scheduling only in Phase 1 &mdash; no push server. Requires a development build.</td><td><span class="tag t-mvp">MVP</span></td></tr>
+        <tr><td><code>posthog-react-native</code></td><td>Analytics</td><td>Funnel data decides Phase 2. Without it, "validate user interest" is guesswork.</td><td><span class="tag t-p2">P2</span></td></tr>
+        <tr><td><code>react-native-purchases</code> (RevenueCat)</td><td>Subscriptions</td><td>Cross-store receipt validation and entitlements. Do not hand-roll StoreKit.</td><td><span class="tag t-p2">P2</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Deliberately rejected</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Not using</th><th>Reason</th></tr></thead>
+      <tbody>
+        <tr><td>Redux Toolkit</td><td>Boilerplate without benefit: no complex cross-cutting client state, and server cache is handled by TanStack Query.</td></tr>
+        <tr><td>NativeWind / Tailwind</td><td>Adds a Babel transform that must coexist with Reanimated's, for a highly custom visual app with ~15 screens. A typed token file plus <code>StyleSheet.create</code> is less machinery and fully controllable. Revisit <code>react-native-unistyles</code> in Phase 2 if styling volume grows.</td></tr>
+        <tr><td><code>expo-av</code></td><td>Deprecated. Use <code>expo-audio</code>.</td></tr>
+        <tr><td><code>react-native-mmkv</code></td><td>Faster than AsyncStorage, but SQLite already owns the hot data path. One less native module in Phase 1.</td></tr>
+        <tr><td>Lottie</td><td>Every animation here is physics-driven (spring, drag, scale). Reanimated covers it; JSON animations would look pasted-on.</td></tr>
+        <tr><td>A UI kit (Paper / Tamagui / gluestack)</td><td>The brief explicitly rejects generic look. A kit's defaults would have to be overridden everywhere, which costs more than the ~14 primitives we actually need.</td></tr>
+        <tr><td>Firebase</td><td>See &sect;3 &mdash; the data model is relational and the core query is "what is due now", which Postgres answers in one indexed statement.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 03 ============ -->
+<section id="s3">
+  <div class="eyebrow"><span class="num">03</span><em>Architecture</em></div>
+  <h2>Two planes: content is built offline, the app stays thin</h2>
+
+  <p>The single most important architectural idea in this plan: <strong>separate the content plane from the user plane</strong>. All expensive work &mdash; definitions, translations, examples, images, audio &mdash; happens once, offline, in a batch pipeline I run on my own machine. The runtime app never generates per-word content, never generates images, and calls an AI model only for two genuinely personal things: your story and your "explain this" request.</p>
+
+  <p>That split is what makes the cost model work (&sect;15) and what makes the app fast and offline-capable (&sect;5).</p>
+
+<pre>
+<i>CONTENT PLANE — offline, batch, runs on my machine, ~once per corpus release</i>
+
+  <b>scripts/pipeline/</b>
+    1. seed word list      <i>← WordNet + a CEFR frequency list, hand-curated</i>
+    2. enrich              <i>→ Claude Batch API (20 words per request,</i>
+                           <i>   structured JSON out: TR meaning, EN definition,</i>
+                           <i>   IPA, 3 examples + TR, synonyms, antonyms, kid-explainer)</i>
+    3. images              <i>→ stock search (concrete) | image model (abstract)</i>
+                           <i>   → QA review → WebP ×3 sizes → blurhash</i>
+    4. audio               <i>→ one MP3 per headword (batch TTS, once)</i>
+    5. QA gate             <i>→ native-Turkish review of the top 500 words</i>
+    6. publish             <i>→ Postgres `words` + CDN assets</i>
+                           <i>→ export `corpus.db` (read-only SQLite) for the app bundle</i>
+
+<i>USER PLANE — runtime</i>
+
+  ┌──────────────────────────── EXPO APP ─────────────────────────────┐
+  │                                                                    │
+  │  <b>app/</b>  expo-router routes (thin: layout + data wiring only)      │
+  │    │                                                               │
+  │  <b>features/</b>  deck · review · story · stats · auth · word          │
+  │    │                                                               │
+  │  ┌──────────────┬─────────────────┬──────────────────────────┐    │
+  │  │ <b>Zustand</b>      │ <b>TanStack Query</b>  │ <b>SQLite (Drizzle)</b>        │    │
+  │  │ session UI   │ remote-only     │ <u>source of truth for</u>     │    │
+  │  │ state        │ (stories, AI)   │ <u>words + progress</u>         │    │
+  │  └──────────────┴─────────────────┴────────────┬─────────────┘    │
+  │                                                 │                  │
+  │                                    <b>sync engine</b> (outbox)          │
+  │                          local writes queue → flush on reconnect   │
+  └────────────────────────────────────┬───────────────────────────────┘
+                                       │ HTTPS (JWT)
+  ┌────────────────────────────────────┴───────────────────────────────┐
+  │  <b>SUPABASE</b>                                                        │
+  │   Auth (Apple · Google · email)     Postgres + Row Level Security  │
+  │   Storage + CDN (images, audio)     pg_cron (nightly aggregates)   │
+  │                                                                     │
+  │   <b>Edge Functions</b> (Deno — hold the only copy of the API key)       │
+  │     POST /generate-story    ← quota + cache check + Claude          │
+  │     POST /explain-word      ← quota + cache check + Claude          │
+  │     POST /more-examples     ← quota + cache check + Claude          │
+  └────────────────────────────────────┬───────────────────────────────┘
+                                       │
+                            <b>Anthropic API</b> — claude-opus-5
+</pre>
+
+  <h3>Why Supabase, specifically</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Option</th><th>Fit for this app</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Supabase</strong></td>
+          <td>Postgres is the right shape: <code>words</code> &times; <code>categories</code> is many-to-many, and the central query &mdash; <em>due reviews for a user, ordered, limited</em> &mdash; is one indexed statement. RLS means per-user security is a policy, not an API layer I maintain. Edge Functions keep the Anthropic key server-side. Storage + CDN for images. <code>pg_cron</code> for nightly stats rollups. Free tier covers the entire MVP; $25/mo covers early growth.</td>
+          <td><strong>Chosen</strong></td>
+        </tr>
+        <tr>
+          <td>Firebase</td>
+          <td>Firestore has no joins and no partial indexes. "Words due today, excluding suspended, ordered by due date" becomes either heavy client-side filtering or a denormalized shadow collection I have to keep consistent by hand. Aggregate queries for statistics are billed per document read.</td>
+          <td>Rejected</td>
+        </tr>
+        <tr>
+          <td>Node + Express on a VPS</td>
+          <td>Maximum control, but I would spend the first two weeks writing auth, refresh tokens, migrations, file uploads, and deploy scripts &mdash; all of which Supabase gives me on day one. Correct choice only once there is real domain logic on the server, and there isn't: the SRS runs on-device.</td>
+          <td>Rejected for MVP</td>
+        </tr>
+        <tr>
+          <td>Bare serverless (Vercel/Lambda + a managed DB)</td>
+          <td>Effectively assembling Supabase from parts, plus an auth vendor. More moving pieces, no advantage.</td>
+          <td>Rejected</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="decision">
+    <b>Escape hatch</b>
+    <p>Supabase is Postgres with an HTTP layer, so lock-in is limited to Auth and Edge Functions. If we outgrow it, the database moves with <code>pg_dump</code> and the Edge Functions are three small Deno files that port to any runtime. That is the strongest argument for it over Firebase.</p>
+  </div>
+</section>
+
+<!-- ============ 04 ============ -->
+<section id="s4">
+  <div class="eyebrow"><span class="num">04</span><em>Database schema</em></div>
+  <h2>Schema</h2>
+
+  <p>The same schema runs in Postgres (cloud, authoritative) and in SQLite (on device), minus the auth-specific pieces. Notation is Postgres; the SQLite mirror drops <code>uuid</code> defaults and RLS.</p>
+
+  <h3>Content tables &mdash; global, read-only for clients</h3>
+
+<pre>
+<b>words</b>
+  id              uuid      <u>PK</u>
+  lemma           text      not null              <i>"reluctant"</i>
+  pos             text      not null              <i>enum: noun|verb|adj|adv|phrase|idiom</i>
+  cefr            text      not null              <i>enum: A1..C2</i>
+  freq_rank       int                             <i>corpus frequency — drives deck order</i>
+  ipa             text                            <i>"/rɪˈlʌktənt/"</i>
+  respelling      text                            <i>"ri-LUK-tuhnt" — plain-English pronunciation</i>
+  tr_meaning      text      not null              <i>"gönülsüz, isteksiz"</i>
+  en_definition   text      not null
+  synonyms        text[]    default '{}'
+  antonyms        text[]    default '{}'
+  kid_explainer   text                            <i>pre-generated "explain like I'm 10"</i>
+  image_path      text                            <i>storage key, not a full URL</i>
+  image_blurhash  text
+  image_source    text                            <i>enum: stock|generated|curated + attribution</i>
+  audio_path      text
+  content_version int       default 1             <i>bumped on re-generation → drives delta sync</i>
+  created_at      timestamptz default now()
+
+  <u>unique (lemma, pos)</u>          <i>"record" the noun ≠ "record" the verb</i>
+  <u>index (cefr, freq_rank)</u>      <i>the deck query: level filter + frequency order</i>
+  <u>index (content_version)</u>      <i>corpus delta sync</i>
+  <u>index using gin (to_tsvector('english', lemma))</u>   <i>search — P2</i>
+
+<b>word_examples</b>              <i>separate table: 1 word has 3+ examples</i>
+  id          uuid   <u>PK</u>
+  word_id     uuid   <u>FK → words.id ON DELETE CASCADE</u>
+  en_sentence text   not null
+  tr_sentence text   not null
+  ord         int    default 0    <i>0 = the one shown on the card</i>
+  <u>index (word_id, ord)</u>
+
+<b>categories</b>
+  id      uuid  <u>PK</u>
+  slug    text  <u>unique</u>      <i>"business-english"</i>
+  name_en text  not null
+  name_tr text  not null       <i>"İş İngilizcesi"</i>
+  icon    text
+  ord     int   default 0
+  <i>Seeded: daily-life, travel, business, technology, food, emotions,</i>
+  <i>relationships, academic, ielts, toefl, common, advanced</i>
+
+<b>word_categories</b>            <i>many-to-many; a word can be in several</i>
+  word_id     uuid  <u>FK → words.id ON DELETE CASCADE</u>
+  category_id uuid  <u>FK → categories.id ON DELETE CASCADE</u>
+  <u>PK (category_id, word_id)</u>    <i>this order: we always query by category</i>
+  <u>index (word_id)</u>              <i>reverse lookup for the detail screen</i>
+</pre>
+
+  <h3>User tables &mdash; RLS: <code>user_id = auth.uid()</code> on every row</h3>
+
+<pre>
+<b>profiles</b>                     <i>1:1 with auth.users; never store passwords ourselves</i>
+  id              uuid  <u>PK, FK → auth.users.id ON DELETE CASCADE</u>
+  display_name    text
+  cefr_level      text  not null default 'A2'   <i>from onboarding, editable</i>
+  native_language text  default 'tr'
+  daily_goal      int   not null default 10
+  goals           text[] default '{}'           <i>['ielts','work','travel']</i>
+  streak_count    int   default 0
+  streak_best     int   default 0
+  last_active_day date                          <i>date, not timestamp — streak math is by day</i>
+  timezone        text  default 'Europe/Istanbul'  <i>streak rollover must be local</i>
+  is_pro          bool  default false
+  created_at      timestamptz default now()
+
+<b>user_words</b>                   <i>★ the SRS table — the heart of the app</i>
+  user_id        uuid  <u>FK → profiles.id ON DELETE CASCADE</u>
+  word_id        uuid  <u>FK → words.id ON DELETE CASCADE</u>
+  <u>PK (user_id, word_id)</u>       <i>composite — one row per user per word, no surrogate id</i>
+
+  status         text  not null default 'new'
+                       <i>enum: new | learning | review | learned | suspended</i>
+  is_saved       bool  default false        <i>favourite — orthogonal to status</i>
+  box            int   default 0            <i>ladder index 0..7 (see §10)</i>
+  ease           real  default 2.5          <i>multiplier, clamped 1.3–2.5</i>
+  interval_days  real  default 0
+  due_at         timestamptz                <i>null for status='new'</i>
+  reps           int   default 0
+  lapses         int   default 0
+  last_grade     int                        <i>0 again | 1 hard | 2 good | 3 easy</i>
+  last_seen_at   timestamptz
+  updated_at     timestamptz default now()  <i>sync conflict resolution</i>
+
+  <u>index (user_id, due_at) where status in ('learning','review')</u>
+      <i>↑ partial index. THE query: "what do I review now". Excludes new/learned/</i>
+      <i>  suspended rows, so the index stays small as the corpus grows.</i>
+  <u>index (user_id, is_saved) where is_saved</u>       <i>saved-words screen</i>
+  <u>index (user_id, status)</u>                        <i>counters and stats</i>
+  <u>index (user_id, updated_at)</u>                    <i>delta push/pull</i>
+
+<b>review_events</b>               <i>append-only log — never updated, never deleted</i>
+  id              bigserial <u>PK</u>
+  user_id         uuid  <u>FK → profiles.id ON DELETE CASCADE</u>
+  word_id         uuid  <u>FK → words.id</u>
+  grade           int   not null        <i>0..3</i>
+  source          text                 <i>enum: deck | review | story_tap</i>
+  elapsed_ms      int                  <i>hesitation time — a real difficulty signal</i>
+  interval_before real
+  interval_after  real
+  reviewed_at     timestamptz not null
+  <u>index (user_id, reviewed_at desc)</u>
+  <u>index (word_id)</u>                    <i>corpus-wide difficulty analysis</i>
+  <i>Why it exists: this is the training set that makes the FSRS upgrade (§10)</i>
+  <i>possible later. Without it, that upgrade starts from zero history.</i>
+
+<b>stories</b>
+  id            uuid  <u>PK</u>
+  user_id       uuid  <u>FK → profiles.id ON DELETE SET NULL</u>   <i>keep the cache if user deletes</i>
+  cache_key     text  <u>unique</u>
+                      <i>sha256(sorted word_ids + cefr + length) → cross-user reuse</i>
+  title         text
+  body          text  not null      <i>markdown; selected words wrapped [[word_id|surface]]</i>
+  cefr          text  not null
+  length        text  not null      <i>enum: short | medium | long</i>
+  word_count    int
+  model         text                <i>"claude-opus-5" — provenance for regeneration</i>
+  input_tokens  int
+  output_tokens int                 <i>cost attribution per story</i>
+  created_at    timestamptz default now()
+  <u>index (user_id, created_at desc)</u>       <i>story history list</i>
+  <u>index (cache_key)</u>                     <i>cache lookup before any API call</i>
+
+<b>story_words</b>                  <i>which words a story was built from + tap analytics</i>
+  story_id uuid <u>FK → stories.id ON DELETE CASCADE</u>
+  word_id  uuid <u>FK → words.id ON DELETE CASCADE</u>
+  taps     int  default 0           <i>a tap = "I didn't remember it" → feeds §10</i>
+  <u>PK (story_id, word_id)</u>
+
+<b>learning_sessions</b>            <i>one row per continuous swipe/review session</i>
+  id            uuid  <u>PK</u>
+  user_id       uuid  <u>FK → profiles.id ON DELETE CASCADE</u>
+  kind          text  not null     <i>enum: deck | review | story</i>
+  started_at    timestamptz not null
+  ended_at      timestamptz
+  cards_seen    int   default 0
+  known_count   int   default 0
+  unknown_count int   default 0
+  <u>index (user_id, started_at desc)</u>
+
+<b>daily_stats</b>                  <i>pre-aggregated so the stats screen is one read</i>
+  user_id        uuid  <u>FK → profiles.id ON DELETE CASCADE</u>
+  day            date  not null     <i>user-local day</i>
+  <u>PK (user_id, day)</u>
+  new_learned    int  default 0
+  reviewed       int  default 0
+  goal_met       bool default false
+  seconds_active int  default 0
+  <i>Written by the client as it goes; reconciled nightly by pg_cron from</i>
+  <i>review_events, so a lost write can never permanently corrupt a streak.</i>
+
+<b>ai_usage</b>                     <i>quota enforcement + cost attribution</i>
+  id            bigserial <u>PK</u>
+  user_id       uuid <u>FK → profiles.id ON DELETE CASCADE</u>
+  kind          text not null      <i>enum: story | explain | examples</i>
+  cache_hit     bool default false
+  input_tokens  int
+  output_tokens int
+  cost_usd      numeric(10,6)
+  created_at    timestamptz default now()
+  <u>index (user_id, created_at desc)</u>    <i>"how many stories today" — the quota check</i>
+</pre>
+
+  <div class="decision">
+    <b>Three schema calls worth defending</b>
+    <ul>
+      <li><strong><code>user_words</code> has a composite PK, not a surrogate id.</strong> Every access is by <code>(user_id, word_id)</code>; a surrogate key would add a column and a second index for nothing.</li>
+      <li><strong>The due index is partial.</strong> With 5,000 words per user, only a few hundred rows are ever in <code>learning</code>/<code>review</code>. A partial index keeps the hot path small permanently.</li>
+      <li><strong><code>review_events</code> is append-only.</strong> <code>user_words</code> holds current state and is lossy by design; the event log is what lets us change the algorithm later without discarding user history.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 05 ============ -->
+<section id="s5">
+  <div class="eyebrow"><span class="num">05</span><em>Code architecture</em></div>
+  <h2>Folder structure, state, errors, offline</h2>
+
+  <p>Feature-first. Routes stay nearly empty &mdash; they compose a screen from a feature and pass params. Business logic never lives in <code>app/</code>, so navigation can be restructured without touching logic.</p>
+
+<pre>
+<b>lexio/</b>
+├─ <b>app/</b>                              <i>expo-router: routing ONLY</i>
+│  ├─ _layout.tsx                     <i>providers, font load, splash gate, db migrate</i>
+│  ├─ index.tsx                       <i>redirect: onboarded ? /(tabs) : /(onboarding)</i>
+│  ├─ (onboarding)/
+│  │  ├─ welcome.tsx  level.tsx  goals.tsx  auth.tsx
+│  ├─ (tabs)/
+│  │  ├─ _layout.tsx                  <i>4 tabs: Home · Learn · Stories · Profile</i>
+│  │  ├─ index.tsx                    <i>home dashboard</i>
+│  │  ├─ learn.tsx                    <i>the deck</i>
+│  │  ├─ stories.tsx                  <i>story list + generator entry</i>
+│  │  └─ profile.tsx
+│  ├─ word/[id].tsx                   <i>full-screen detail (deep-linkable)</i>
+│  ├─ story/[id].tsx                  <i>reader</i>
+│  ├─ review.tsx                      <i>SRS session (modal presentation)</i>
+│  ├─ saved.tsx   categories.tsx   stats.tsx   settings.tsx
+│  └─ +not-found.tsx
+│
+├─ <b>src/</b>
+│  ├─ <b>features/</b>                       <i>the app lives here</i>
+│  │  ├─ deck/
+│  │  │  ├─ components/  SwipeCard.tsx  CardStack.tsx  SwipeOverlay.tsx
+│  │  │  │               DeckEmptyState.tsx  DailyProgressBar.tsx
+│  │  │  ├─ hooks/       useDeckQueue.ts  useSwipeGesture.ts  useCardPrefetch.ts
+│  │  │  └─ deck.store.ts
+│  │  ├─ review/         hooks/useDueWords.ts   scheduler.ts   scheduler.test.ts
+│  │  ├─ word/           components/WordSheet.tsx  Pronunciation.tsx  ExampleRow.tsx
+│  │  │                  hooks/useWord.ts  useWordAudio.ts
+│  │  ├─ story/          components/StoryReader.tsx  HighlightedWord.tsx
+│  │  │                  WordPicker.tsx  LengthSelector.tsx
+│  │  │                  hooks/useGenerateStory.ts  useStoryHistory.ts
+│  │  ├─ stats/          hooks/useStats.ts   components/StreakRibbon.tsx  Heatmap.tsx
+│  │  ├─ auth/           hooks/useSession.ts  useOAuth.ts   auth.store.ts
+│  │  └─ onboarding/     onboarding.store.ts
+│  │
+│  ├─ <b>components/ui/</b>                  <i>~14 primitives — no business logic</i>
+│  │   Text.tsx  Button.tsx  Pressable.tsx  Card.tsx  Sheet.tsx  Chip.tsx
+│  │   ProgressRing.tsx  Skeleton.tsx  Icon.tsx  Divider.tsx  Toast.tsx
+│  │   EmptyState.tsx  ErrorView.tsx  ScreenHeader.tsx
+│  │
+│  ├─ <b>db/</b>                             <i>local SQLite</i>
+│  │   client.ts        <i>openDatabaseSync + drizzle instance</i>
+│  │   schema.ts        <i>drizzle table defs (mirrors §4)</i>
+│  │   migrations/      <i>generated by drizzle-kit</i>
+│  │   queries/         words.ts  userWords.ts  stats.ts   <i>all raw SQL lives here</i>
+│  │   seed.ts          <i>copies bundled corpus.db on first launch</i>
+│  │
+│  ├─ <b>api/</b>                            <i>the only place that touches the network</i>
+│  │   supabase.ts      <i>client + chunked SecureStore adapter</i>
+│  │   queryClient.ts   <i>TanStack config + AsyncStorage persister</i>
+│  │   endpoints/       story.ts  explain.ts  profile.ts  sync.ts
+│  │   errors.ts        <i>HTTP/PostgREST error → typed AppError</i>
+│  │
+│  ├─ <b>sync/</b>                           <i>local ⇄ cloud</i>
+│  │   outbox.ts        <i>queue of unsynced local mutations</i>
+│  │   pushProgress.ts  pullProgress.ts  pullCorpus.ts
+│  │   useSyncOnForeground.ts
+│  │
+│  ├─ <b>theme/</b>   tokens.ts  typography.ts  useTheme.ts  shadows.ts
+│  ├─ <b>hooks/</b>   useAppState.ts  useNetworkStatus.ts  useDebouncedValue.ts
+│  │            useHaptics.ts  useDailyGoal.ts  useStreak.ts
+│  ├─ <b>lib/</b>     date.ts (user-local day math)  hash.ts  format.ts
+│  │            result.ts  logger.ts  analytics.ts  locale.ts
+│  ├─ <b>types/</b>   word.ts  user.ts  story.ts  srs.ts  api.ts  db.ts  index.ts
+│  └─ <b>constants/</b>  cefr.ts  categories.ts  limits.ts  config.ts
+│
+├─ <b>supabase/</b>
+│  ├─ migrations/                     <i>SQL, version controlled</i>
+│  └─ functions/
+│     ├─ _shared/  claude.ts  quota.ts  cors.ts  auth.ts
+│     ├─ generate-story/index.ts
+│     ├─ explain-word/index.ts
+│     └─ more-examples/index.ts
+│
+├─ <b>scripts/pipeline/</b>                  <i>content plane (§3) — never shipped</i>
+│     01-seed.ts  02-enrich.ts  03-images.ts  04-audio.ts
+│     05-qa-report.ts  06-publish.ts  07-export-sqlite.ts
+│
+├─ <b>assets/</b>  fonts/  corpus.db  images/bundled/   <i>top 300 word images</i>
+└─ app.config.ts   eas.json   .env.local   tsconfig.json
+</pre>
+
+  <h3>State management &mdash; four stores, strict boundaries</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Layer</th><th>Owns</th><th>Never owns</th></tr></thead>
+      <tbody>
+        <tr><td><strong>SQLite (Drizzle)</strong></td><td>Word corpus, <code>user_words</code>, review events, daily stats. Source of truth for everything the deck reads.</td><td>Ephemeral UI state.</td></tr>
+        <tr><td><strong>Zustand</strong></td><td>Current deck queue and index, today's counters, onboarding draft, settings, audio playback state.</td><td>Anything durable, anything fetched.</td></tr>
+        <tr><td><strong>TanStack Query</strong></td><td>Stories, AI explanations, remote profile. Persisted to AsyncStorage so a generated story survives a cold start.</td><td>Local word data &mdash; SQLite reads are synchronous and don't need a cache layer.</td></tr>
+        <tr><td><strong>SecureStore</strong></td><td>The Supabase session, via a chunked adapter.</td><td>Anything non-secret &mdash; it is slow (Keychain I/O).</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Rule that prevents most re-render bugs: components subscribe with narrow selectors (<code>useDeckStore(s =&gt; s.index)</code>), never the whole store. The swipe card reads <em>zero</em> React state during a drag &mdash; the gesture writes to Reanimated shared values, and only the commit writes to the store.</p>
+
+  <h3>API layer</h3>
+  <p>Every network call goes through <code>src/api/endpoints/*</code> and returns a discriminated result rather than throwing:</p>
+<pre>type Result&lt;T&gt; = { ok: true; data: T } | { ok: false; error: AppError }
+
+type AppError = {
+  kind: 'network' | 'auth' | 'quota' | 'rate_limit' | 'refusal' | 'server' | 'unknown'
+  message: string          <i>Turkish, user-facing, already actionable</i>
+  retryable: boolean
+  cause?: unknown          <i>forwarded to Sentry, never rendered</i>
+}</pre>
+  <p>Feature hooks wrap these with TanStack Query and map <code>error.kind</code> to a specific UI: <code>quota</code> shows the upgrade sheet, <code>network</code> shows the offline banner with a retry, <code>refusal</code> falls back to a pre-generated story. No screen ever renders a raw error string.</p>
+
+  <h3>Environment variables</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Variable</th><th>Where it lives</th><th>Visibility</th></tr></thead>
+      <tbody>
+        <tr><td><code>EXPO_PUBLIC_SUPABASE_URL</code></td><td><code>.env.local</code>, EAS env</td><td>Public &mdash; inlined into the bundle. Fine.</td></tr>
+        <tr><td><code>EXPO_PUBLIC_SUPABASE_ANON_KEY</code></td><td>same</td><td>Public by design; RLS is what protects data.</td></tr>
+        <tr><td><code>EXPO_PUBLIC_POSTHOG_KEY</code>, <code>SENTRY_DSN</code></td><td>same</td><td>Public write-only keys.</td></tr>
+        <tr><td><code>ANTHROPIC_API_KEY</code></td><td><strong>Edge Function secrets only</strong> (<code>supabase secrets set</code>)</td><td>Never in the app, never in <code>EXPO_PUBLIC_*</code>, never in git.</td></tr>
+        <tr><td>Image/TTS provider keys</td><td>Local <code>.env</code> for <code>scripts/pipeline</code></td><td>Developer machine only; not part of the app or the backend.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="decision warn">
+    <b>Hard rule</b>
+    <p>Any variable prefixed <code>EXPO_PUBLIC_</code> is compiled into the JS bundle and readable by anyone who downloads the app. If a key must stay secret, it goes in an Edge Function. There is no middle ground.</p>
+  </div>
+
+  <h3>Offline strategy</h3>
+  <ol>
+    <li><strong>The corpus ships in the binary.</strong> <code>assets/corpus.db</code> (read-only SQLite, ~2&ndash;4&nbsp;MB for 2,000 words) is copied into the app's document directory on first launch. The deck works before the first network request ever completes.</li>
+    <li><strong>All progress is written locally first.</strong> A swipe is a local SQLite transaction: update <code>user_words</code>, insert <code>review_events</code>, bump <code>daily_stats</code>, push a row onto the outbox. Latency is sub-millisecond and unaffected by connectivity.</li>
+    <li><strong>The outbox flushes opportunistically</strong> &mdash; on app foreground, on reconnect, and after every 20 events. Failures stay queued; the queue is idempotent because <code>review_events</code> carries a client-generated id and <code>user_words</code> upserts are keyed on <code>(user_id, word_id)</code>.</li>
+    <li><strong>Conflicts resolve last-write-wins on <code>updated_at</code></strong>, compared per row. This is correct for this domain: a review from a second device is genuinely newer information. Only <code>is_saved</code> merges as a logical OR, so a save is never silently lost.</li>
+    <li><strong>Images:</strong> top 300 word images bundled; everything else cached to disk by <code>expo-image</code> on first view, with the next 5 cards prefetched. Blurhash placeholders mean no grey rectangles even on a cold cache.</li>
+    <li><strong>Genuinely online-only:</strong> generating a <em>new</em> story, and AI explain. Both show a clear offline state; already-generated stories read fine offline from the persisted query cache.</li>
+  </ol>
+
+  <h3>Loading and performance</h3>
+  <ul>
+    <li><strong>No spinners on the main paths.</strong> SQLite reads are fast enough to render synchronously; remote paths use skeletons shaped like the real content. The story generator is the one long wait (5&ndash;20&nbsp;s), so it <em>streams</em> &mdash; text appears as it is written, which turns latency into an experience.</li>
+    <li><strong>Deck windowing:</strong> only 3 cards are mounted (front + 2 behind). The queue is a plain array in Zustand; cards are keyed by word id so React reuses hosts.</li>
+    <li><strong><code>React.memo</code> + stable callbacks</strong> on card subcomponents; the front card's transform lives entirely in shared values so a drag causes <em>zero</em> React renders.</li>
+    <li><strong>FlashList</strong> for every list over ~30 rows, with <code>estimatedItemSize</code> set and <code>recyclingKey</code> on images to prevent flicker during recycling.</li>
+    <li><strong>Image discipline:</strong> request the size you display (240&nbsp;/&nbsp;800&nbsp;/&nbsp;1200&nbsp;w variants), <code>contentFit="cover"</code>, <code>cachePolicy="memory-disk"</code>, and <code>Image.prefetch()</code> the next cards during idle.</li>
+    <li><strong>Never re-ask the AI for the same thing:</strong> stories are keyed by content hash in Postgres <em>and</em> the query cache; explanations are pre-generated for the whole corpus, so <code>kid_explainer</code> is usually a local read with no API call at all.</li>
+  </ul>
+</section>
+
+<!-- ============ 06 ============ -->
+<section id="s6">
+  <div class="eyebrow"><span class="num">06</span><em>Design &amp; screens</em></div>
+  <h2>Design system, then screen by screen</h2>
+
+  <p>The design brief resolves to one sentence: <strong>the card is the interface, and the image is the card.</strong> Everything else recedes. Chrome is monochrome; the only saturated colour in a normal session is the photograph.</p>
+
+  <h3>Colour system</h3>
+  <p>Dark-first &mdash; photographs sit better on a dark ground, and it reads premium without effort. One accent, three semantics, nothing else.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Token</th><th>Dark</th><th>Light</th><th>Used for</th></tr></thead>
+      <tbody>
+        <tr><td><code>bg</code></td><td><code>#0B0D0C</code></td><td><code>#FAFAF8</code></td><td>App ground</td></tr>
+        <tr><td><code>surface</code></td><td><code>#151815</code></td><td><code>#FFFFFF</code></td><td>Cards, sheets</td></tr>
+        <tr><td><code>surface-2</code></td><td><code>#1E221F</code></td><td><code>#F0F1EE</code></td><td>Chips, inputs, pressed states</td></tr>
+        <tr><td><code>line</code></td><td><code>#2A2F2B</code></td><td><code>#E2E4DF</code></td><td>Hairlines only &mdash; 1&nbsp;px, never 2</td></tr>
+        <tr><td><code>text</code> / <code>text-2</code> / <code>text-3</code></td><td><code>#F2F4F1</code> / <code>#A3ADA6</code> / <code>#6E7973</code></td><td><code>#12150F</code> / <code>#59635C</code> / <code>#8A948D</code></td><td>Three levels, no more</td></tr>
+        <tr><td><code>accent</code></td><td><code>#5CE0AE</code></td><td><code>#0E7A5F</code></td><td>Progress, active tab, primary button. <em>The only brand colour.</em></td></tr>
+        <tr><td><code>know</code></td><td><code>#4ADE80</code></td><td><code>#15803D</code></td><td>Right-swipe overlay only</td></tr>
+        <tr><td><code>unknown</code></td><td><code>#FB7185</code></td><td><code>#BE123C</code></td><td>Left-swipe overlay only</td></tr>
+        <tr><td><code>streak</code></td><td><code>#F5B547</code></td><td><code>#B4740A</code></td><td>Streak flame only</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The neutrals carry a slight green bias so they sit in the same family as the accent &mdash; a pure grey next to a mint accent reads as unfinished. Semantic colours appear only during a swipe gesture and vanish when it commits: colour is feedback, not decoration.</p>
+
+  <h3>Typography</h3>
+  <p>Two families. A characterful display serif for the word itself &mdash; the word is the hero, and a serif makes it feel like something worth learning rather than a UI label. A neutral grotesk for everything else.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Role</th><th>Face</th><th>Size / weight / tracking</th></tr></thead>
+      <tbody>
+        <tr><td>Headword (card)</td><td><strong>Fraunces</strong> 600, optical size high</td><td>44&nbsp;/&nbsp;48, tracking &minus;0.02em</td></tr>
+        <tr><td>Headword (detail)</td><td>Fraunces 600</td><td>56&nbsp;/&nbsp;58</td></tr>
+        <tr><td>Screen title</td><td>Fraunces 600</td><td>28&nbsp;/&nbsp;34</td></tr>
+        <tr><td>Body, Turkish meaning</td><td><strong>Geist</strong> 400</td><td>17&nbsp;/&nbsp;25</td></tr>
+        <tr><td>Example sentence</td><td>Geist 400 <em>italic</em></td><td>18&nbsp;/&nbsp;27 &mdash; italic marks it as quoted speech</td></tr>
+        <tr><td>IPA</td><td><strong>Geist</strong> 400 (never the serif)</td><td>15&nbsp;/&nbsp;20, <code>text-3</code></td></tr>
+        <tr><td>Labels, CEFR, POS</td><td>Geist 500, uppercase</td><td>11&nbsp;/&nbsp;14, tracking +0.12em</td></tr>
+        <tr><td>Numbers (stats, streak)</td><td>Geist 600, tabular</td><td>32&nbsp;/&nbsp;36, <code>fontVariant: ['tabular-nums']</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="decision warn">
+    <b>IPA needs its own font decision</b>
+    <p>Display serifs routinely lack glyphs for <code>ɪ ʌ ə ʃ ʒ ŋ θ ð</code>. If the IPA line is rendered in Fraunces it will silently fall back per-glyph and look broken. IPA is always Geist, and the pipeline validates every <code>ipa</code> string against the shipped font's coverage before publishing.</p>
+  </div>
+
+  <h3>Spacing, radius, elevation</h3>
+  <ul>
+    <li><strong>4&nbsp;pt grid</strong>, exposed as named steps only: <code>1=4, 2=8, 3=12, 4=16, 5=24, 6=32, 7=48, 8=64</code>. Arbitrary numbers are a lint error in review.</li>
+    <li><strong>Screen padding 20</strong>; card inner padding 24; vertical rhythm between blocks 24; between sections 32.</li>
+    <li><strong>Radii:</strong> 28 (card), 20 (sheet top), 14 (buttons, chips), 10 (image thumbs), 999 (pills). Nothing in between.</li>
+    <li><strong>Elevation:</strong> one shadow for the front card, one for the sheet. Everything else is separated by hairlines. Stacked shadows are what make apps look cheap.</li>
+  </ul>
+
+  <h3>Card anatomy</h3>
+<pre>┌───────────────────────────────────────┐  <i>full-bleed image, 62% of card height</i>
+│                                       │  <i>gradient scrim bottom 40% so text</i>
+│            [ photograph ]             │  <i>always has contrast, whatever the photo</i>
+│                                       │
+│  <b>B2</b> · <b>ADJECTIVE</b>            <b>♡</b>       │  <i>level + POS bottom-left, save top-right</i>
+├───────────────────────────────────────┤
+│  <b>Reluctant</b>                          │  <i>Fraunces 44 — the hero</i>
+│  /rɪˈlʌktənt/   <b>🔊</b>                   │  <i>IPA + tappable play, 44pt hit area</i>
+│                                       │
+│  Gönülsüz, isteksiz                   │  <i>Turkish meaning — no tap required</i>
+│                                       │
+│  <i>"She was reluctant to leave</i>        │  <i>example, italic</i>
+│  <i>the city."</i>                          │
+│  Şehirden ayrılmak konusunda           │  <i>TR translation, text-2, smaller</i>
+│  isteksizdi.                          │
+│                                       │
+│  <i>tap for detail · swipe to answer</i>    │  <i>affordance hint, first 3 cards only</i>
+└───────────────────────────────────────┘</pre>
+  <p>The whole card is visible without interaction. There is no flip, no hidden answer &mdash; this is recognition-first learning, and hiding the meaning would only add friction. The <em>detail</em> sheet is where synonyms, extra examples and the AI explainer live.</p>
+
+  <h3>Card interaction &amp; motion</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Gesture</th><th>Behaviour</th><th>Spec</th></tr></thead>
+      <tbody>
+        <tr><td>Drag</td><td>Card follows the finger; rotates about a pivot below the card so it feels hinged, not spun.</td><td><code>rotate = interpolate(x, [-W/2, W/2], [-8deg, 8deg])</code></td></tr>
+        <tr><td>Overlay</td><td>"BİLİYORUM" / "BİLMİYORUM" label and a tint fade in with drag distance &mdash; the answer is legible before you commit.</td><td>opacity <code>interpolate(|x|, [20, W*0.28], [0, 1])</code></td></tr>
+        <tr><td>Commit</td><td>Past 28% of width <em>or</em> velocity &gt; 800&nbsp;px/s, the card flies off along its velocity vector.</td><td><code>withSpring(damping: 18, stiffness: 180)</code> + <code>Haptics.impactAsync(Light)</code> at the threshold crossing</td></tr>
+        <tr><td>Return</td><td>Below threshold, springs back with a touch of overshoot.</td><td><code>withSpring(damping: 14, stiffness: 220)</code></td></tr>
+        <tr><td>Stack</td><td>Two cards visible behind at scale 0.96 / 0.92 and y-offset 12 / 22, easing up as the front card leaves.</td><td>Derived from the front card's x &mdash; the deck breathes as you drag</td></tr>
+        <tr><td>Tap</td><td>Opens the detail sheet at 60% height; drag up for full, down to dismiss. The card stays behind it.</td><td><code>@gorhom/bottom-sheet</code>, snap points <code>['60%','92%']</code></td></tr>
+        <tr><td>Undo</td><td>A single-step undo appears for 4&nbsp;s after each swipe &mdash; misfires are common and losing a scheduling decision feels unfair.</td><td>Reverses the SQLite transaction, including the review event</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Motion rules: springs, never timing curves, for anything the finger touches; 180&ndash;220&nbsp;ms fades for anything it doesn't; one animated thing at a time. All of it respects <code>AccessibilityInfo.isReduceMotionEnabled</code> &mdash; with reduce-motion on, cards cross-fade and the swipe still works. Every interactive target is at least 44&nbsp;&times;&nbsp;44, and swipe actions are duplicated as two buttons under the card so the app is usable one-handed and with assistive tech.</p>
+
+  <h3>Screens</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>#</th><th>Screen</th><th>Job &amp; key elements</th><th>States</th><th>Phase</th></tr></thead>
+      <tbody>
+        <tr><td class="num-col">1</td><td><strong>Splash / Onboarding</strong></td><td>Three swipeable panels, each a real vocabulary card demonstrating the product rather than describing it. Copy in Turkish. Single CTA: "Başla".</td><td>Font/db load behind the native splash; no visible loading.</td><td><span class="tag t-mvp">MVP</span></td></tr>
+        <tr><td class="num-col">2</td><td><strong>Level selection</strong></td><td>A1&ndash;C2 as six cards, each showing a real sample word at that level ("<em>reluctant</em> &mdash; B2") so the choice is concrete. Plus "Emin değilim" &rarr; a 10-word placement swipe.</td><td>Selected; placement in progress.</td><td><span class="tag t-mvp">MVP</span></td></tr>
+        <tr><td class="num-col">3</td><td><strong>Goals</strong></td><td>Daily goal (5 / 10 / 20 / 30, default 10, framed in minutes: "~4 dk") + reason chips (IELTS, work, travel, exams, general) + reminder time. Writes <code>profiles</code>.</td><td>&mdash;</td><td><span class="tag t-mvp">MVP</span></td></tr>
+        <tr><td class="num-col">4</td><td><strong>Home dashboard</strong></td><td>Above the fold: a progress ring (7/10), streak, and one primary button whose label is the next right action &mdash; "Bugüne başla", "12 kelime tekrar", or "Hikâye oluştur". Below: due-today count, a 7-day strip, category shortcuts, "kaydedilenler".</td><td>Fresh day; goal met (ring completes, celebratory but silent); nothing due (suggests a story).</td><td><span class="tag t-mvp">MVP</span></td></tr>
+        <tr><td class="num-col">5</td><td><strong>Vocabulary feed</strong></td><td>The core screen. Full-bleed card stack, a thin progress bar at the top, two fallback buttons, undo toast. Mixes due reviews and new words per &sect;10.</td><td>Queue empty (goal met &rarr; celebrate + offer more); offline (works, banner only); image failed (typographic fallback card).</td><td><span class="tag t-mvp">MVP</span></td></tr>
+        <tr><td class="num-col">6</td><td><strong>Word detail</strong></td><td>Sheet from the deck, full screen when deep-linked. Large word, image, IPA + audio, TR meaning, EN definition, 3 examples with translations, synonym/antonym chips (tappable &rarr; that word), CEFR + POS, category tags, save / learned / suspend. "10 yaşındaymışım gibi anlat" reads the pre-generated explainer &mdash; instant, no API call.</td><td>Audio loading; explainer missing &rarr; on-demand fetch with skeleton.</td><td><span class="tag t-mvp">MVP</span></td></tr>
+        <tr><td class="num-col">7</td><td><strong>Saved words</strong></td><td>FlashList of thumb + word + TR meaning + a due badge. Filter by CEFR/category, sort by date/alphabetical. Swipe a row to unsave. Multi-select &rarr; "Bu kelimelerle hikâye" &mdash; the main bridge into the story feature.</td><td>Empty state explains what saving is for.</td><td><span class="tag t-mvp">MVP</span></td></tr>
+        <tr><td class="num-col">8</td><td><strong>Review session</strong></td><td>Same card component, different queue and framing: "Tekrar &mdash; 12 kelime". Four grade buttons instead of two (Again / Hard / Good / Easy) because a review is where the extra signal is worth the extra tap. Ends on a summary: retained, forgotten, next due.</td><td>Nothing due; session interrupted (resumable).</td><td><span class="tag t-mvp">MVP</span></td></tr>
+        <tr><td class="num-col">9</td><td><strong>Story generator</strong></td><td>Word picker (pre-filled with your 5 hardest words &mdash; the recommendation <em>is</em> the default), length selector (1/3/5 min), level (defaults to your level), optional genre. Shows remaining daily quota honestly: "Bugün 2 hikâye kaldı".</td><td>Fewer than 3 words selected (CTA disabled with a reason); quota exhausted (upgrade sheet); generating (streams).</td><td><span class="tag t-mvp">MVP</span></td></tr>
+        <tr><td class="num-col">10</td><td><strong>Story reader</strong></td><td>Editorial typography, generous measure, target words underlined in accent. Tap a word &rarr; compact popover with TR meaning + audio, and the tap is logged as a difficulty signal. Bottom bar: read-aloud (<code>expo-speech</code>), font size, save story. Ends with "Bu hikâyedeki kelimeler" and a review CTA.</td><td>Streaming in; offline (cached stories readable).</td><td><span class="tag t-mvp">MVP</span></td></tr>
+        <tr><td class="num-col">11</td><td><strong>Statistics</strong></td><td>Total learned, a 12-week activity heatmap, CEFR distribution bars, retention rate, best streak. Read from <code>daily_stats</code> &mdash; one local query, no spinner.</td><td>Under 7 days of data &rarr; show a "keep going" state rather than an empty chart.</td><td><span class="tag t-mvp">MVP</span></td></tr>
+        <tr><td class="num-col">12</td><td><strong>Profile / settings</strong></td><td>Level, daily goal, reminder time, TR translations on/off, sound/haptics, theme, data usage, sign out, delete account (required by both stores), and an honest "kelime bildir" report button.</td><td>Signed out (local progress preserved and offered for merge on sign-in).</td><td><span class="tag t-mvp">MVP</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 07 ============ -->
+<section id="s7">
+  <div class="eyebrow"><span class="num">07</span><em>Core user flow</em></div>
+  <h2>The two flows that matter</h2>
+
+  <h3>First run &mdash; goal: a first swipe within 45 seconds</h3>
+  <ol>
+    <li>Cold start. Native splash held while fonts load and <code>corpus.db</code> is copied into place (one-time, ~300&nbsp;ms).</li>
+    <li>Three onboarding panels made of real cards. Skippable.</li>
+    <li>Level: pick A1&ndash;C2, or take the 10-word placement swipe (which is itself the first taste of the core interaction &mdash; and its results seed <code>user_words</code>, so nothing is wasted).</li>
+    <li>Goal + reason + reminder time. Stored locally.</li>
+    <li><strong>Straight into the deck &mdash; no account required.</strong> Everything works locally; the sign-in wall is the single biggest first-run drop-off and there is no reason for it here.</li>
+    <li>Swipe 10 words. Goal ring fills. Streak starts at 1.</li>
+    <li><em>Now</em> the ask: "Progress'ini kaydet" &rarr; Apple / Google / email. On success, the local rows are uploaded and <code>profiles</code> is created. Decline is fine and remembered; the prompt returns at day 3.</li>
+  </ol>
+
+  <h3>Returning day &mdash; goal: a complete session in under 5 minutes</h3>
+  <ol>
+    <li>Notification at the chosen time: "12 kelime tekrar için hazır" (only if something is actually due &mdash; never a fake nudge).</li>
+    <li>Home shows one primary action. Tap.</li>
+    <li>Queue is assembled locally: overdue reviews first, then learning-queue words, then new words up to the remaining daily goal.</li>
+    <li>Each swipe: SQLite transaction (schedule + event + counters + outbox) in under a millisecond. Left-swipes re-queue for ~10 minutes later in the same session.</li>
+    <li>Goal met &rarr; ring completes, streak increments, and the app offers a natural exit instead of pushing another session.</li>
+    <li>If 5+ words are struggling, the story CTA appears, pre-filled with exactly those words. Generate &rarr; read &rarr; taps on highlighted words feed straight back into scheduling.</li>
+    <li>Outbox flushes on backgrounding. Nothing was ever blocked on the network.</li>
+  </ol>
+</section>
+
+<!-- ============ 08 ============ -->
+<section id="s8">
+  <div class="eyebrow"><span class="num">08</span><em>API &amp; AI</em></div>
+  <h2>What the AI does, where, and how often</h2>
+
+  <p>Model: <code>claude-opus-5</code> for everything, on the Messages API. Quality is the product here &mdash; a story with clumsy English or a wrong Turkish gloss damages trust permanently, and it is the one thing a user will screenshot. Cost is controlled by <em>calling less</em>, not by using a weaker model: pre-generation, content-hash caching, and quotas (&sect;15). All calls originate in Supabase Edge Functions; the app never holds the key.</p>
+
+  <h3>Three buckets</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Feature</th><th>When it runs</th><th>Mechanism</th></tr></thead>
+      <tbody>
+        <tr><td>TR meaning, EN definition, IPA, 3 examples + translations, synonyms, antonyms, kid-explainer</td><td><strong>Pre-generated</strong>, once per corpus release</td><td>Batch API, 20 words per request, structured JSON output, cached shared prompt. Stored in <code>words</code> / <code>word_examples</code> and shipped in <code>corpus.db</code>. <strong>Zero runtime cost, works offline.</strong></td></tr>
+        <tr><td>Story generation</td><td><strong>On demand</strong>, cached by content hash</td><td><code>generate-story</code>: check <code>stories.cache_key</code> first (hit &rarr; free, instant, cross-user), else stream from Claude and store.</td></tr>
+        <tr><td>Extra examples for one word; "explain differently"</td><td><strong>On demand</strong>, cached per word forever</td><td><code>more-examples</code> / <code>explain-word</code>: result is written back to <code>word_examples</code>, so the second user to ask gets a database read. The corpus improves itself.</td></tr>
+        <tr><td>Vocabulary recommendation ("words you're weak at")</td><td><strong>No AI at all</strong></td><td>A local SQL query over <code>user_words</code>: highest <code>lapses</code>, lowest <code>ease</code>, soonest <code>due_at</code>. Deterministic, instant, free. An LLM would be strictly worse here.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="decision">
+    <b>The "AI feature" that isn't an API call</b>
+    <p>The brief lists "recommending vocabulary based on user weaknesses" as an AI feature. It shouldn't be. Ranking by lapse count and ease is a <code>ORDER BY</code>, and it runs offline in microseconds. Reserve the model for generation &mdash; language it produces that we could not write ourselves.</p>
+  </div>
+
+  <h3>Pre-generation pipeline</h3>
+  <p><code>scripts/pipeline/02-enrich.ts</code> submits the corpus through the <strong>Message Batches API</strong> (50% cheaper, no latency requirement) with a stable system prompt so <strong>prompt caching</strong> covers the instruction block, and a JSON schema via <code>output_config.format</code> so every result validates before it touches the database. Batching 20 words per request amortises the instruction overhead roughly twenty-fold.</p>
+  <ul>
+    <li>Turkish glosses are the highest-risk output: the pipeline emits a QA report and the <strong>top 500 words get human review by a native speaker</strong> before publication. Non-negotiable &mdash; a wrong gloss on a common word is a one-star review.</li>
+    <li>Results are keyed by <code>(lemma, pos)</code> and idempotent, so a re-run only fills gaps.</li>
+    <li><code>content_version</code> bumps on any change, which is what lets the app pull a corpus delta instead of a whole new database.</li>
+  </ul>
+
+  <h3>Story generation contract</h3>
+<pre>POST /functions/v1/generate-story        <i>Authorization: Bearer &lt;user JWT&gt;</i>
+
+  <b>request</b>   { wordIds: string[3..8], length: 'short'|'medium'|'long',
+              cefr: 'A1'..'C2', genre?: string }
+
+  <b>function</b>   1. verify JWT → user_id
+             2. cacheKey = sha256(sorted(wordIds) + cefr + length + genre)
+             3. SELECT ... FROM stories WHERE cache_key = $1   <u>← cache hit ends here</u>
+             4. quota: COUNT(ai_usage WHERE kind='story' AND created_at > today)
+                       < (is_pro ? 30 : 3)                     <u>← else 429 quota</u>
+             5. load the 8 words' lemma/pos/tr_meaning from Postgres
+             6. Claude: streaming, adaptive thinking, effort 'medium',
+                structured output { title, body, highlights[] }
+                server-side refusal fallback enabled
+             7. INSERT stories + story_words + ai_usage(tokens, cost)
+             8. stream to client
+
+  <b>response</b>  SSE text chunks, then a final JSON envelope
+              { id, title, body, wordIds, cached: boolean }
+</pre>
+  <p>Prompt design does the heavy lifting on naturalness. The rules that matter: give the model the <em>story</em> as the goal and the words as constraints (not the reverse); allow inflection (<code>hesitate → hesitated</code>) and one repetition; require a real narrative arc with a specific setting; forbid vocabulary-lesson phrasing and definitions inside the prose; cap sentence length by CEFR band. Highlight positions come back as structured data, so the reader never has to string-match the prose to find the target words.</p>
+
+  <div class="decision warn">
+    <b>Two Opus-5 specifics to build in from the start</b>
+    <ul>
+      <li><strong>Handle <code>stop_reason: "refusal"</code>.</strong> It returns HTTP 200, so unchecked code renders an empty story. Enable the server-side fallback parameter and, if a refusal still lands, serve a pre-generated story for the same CEFR band with an honest message rather than an error screen.</li>
+      <li><strong>Stream everything.</strong> A long story with a high <code>max_tokens</code> risks a request timeout otherwise &mdash; and streaming is better UX regardless, because the wait becomes reading time.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 09 ============ -->
+<section id="s9">
+  <div class="eyebrow"><span class="num">09</span><em>Images</em></div>
+  <h2>Image strategy: build once, serve forever</h2>
+
+  <div class="decision">
+    <b>The rule everything follows</b>
+    <p>Images are produced <strong>once per word, offline, at corpus build time</strong> &mdash; never per user, never at runtime. One word has exactly one canonical image, generated in a shared art direction so the deck looks like one designed product rather than a scrape.</p>
+  </div>
+
+  <h3>Three tiers by word type</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Tier</th><th>Applies to</th><th>Source</th><th>Cost / 2,000 words</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>A &mdash; stock</strong></td>
+          <td>Concrete nouns and depictable verbs, ~55% of a general corpus (<em>harbour, whisk, sprint, cutlery</em>)</td>
+          <td>Pexels API search at build time, top candidates pulled, then a human picks in a small local review tool. Photographic, real, free to use commercially.</td>
+          <td class="num-col">$0 + review time</td>
+        </tr>
+        <tr>
+          <td><strong>B &mdash; generated</strong></td>
+          <td>Abstract words, ~40% (<em>reluctant, inevitable, deceive, hesitate</em>) &mdash; exactly where stock search fails</td>
+          <td>A fast image model (Flux Schnell / Imagen Fast class, ~$0.003 per image) with a <em>fixed</em> art-direction prompt plus a per-word <strong>scene</strong> description, not the word itself. 2 candidates per word, best one kept.</td>
+          <td class="num-col">~$5&ndash;12</td>
+        </tr>
+        <tr>
+          <td><strong>C &mdash; typographic</strong></td>
+          <td>Function words and anything that fails QA (<em>nevertheless, whereas</em>)</td>
+          <td>Deterministic gradient derived from a hash of the lemma, with the word set large in Fraunces. Generated on device, zero assets.</td>
+          <td class="num-col">$0</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Solving abstract words &mdash; the actual technique</h3>
+  <p>"Reluctant" has no photograph. The move is to <strong>ask the model for a scene, then render the scene</strong>. During enrichment, Claude already returns an <code>image_scene</code> field: one concrete, filmable moment that embodies the word &mdash; for <em>reluctant</em>, <em>"a young woman standing in an open doorway with a packed suitcase, looking back into the room, half-turned, morning light"</em>. That prose goes to the image model appended to a frozen style suffix:</p>
+<pre><i>&lt;scene from Claude&gt;</i> — <b>editorial photograph, single human subject,
+muted desaturated palette, soft directional window light, shallow
+depth of field, 35mm, no text, no watermark, no collage</b></pre>
+  <p>The frozen suffix is what buys visual coherence: 800 abstract words end up looking like one photographer shot them. And because the scene is a narrative moment, the image teaches the meaning instead of decorating it &mdash; which is the whole point of an image-first vocabulary app.</p>
+
+  <h3>Storage and delivery</h3>
+  <ul>
+    <li><strong>Three WebP variants per word</strong> &mdash; 240&nbsp;w (list thumb), 800&nbsp;w (card), 1200&nbsp;w (detail) &mdash; plus a <strong>blurhash</strong> string stored in <code>words.image_blurhash</code>. Roughly 60&ndash;120&nbsp;kB per word across all sizes.</li>
+    <li><strong>Supabase Storage behind its CDN</strong>, public-read bucket, immutable cache headers, filenames keyed by <code>word_id</code> + variant + content hash so a re-generation busts cache cleanly. The database stores a <em>path</em>, not a URL, so the CDN can be swapped for R2 without a migration.</li>
+    <li><strong>Top 300 card images bundled in the app.</strong> First run works fully offline and the first session never waits on a network image &mdash; roughly 6&ndash;10&nbsp;MB of binary for a materially better first impression.</li>
+    <li><strong>On device:</strong> <code>expo-image</code> with <code>cachePolicy="memory-disk"</code>, blurhash <code>placeholder</code>, <code>recyclingKey={word.id}</code>, and <code>Image.prefetch()</code> for the next 5 cards during idle. A cache-size cap is enforced in settings ("clear image cache").</li>
+  </ul>
+
+  <h3>Copyright, plainly</h3>
+  <ul>
+    <li><strong>No scraping</strong> of Google Images, Pinterest, or any site without a licence. This is the one legal exposure that can end the product, and it is entirely avoidable.</li>
+    <li>Stock comes only from providers whose licence permits commercial app use (Pexels, Unsplash). The <code>image_source</code> column records provider, photographer, and source URL for every image, whether or not attribution is required &mdash; so a licence question is answered with a query, not an audit.</li>
+    <li>Generated images come from a provider whose terms grant commercial rights to outputs, and the prompt explicitly excludes recognisable public figures, brands, and logos.</li>
+    <li>Every image passes an automated safety check plus a human pass on the top 500 &mdash; the words users see first are the ones a store reviewer sees.</li>
+  </ul>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <div class="eyebrow"><span class="num">10</span><em>Spaced repetition</em></div>
+  <h2>SM-2 Lite now, FSRS later &mdash; and the data to make that switch</h2>
+
+  <div class="decision">
+    <b>Recommendation</b>
+    <p>For the MVP, use a <strong>banded interval ladder with an ease multiplier</strong> &mdash; a simplified SM-2. It is about 40 lines of pure TypeScript, runs on device, is unit-testable with no mocks, and produces schedules indistinguishable from a heavier algorithm for a user's first few thousand reviews. Log every grade to <code>review_events</code> so <strong>FSRS</strong> (via <code>ts-fsrs</code>) can be dropped in during Phase 3 <em>using real history</em>.</p>
+  </div>
+
+  <p>Why not FSRS on day one: it is genuinely better, but it wants a 4-point grade signal and enough review history to be worth its complexity. The MVP's primary interaction is a binary swipe. Shipping FSRS against binary data means paying full complexity for a fraction of the benefit, and the migration path costs nothing as long as the event log exists from day one &mdash; which is exactly why <code>review_events</code> is in the schema before the algorithm needs it.</p>
+
+  <h3>Grades</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Grade</th><th>Deck (2-button)</th><th>Review (4-button)</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>0</code> Again</td><td>swipe left</td><td>"Bilmiyorum"</td><td>Failed &mdash; reset progress</td></tr>
+        <tr><td><code>1</code> Hard</td><td>&mdash;</td><td>"Zor"</td><td>Recalled, with effort</td></tr>
+        <tr><td><code>2</code> Good</td><td>swipe right</td><td>"Biliyorum"</td><td>Recalled normally</td></tr>
+        <tr><td><code>3</code> Easy</td><td>&mdash;</td><td>"Çok kolay"</td><td>Instant &mdash; skip ahead</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>The algorithm</h3>
+<pre><b>const</b> LADDER = [0, 1, 2, 4, 8, 16, 35, 90]   <i>// days, indexed by box 0..7</i>
+
+<b>function</b> schedule(w: UserWord, grade: 0|1|2|3, now: Date): UserWord {
+  <b>let</b> { box, ease, lapses, reps } = w
+  reps += 1
+
+  <b>switch</b> (grade) {
+    <b>case</b> 0:  <i>// Again — drop back, don't reset to zero: too punishing</i>
+      box = Math.max(0, box - 2)
+      ease = clamp(ease - 0.20, 1.3, 2.5)
+      lapses += 1
+      <b>return</b> { ...w, box, ease, lapses, reps, status: 'learning',
+               interval_days: 0,
+               <u>due_at: addMinutes(now, 10)</u>   <i>// same-session re-queue</i>
+             }
+    <b>case</b> 1:  <i>// Hard — hold the box, shorten the interval</i>
+      ease = clamp(ease - 0.15, 1.3, 2.5); <b>break</b>
+    <b>case</b> 2:  <i>// Good — advance one box</i>
+      box = Math.min(7, box + 1); <b>break</b>
+    <b>case</b> 3:  <i>// Easy — skip a box and stretch</i>
+      box = Math.min(7, box + 2)
+      ease = clamp(ease + 0.15, 1.3, 2.5); <b>break</b>
+  }
+
+  <b>const</b> base   = LADDER[box] * ease / 2.5        <i>// ease 2.5 ⇒ ladder as written</i>
+  <b>const</b> factor = grade === 1 ? 0.6 : grade === 3 ? 1.3 : 1
+  <b>const</b> days   = Math.max(1, base * factor) * jitter(0.9, 1.1)
+  <i>//                                            ↑ ±10% so cohorts don't clump
+  //                                              into one enormous review day</i>
+
+  <b>return</b> { ...w, box, ease, reps, interval_days: days,
+           due_at: addDays(now, days),
+           status: box >= 5 && lapses <= 2 ? 'learned'
+                 : box >= 3               ? 'review'
+                                          : 'learning' }
+}</pre>
+
+  <p>The brief's example falls out of this directly. A word marked unknown, then recalled each time: <strong>day 1</strong> unknown &rarr; box 0, back in 10 minutes; <strong>day 2</strong> good &rarr; box 1, +1 day; <strong>day 4</strong> good &rarr; box 2, +2 days; <strong>day 8</strong> good &rarr; box 3, +4 days &mdash; then 8, 16, 35, 90. Exactly the doubling curve described, produced by the ladder rather than hard-coded.</p>
+
+  <h3>Queue assembly &mdash; the other half of the algorithm</h3>
+  <p>Scheduling decides <em>when</em>; the queue builder decides <em>what you actually see</em>, and it matters just as much for how the app feels:</p>
+<pre><b>SELECT</b> ... <b>FROM</b> user_words uw <b>JOIN</b> words w <b>ON</b> w.id = uw.word_id
+<b>WHERE</b> uw.user_id = ?
+
+  <u>1. overdue</u>      status <b>in</b> ('learning','review') <b>AND</b> due_at &lt;= now
+                  <b>ORDER BY</b> due_at            <b>LIMIT</b> 40   <i>hard cap: never</i>
+                                                             <i>show a 200-card wall</i>
+  <u>2. re-queued</u>    due_at &lt;= now <b>AND</b> box = 0                <i>same-session misses</i>
+
+  <u>3. new</u>          status = 'new' <b>AND</b> w.cefr <b>in</b> (level, level±1)
+                  <b>ORDER BY</b> w.freq_rank    <b>LIMIT</b> (daily_goal − learned_today)
+
+<i>Interleave 3 reviews : 1 new word. Reviews first when the day is short —
+reviews protect what's already invested; new words are the reward.</i></pre>
+  <ul>
+    <li><strong>Daily caps:</strong> new words &le; <code>daily_goal</code>, reviews &le; 40. Uncapped SRS backlogs are the single most common reason people quit these apps.</li>
+    <li><strong>Level filter:</strong> your CEFR band &plusmn;1, ordered by corpus frequency &mdash; useful words before exotic ones.</li>
+    <li><strong>Story taps count.</strong> Tapping a highlighted word in a story is a failed recall: it records a grade-0 event at reduced weight, so the story quietly re-teaches.</li>
+    <li><strong>Leeches:</strong> after 8 lapses a word is flagged, and the review screen offers "suspend" &mdash; a per-user escape valve for a word that simply isn't landing yet.</li>
+    <li><strong>Streak fairness:</strong> the day boundary is the user's local midnight from <code>profiles.timezone</code>, and a completed session before midnight always counts. One "streak freeze" per month, granted silently.</li>
+  </ul>
+  <p><code>scheduler.ts</code> is a pure function with no I/O, so <code>scheduler.test.ts</code> covers the whole thing &mdash; ladder progression, ease clamps, lapse handling, the day-8 curve above &mdash; without a database or a mock in sight. It is the one part of this codebase that must be provably correct.</p>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="s11">
+  <div class="eyebrow"><span class="num">11</span><em>MVP scope</em></div>
+  <h2>What ships first &mdash; and what explicitly does not</h2>
+
+  <p>One sentence for the MVP: <strong>2,000 beautiful words you can swipe through offline, that come back when you forget them, and that turn into a story you want to read.</strong> If a feature isn't in that sentence, it is not in Phase 1.</p>
+
+  <div class="cols">
+    <div>
+      <h4>In</h4>
+      <ul>
+        <li>Onboarding: level + goal + reminder, no account required</li>
+        <li>Auth: Apple, Google, email &mdash; deferred until after the first session, with local-progress merge</li>
+        <li>2,000-word seeded corpus, A1&ndash;C1, all fields pre-generated</li>
+        <li>Swipe deck with the full card, undo, and 2-button fallback</li>
+        <li>Word detail sheet incl. the pre-generated "explain like I'm 10"</li>
+        <li>Save / learned / suspend</li>
+        <li>SM-2 Lite scheduling, entirely on-device</li>
+        <li>Review session with 4 grades</li>
+        <li>Daily goal, streak, 7-day strip</li>
+        <li>Saved words list with filters and multi-select &rarr; story</li>
+        <li>Category and CEFR browsing (12 categories)</li>
+        <li>Story generator (3/day free) + reader with tap-to-define</li>
+        <li>Statistics from local <code>daily_stats</code></li>
+        <li>Settings incl. delete account</li>
+        <li>Offline-first everything except new story generation</li>
+        <li>One local daily notification</li>
+        <li>Sentry, PostHog, EAS Update</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Out &mdash; and why</h4>
+      <ul>
+        <li><span class="tag t-out">cut</span> Leaderboards, friends, any social &mdash; needs scale to work at all; a dead leaderboard is worse than none</li>
+        <li><span class="tag t-out">cut</span> Pronunciation scoring / speech recognition &mdash; a whole product, and hard to do well</li>
+        <li><span class="tag t-out">cut</span> User-created decks and custom words &mdash; wait until people ask</li>
+        <li><span class="tag t-out">cut</span> Subscriptions &mdash; validate retention before building billing (quota UI ships, paywall doesn't)</li>
+        <li><span class="tag t-out">cut</span> Push notification server &mdash; local scheduling covers the daily reminder</li>
+        <li><span class="tag t-out">cut</span> Web app, iPad layout, widgets, watch</li>
+        <li><span class="tag t-out">cut</span> AI chat tutor &mdash; unbounded cost, unclear value</li>
+        <li><span class="tag t-out">cut</span> Grammar, listening, writing exercises &mdash; scope creep into a full course</li>
+        <li><span class="tag t-out">cut</span> FSRS &mdash; SM-2 Lite is sufficient; the event log preserves the option</li>
+        <li><span class="tag t-out">cut</span> C2 vocabulary &mdash; tiny audience, hardest content to get right</li>
+        <li><span class="tag t-out">cut</span> Multiple UI languages &mdash; Turkish + English only</li>
+        <li><span class="tag t-out">cut</span> Android tablet, RTL, dark/light toggle beyond system</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="s12">
+  <div class="eyebrow"><span class="num">12</span><em>Roadmap</em></div>
+  <h2>Three phases</h2>
+
+  <div class="phases">
+    <article class="phase p1">
+      <header><span class="dot"></span><h5>Phase 1 &mdash; MVP</h5></header>
+      <p class="when">Weeks 1&ndash;7 &middot; ship to TestFlight</p>
+      <ul>
+        <li>Content pipeline &rarr; 2,000 words with images and audio</li>
+        <li>Design tokens + card component</li>
+        <li>Swipe deck + SM-2 Lite + local SQLite</li>
+        <li>Detail sheet, saved words, categories</li>
+        <li>Auth + sync + Supabase schema and RLS</li>
+        <li>Story generator + reader</li>
+        <li>Home, stats, settings</li>
+        <li>Sentry, PostHog, EAS build/update</li>
+      </ul>
+    </article>
+    <article class="phase p2">
+      <header><span class="dot"></span><h5>Phase 2 &mdash; Growth</h5></header>
+      <p class="when">Weeks 8&ndash;16 &middot; after retention data</p>
+      <ul>
+        <li>Corpus to 6,000 words + C2 band</li>
+        <li>RevenueCat paywall: unlimited stories, full corpus, offline packs</li>
+        <li>Push server: smart re-engagement based on real due counts</li>
+        <li>Audio-first mode (listen and swipe)</li>
+        <li>Word search + full-text corpus browse</li>
+        <li>Weekly recap: "your 12 hardest words" as a story</li>
+        <li>Share card as an image &mdash; the organic growth loop</li>
+        <li>iPad layout, home-screen widget</li>
+        <li>Placement test that actually tunes level over time</li>
+      </ul>
+    </article>
+    <article class="phase p3">
+      <header><span class="dot"></span><h5>Phase 3 &mdash; Advanced AI</h5></header>
+      <p class="when">Month 4+ &middot; once history exists</p>
+      <ul>
+        <li>FSRS migration, fitted on real <code>review_events</code></li>
+        <li>Per-user difficulty model: your ease curve, not the corpus average</li>
+        <li>Personalised example sentences using your interests</li>
+        <li>Conversational practice using your learned words</li>
+        <li>Cloze/context exercises generated per word</li>
+        <li>Multi-episode serialised stories across sessions</li>
+        <li>Image regeneration for words with poor tap-through</li>
+        <li>Second L1 (Arabic, Spanish) &mdash; the pipeline is already language-parameterised</li>
+      </ul>
+    </article>
+  </div>
+
+  <p>Phase 2 starts only after Phase 1 answers one question: <strong>do day-7 and day-30 retention justify more building?</strong> If people don't come back for the deck, no amount of AI fixes it &mdash; and PostHog is in the MVP precisely so that answer is data, not opinion.</p>
+</section>
+
+<!-- ============ 13 ============ -->
+<section id="s13">
+  <div class="eyebrow"><span class="num">13</span><em>Build order</em></div>
+  <h2>Recommended implementation order</h2>
+
+  <p>Two principles: the <strong>content pipeline starts first</strong> because it is the long-lead item and everything visual depends on it, and the <strong>card is built second</strong> because if the card isn't beautiful, nothing else matters. Auth and sync come late deliberately &mdash; they are the best-understood, lowest-risk work here.</p>
+
+  <div class="scroll">
+    <table>
+      <thead><tr><th>#</th><th>Step</th><th>Done when</th><th>Week</th></tr></thead>
+      <tbody>
+        <tr><td class="num-col">1</td><td>Repo, Expo app, TS strict, Expo Router skeleton, EAS dev build on a real device</td><td>A dev build launches on device with a working tab bar</td><td class="num-col">1</td></tr>
+        <tr><td class="num-col">2</td><td>Design tokens, fonts, the ~14 UI primitives, both themes</td><td>A tokens screenshot screen renders correctly in light and dark</td><td class="num-col">1</td></tr>
+        <tr><td class="num-col">3</td><td><strong>Content pipeline, 200-word pilot</strong> &mdash; enrich + images + audio + QA report</td><td>200 words with images and audio in Postgres, reviewed by a native speaker</td><td class="num-col">1&ndash;2</td></tr>
+        <tr><td class="num-col">4</td><td><strong>The card component</strong>, hardcoded data, no gestures</td><td>It looks like the product. Iterate here until it does &mdash; this is the gate.</td><td class="num-col">2</td></tr>
+        <tr><td class="num-col">5</td><td>Swipe gesture, stack, overlays, haptics, springs</td><td>60&nbsp;fps drag on the oldest device you own, undo works</td><td class="num-col">2&ndash;3</td></tr>
+        <tr><td class="num-col">6</td><td>SQLite + Drizzle, schema, migrations, bundled <code>corpus.db</code> seeding</td><td>Deck reads from the local database, airplane mode on</td><td class="num-col">3</td></tr>
+        <tr><td class="num-col">7</td><td><code>scheduler.ts</code> + tests, then queue assembly</td><td>Test suite covers the ladder, lapses, clamps, and the day-8 curve</td><td class="num-col">3</td></tr>
+        <tr><td class="num-col">8</td><td>Detail sheet, audio playback, synonym navigation</td><td>Sheet opens over the card without losing deck position</td><td class="num-col">3&ndash;4</td></tr>
+        <tr><td class="num-col">9</td><td>Home dashboard, daily goal, streak, review session screen</td><td>A full daily loop is completable end to end, offline</td><td class="num-col">4</td></tr>
+        <tr><td class="num-col">10</td><td>Saved words, categories, CEFR filters (FlashList)</td><td>Smooth scroll over 2,000 rows with images</td><td class="num-col">4</td></tr>
+        <tr><td class="num-col">11</td><td>Supabase project: schema, RLS policies, storage buckets</td><td>RLS verified &mdash; user A provably cannot read user B's rows</td><td class="num-col">5</td></tr>
+        <tr><td class="num-col">12</td><td>Auth (Apple/Google/email) + local-progress merge on sign-in</td><td>Sign in on a second device and the deck state matches</td><td class="num-col">5</td></tr>
+        <tr><td class="num-col">13</td><td>Sync engine: outbox, push, pull, foreground trigger</td><td>Kill the app mid-session offline &mdash; nothing is lost, nothing duplicates</td><td class="num-col">5</td></tr>
+        <tr><td class="num-col">14</td><td><code>generate-story</code> Edge Function: quota, cache, streaming</td><td><code>curl</code> returns a streamed story; the second identical call is a cache hit</td><td class="num-col">6</td></tr>
+        <tr><td class="num-col">15</td><td>Story generator UI + reader with tap-to-define</td><td>Pick 5 words &rarr; read a story &rarr; taps register as review events</td><td class="num-col">6</td></tr>
+        <tr><td class="num-col">16</td><td>Statistics, profile, settings, delete account</td><td>Store-review requirements met</td><td class="num-col">6</td></tr>
+        <tr><td class="num-col">17</td><td><strong>Pipeline to full scale</strong> &mdash; 2,000 words, bundle top 300 images</td><td>Corpus published, <code>corpus.db</code> exported, app size acceptable</td><td class="num-col">6</td></tr>
+        <tr><td class="num-col">18</td><td>Sentry, PostHog, notification, empty/error/offline states everywhere</td><td>Every screen has a designed empty, loading, and error state</td><td class="num-col">7</td></tr>
+        <tr><td class="num-col">19</td><td>Performance pass: low-end device, cold start, memory, cache caps</td><td>Cold start &lt; 2&nbsp;s, no dropped frames on a 200-swipe session</td><td class="num-col">7</td></tr>
+        <tr><td class="num-col">20</td><td>TestFlight + Play internal test, 20 real Turkish-speaking users</td><td>Retention instrumented; feedback loop open</td><td class="num-col">7</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="decision">
+    <b>Step 4 is the real go/no-go</b>
+    <p>Do not proceed past the static card until it is genuinely beautiful with real content &mdash; real photo, real Turkish gloss, real IPA. Everything downstream assumes the card carries the product. Discovering in week 6 that it doesn't is the most expensive possible failure, and week 2 is cheap.</p>
+  </div>
+</section>
+
+<!-- ============ 14 ============ -->
+<section id="s14">
+  <div class="eyebrow"><span class="num">14</span><em>Risks</em></div>
+  <h2>Technical risks, ranked by what they actually cost</h2>
+
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Risk</th><th>Sev</th><th>Mitigation</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Turkish translation quality.</strong> A wrong gloss on a common word destroys trust in the whole corpus &mdash; and it is invisible to a non-native developer.</td>
+          <td class="sev-hi">High</td>
+          <td>Native-speaker review of the top 500 words before launch, gated in the pipeline. In-app "kelime bildir" on every card, feeding a review queue. Never publish a machine gloss for a high-frequency word unreviewed.</td>
+        </tr>
+        <tr>
+          <td><strong>App Store rejection under guideline 4.3 (spam).</strong> "Another vocabulary app" is a real, common rejection.</td>
+          <td class="sev-hi">High</td>
+          <td>The story generator and Turkish-native cards are genuine differentiation &mdash; lead with them in the review notes and screenshots. Original content and imagery throughout (no scraped assets, which is what usually triggers it). Have a written appeal ready.</td>
+        </tr>
+        <tr>
+          <td><strong>Swipe performance on low-end Android.</strong> The core interaction is also the most demanding one.</td>
+          <td class="sev-hi">High</td>
+          <td>Reanimated worklets only in the gesture path &mdash; zero React state during a drag. Test on a real budget device from week 2, not at the end. Only 3 cards mounted; images pre-decoded via prefetch.</td>
+        </tr>
+        <tr>
+          <td><strong>SecureStore's ~2&nbsp;KB per-item limit.</strong> Supabase sessions can exceed it, and it fails at runtime as a warning plus a lost session &mdash; not a build error.</td>
+          <td class="sev-md">Med</td>
+          <td>Ship a chunked storage adapter (split the value across <code>key.0</code>, <code>key.1</code>, …) from day one, and test the sign-in-and-relaunch path explicitly on both platforms.</td>
+        </tr>
+        <tr>
+          <td><strong>Turkish locale casing.</strong> <code>'I'.toLowerCase()</code> under a Turkish locale yields a dotless <code>ı</code>, silently breaking word lookup, search, and dedupe.</td>
+          <td class="sev-md">Med</td>
+          <td>All internal normalisation uses <code>toLocaleLowerCase('en-US')</code>, centralised in <code>lib/locale.ts</code>. Never call bare <code>toLowerCase()</code> on a lemma. Unit test with Turkish inputs.</td>
+        </tr>
+        <tr>
+          <td><strong>Generated images look uncanny or off-message</strong> for abstract words &mdash; the tier where we have least control.</td>
+          <td class="sev-md">Med</td>
+          <td>Scene-based prompting (&sect;9), a frozen style suffix, 2 candidates per word, human accept/reject in the review tool, and a typographic tier C fallback that always looks intentional. Track tap-through per word and regenerate the worst performers in Phase 3.</td>
+        </tr>
+        <tr>
+          <td><strong>Story latency and refusals.</strong> A 20-second wait or an empty response on the app's signature feature.</td>
+          <td class="sev-md">Med</td>
+          <td>Stream from the first token so reading starts immediately. Check <code>stop_reason</code> before rendering, enable server-side fallback, and keep a small set of pre-generated stories per CEFR band as the last resort. Cache by content hash so repeats are instant.</td>
+        </tr>
+        <tr>
+          <td><strong>Sync divergence across two devices</strong> &mdash; conflicting schedules producing duplicate or lost reviews.</td>
+          <td class="sev-md">Med</td>
+          <td>Per-row last-write-wins on <code>updated_at</code>; client-generated ids make event inserts idempotent; <code>is_saved</code> merges as OR. The append-only event log means the true history can always be replayed to rebuild state.</td>
+        </tr>
+        <tr>
+          <td><strong>Expo Go can't run the app.</strong> Notifications and several native modules need a development build, which surprises people mid-project.</td>
+          <td class="sev-lo">Low</td>
+          <td>Move to an EAS development build in week 1 (step 1) and never depend on Expo Go. Budget for iOS signing setup early.</td>
+        </tr>
+        <tr>
+          <td><strong>App binary size</strong> from bundled images and corpus.</td>
+          <td class="sev-lo">Low</td>
+          <td>WebP at display size, 300 images not 2,000, corpus as a compact SQLite file. Measure at step 17; if over ~120&nbsp;MB, cut bundled images to 150 and prefetch the rest on first launch.</td>
+        </tr>
+        <tr>
+          <td><strong>Corpus licensing.</strong> Dictionary content is copyrighted; scraping a commercial dictionary is a real legal exposure.</td>
+          <td class="sev-lo">Low</td>
+          <td>Word <em>lists</em> and frequency data from open sources (WordNet, open frequency corpora); all definitions, examples and glosses generated by us and therefore ours. No commercial dictionary text enters the pipeline.</td>
+        </tr>
+        <tr>
+          <td><strong>Reanimated / New Architecture upgrade churn</strong> across Expo SDK releases.</td>
+          <td class="sev-lo">Low</td>
+          <td>Pin the SDK for the whole MVP and upgrade deliberately after launch. Keep gesture code isolated in <code>features/deck/hooks</code> so an API change touches two files.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 15 ============ -->
+<section id="s15">
+  <div class="eyebrow"><span class="num">15</span><em>Cost</em></div>
+  <h2>Cost model and the levers that control it</h2>
+
+  <h3>One-time content build</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Item</th><th>Basis</th><th>Cost</th></tr></thead>
+      <tbody>
+        <tr><td>Corpus enrichment, 2,000 words</td><td>Claude Opus 5 via the Batch API (50% off: $2.50 in / $12.50 out per MTok), 20 words per request, cached instruction prefix. ~3.6&nbsp;M input + 1.2&nbsp;M output across the corpus.</td><td class="num-col">~$24</td></tr>
+        <tr><td>Images, ~800 abstract words</td><td>2 candidates each at ~$0.003</td><td class="num-col">~$5</td></tr>
+        <tr><td>Images, ~1,100 concrete words</td><td>Stock API &mdash; free, human selection time</td><td class="num-col">$0</td></tr>
+        <tr><td>Audio, 2,000 headwords</td><td>Batch TTS, once, ~$0.008/word</td><td class="num-col">~$16</td></tr>
+        <tr><td>Native-speaker QA, top 500</td><td>Human time</td><td class="num-col">the real cost</td></tr>
+        <tr><td><strong>Total</strong></td><td>The entire content library, owned outright, zero marginal cost per user</td><td class="num-col"><strong>&lt; $50</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>This is the whole argument for the two-plane architecture in &sect;3. Fifty dollars, spent once, gives every user a complete offline vocabulary library. The alternative &mdash; generating per user at runtime &mdash; would cost more than that in a single week at modest scale, and be slower and worse.</p>
+
+  <h3>Monthly running cost at 1,000 DAU</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Line</th><th>Assumption</th><th>Monthly</th></tr></thead>
+      <tbody>
+        <tr><td>Supabase Pro</td><td>Free tier through the MVP; Pro once real users arrive</td><td class="num-col">$25</td></tr>
+        <tr><td>Storage + CDN egress</td><td>~200&nbsp;MB of assets; heavy client caching and bundled first-run images</td><td class="num-col">~$5</td></tr>
+        <tr><td>Story generation</td><td>20% of DAU generate 1/day &asymp; 6,000/mo. ~800 in / ~800 out tokens each on Opus 5 &asymp; $0.024, less prompt caching on the shared prefix and ~15% cross-user cache hits.</td><td class="num-col">~$120</td></tr>
+        <tr><td>Explain / more-examples</td><td>Results written back to the corpus, so cost decays toward zero as coverage fills in</td><td class="num-col">~$10</td></tr>
+        <tr><td>Sentry + PostHog</td><td>Free tiers at this scale</td><td class="num-col">$0</td></tr>
+        <tr><td><strong>Total</strong></td><td><strong>&asymp; $0.16 per active user per month</strong></td><td class="num-col"><strong>~$160</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>A $4.99/mo Pro tier breaks even at roughly a 3&ndash;4% conversion rate &mdash; comfortable for this category. Note where the money is: <strong>story generation is 75% of the bill</strong>, which is exactly why the quota, the content-hash cache, and the story-history screen (re-read costs nothing) all exist.</p>
+
+  <h3>The levers, in order of leverage</h3>
+  <ol>
+    <li><strong>Pre-generate the corpus once.</strong> Turns the largest possible recurring cost into a $24 one-off. Single biggest decision in this document.</li>
+    <li><strong>Cache stories by content hash, across users.</strong> "reluctant + inevitable + glimpse, B2, medium" is a popular combination; the second person to ask pays nothing and waits nothing.</li>
+    <li><strong>Quota the free tier honestly.</strong> 3 stories/day covers real use and caps the tail. Enforced in the Edge Function against <code>ai_usage</code> &mdash; never client-side.</li>
+    <li><strong>Prompt caching on every shared prefix.</strong> The story system prompt and format instructions are identical across all users; keep volatile content (word list, level) strictly after the cache breakpoint, and verify with <code>cache_read_input_tokens</code> rather than assuming.</li>
+    <li><strong>Batch API for everything non-interactive.</strong> Half price, and the pipeline doesn't care about latency.</li>
+    <li><strong>Never generate an image at runtime.</strong> Runtime image generation would be roughly 100&times; the per-user cost of everything else combined.</li>
+    <li><strong>On-device TTS for sentences and stories.</strong> <code>expo-speech</code> is free and offline; paid TTS is reserved for the 2,000 pre-generated headwords.</li>
+    <li><strong>Run the SRS on the client.</strong> Zero server compute for the app's core algorithm, and it works offline. The backend is storage and sync, nothing more.</li>
+    <li><strong>Local SQLite reads.</strong> A swipe session generates zero database requests; only the batched outbox flush touches the network. This is what keeps Supabase on a $25 plan far past 1,000 users.</li>
+    <li><strong>Write AI results back into the corpus.</strong> Every on-demand explanation or example is generated at most once, ever, for all users. The product gets cheaper as it gets more used &mdash; the correct shape for this business.</li>
+  </ol>
+</section>
+
+<footer>
+  <p>Plan complete &mdash; 15 sections, decisions made rather than options listed. Nothing has been coded yet. Tell me what to change, or approve it and I'll start at step&nbsp;1: repo, Expo app, TypeScript strict, EAS development build on device.</p>
+</footer>
+
+</main>
+</div>
