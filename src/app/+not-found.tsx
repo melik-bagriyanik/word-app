@@ -1,23 +1,24 @@
-import { Link } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { useRouter } from 'expo-router';
+import { StyleSheet, View } from 'react-native';
 
+import { Button } from '@/components/ui/Button';
 import { Screen } from '@/components/ui/Screen';
+import { Text } from '@/components/ui/Text';
 import { spacing } from '@/theme/tokens';
-import { useTheme } from '@/theme/useTheme';
 
 export default function NotFoundScreen() {
-  const { c } = useTheme();
+  const router = useRouter();
 
   return (
     <Screen>
       <View style={styles.root}>
-        <Text style={[styles.title, { color: c.text }]}>Bu sayfa yok</Text>
-        <Text style={[styles.note, { color: c.text2 }]}>
+        <Text variant="title" center>
+          Bu sayfa yok
+        </Text>
+        <Text variant="bodySm" color="text2" center style={styles.note}>
           Aradığın ekran taşınmış ya da hiç var olmamış olabilir.
         </Text>
-        <Link href="/(tabs)" style={[styles.link, { color: c.accent }]}>
-          Ana sayfaya dön
-        </Link>
+        <Button label="Ana sayfaya dön" variant="secondary" onPress={() => router.replace('/(tabs)')} />
       </View>
     </Screen>
   );
@@ -25,7 +26,5 @@ export default function NotFoundScreen() {
 
 const styles = StyleSheet.create({
   root: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing[3] },
-  title: { fontSize: 24, fontWeight: '600', letterSpacing: -0.3 },
-  note: { fontSize: 15, lineHeight: 22, textAlign: 'center', maxWidth: 280 },
-  link: { marginTop: spacing[2], fontSize: 15, fontWeight: '500' },
+  note: { maxWidth: 280 },
 });

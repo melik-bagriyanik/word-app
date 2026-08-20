@@ -4,6 +4,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
+import { ToastHost } from '@/components/ui/Toast';
 import { useAppReady } from '@/hooks/useAppReady';
 import { useTheme } from '@/theme/useTheme';
 
@@ -42,7 +43,9 @@ export default function RootLayout() {
           <Stack.Screen name="categories" />
           <Stack.Screen name="stats" />
           <Stack.Screen name="settings" />
+          <Stack.Screen name="dev/tokens" />
         </Stack>
+        <ToastHost />
       </ThemeProvider>
     </GestureHandlerRootView>
   );
