@@ -11,13 +11,21 @@
 export {
   BookOpen,
   Bookmark,
+  BookmarkPlus,
+  Check,
   ChevronLeft,
+  ChevronRight,
   Flame,
   House,
+  Languages,
   Layers,
+  Play,
+  RotateCcw,
   Sparkles,
+  Square,
   User,
   Volume2,
+  X,
 } from 'lucide-react-native';
 
 export type { LucideIcon } from 'lucide-react-native';

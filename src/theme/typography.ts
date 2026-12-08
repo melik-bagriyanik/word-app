@@ -45,6 +45,12 @@ export const typography = {
     fontSize: 17,
     lineHeight: 25,
   },
+  /** Story paragraphs. Larger and looser than body: this is read for minutes, not scanned. */
+  reading: {
+    fontFamily: family.body,
+    fontSize: 18,
+    lineHeight: 30,
+  },
   bodySm: {
     fontFamily: family.body,
     fontSize: 15,
