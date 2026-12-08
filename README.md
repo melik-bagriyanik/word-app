@@ -2,7 +2,7 @@
 
 Türkçe konuşanlar için görsel odaklı İngilizce kelime öğrenme uygulaması. Her kelime tam ekran bir kart: bir fotoğraf, kelimenin kendisi, Türkçe karşılığı, telaffuzu ve kullanımını gösteren bir örnek cümle. Altta sessizce çalışan bir aralıklı tekrar motoru hangi kelimenin ne zaman geri geleceğine karar verir.
 
-> Durum: **geliştirme aşamasında.** 20 adımlık yol haritasının 1. adımı tamamlandı (proje iskeleti). Henüz özellik kodu yok.
+> Durum: **MVP akışı çalışıyor.** Kelime kartı destesi → "Öğreneceğim" havuzu → seviyeye göre hikâye üretimi → vurgulu kelimeli, sesli okunabilen hikâye okuyucu. Kelimeler şimdilik `src/data/mockWords.ts` içindeki 10 B1 kelimesinden, hikâyeler (`EXPO_PUBLIC_STORY_API_URL` tanımlanana kadar) yerel bir örnek üreticiden geliyor.
 
 ## Ürün
 
@@ -54,15 +54,29 @@ npx eas build --profile development --platform android
 
 ```
 src/
-├─ app/              expo-router rotaları — yalnızca yönlendirme
-│  ├─ (onboarding)/  welcome · level · goals · auth
-│  ├─ (tabs)/        ana sayfa · öğren · hikâyeler · profil
-│  ├─ word/[id]      story/[id]      review
-│  └─ saved · categories · stats · settings
-├─ components/ui/    tasarım sistemi ilkelleri
-├─ theme/            renk, boşluk ve yarıçap token'ları
+├─ app/                expo-router rotaları — yalnızca yönlendirme
+│  ├─ (tabs)/          index (kelime destesi) · stories (havuz + üretici) · profile
+│  ├─ story/[id]       etkileşimli hikâye okuyucu
+│  ├─ (onboarding)/    welcome · level · goals · auth            (yer tutucu)
+│  └─ word/[id] · review · saved · categories · stats · settings (yer tutucu)
+├─ components/
+│  ├─ ui/              tasarım sistemi ilkelleri (+ SpeakButton, ProgressBar)
+│  ├─ word/            WordCard · WordSheet (alttan açılan detay) · PoolWordRow
+│  └─ story/           StoryParagraphView · LevelPicker · StoryRow
+├─ store/              Zustand + AsyncStorage: useWordStore · useStoryStore · hidrasyon kapısı
+├─ services/           storyGenerator (mock ↔ Edge Function) · speech (expo-speech sarmalayıcı)
+├─ data/               mockWords · mockStoryLines · words (korpus erişimi)
+├─ lib/                storyMarkup — **kelime** ayrıştırma ve çekimli eşleştirme
+├─ types/ · constants/
+├─ theme/              renk, boşluk, yarıçap ve tipografi token'ları
 └─ hooks/
 ```
+
+## Hikâye üretici
+
+`src/services/storyGenerator.ts` iki arka uçla çalışır. `EXPO_PUBLIC_STORY_API_URL` boşsa yerel örnek üretici kullanılır; doluysa bu adrese `POST` atılır. İstek/yanıt sözleşmesi dosyanın başında yazılı. Gemini, OpenAI ya da Claude çağrısı Edge Function içinde yapılır; model anahtarı uygulamaya hiç girmez. Değişkenler için [`.env.example`](.env.example).
+
+`expo-speech` ve AsyncStorage native modül içerir. Development build kullanıyorsan bu paketler eklendikten sonra `npx expo run:android` ile yeniden derle. iOS'ta cihaz sessiz moddayken `expo-speech` ses çıkarmaz.
 
 Adlandırma: rotalar küçük harf (birer URL oldukları için), bileşenler PascalCase. İş mantığı `app/` içine girmez — böylece navigasyon yapısı mantığa dokunmadan değiştirilebilir.
 
