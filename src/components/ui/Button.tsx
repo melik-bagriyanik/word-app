@@ -8,8 +8,8 @@ import { useTheme } from '@/theme/useTheme';
 
 type Variant = 'primary' | 'secondary' | 'ghost';
 
-/** Fill colour of a primary button. `know` and `learn` are the two deck answers. */
-type Tone = 'accent' | 'know' | 'learn';
+/** Fill colour of a primary button. `know` and `unknown` are the two deck answers. */
+type Tone = 'accent' | 'know' | 'unknown' | 'learn';
 
 type Props = {
   label: string;

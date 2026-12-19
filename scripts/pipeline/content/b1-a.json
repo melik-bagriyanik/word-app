@@ -1,0 +1,1138 @@
+[
+  {
+    "id": "advice",
+    "word": "advice",
+    "partOfSpeech": "noun",
+    "level": "B1",
+    "phonetic": "/ədˈvaɪs/",
+    "meaningTr": "tavsiye, öğüt",
+    "definitionEn": "an opinion someone gives you about what you should do",
+    "example": "My grandmother gave me some good advice before my first day at work.",
+    "exampleTr": "İlk iş günümden önce büyükannem bana güzel öğütler verdi.",
+    "examples": [
+      {
+        "en": "I followed the doctor's advice and started walking every morning.",
+        "tr": "Doktorun tavsiyesine uydum ve her sabah yürüyüşe çıkmaya başladım."
+      },
+      {
+        "en": "Can you give me some advice about which laptop to buy?",
+        "tr": "Hangi dizüstü bilgisayarı alsam, bana bir tavsiye verebilir misin?"
+      }
+    ],
+    "synonyms": [
+      "guidance",
+      "suggestion",
+      "recommendation"
+    ],
+    "antonyms": [],
+    "explainerTr": "Dışarı çıkarken annen “Montunu al, hava soğuk” der ya, işte bu bir tavsiyedir. Tavsiye, senin iyiliğin için söylenen ve sana yol gösteren sözlerdir.",
+    "categories": [
+      "relationships",
+      "daily-life"
+    ],
+    "imageQuery": "grandmother giving advice",
+    "imageScene": "At the front door, a grandmother straightens her grandson's new work jacket and speaks to him warmly, raising one finger, while he listens and smiles."
+  },
+  {
+    "id": "audience",
+    "word": "audience",
+    "partOfSpeech": "noun",
+    "level": "B1",
+    "phonetic": "/ˈɔːdiəns/",
+    "meaningTr": "seyirci, izleyici, dinleyici",
+    "definitionEn": "the people who watch or listen to a performance, speech, or show",
+    "example": "The audience stood up and clapped when the young pianist finished playing.",
+    "exampleTr": "Genç piyanist çalmayı bitirince seyirciler ayağa kalkıp alkışladı.",
+    "examples": [
+      {
+        "en": "The speaker asked the audience to turn off their phones.",
+        "tr": "Konuşmacı, dinleyicilerden telefonlarını kapatmalarını istedi."
+      },
+      {
+        "en": "Her cooking videos are very popular with a young audience.",
+        "tr": "Onun yemek videoları genç izleyiciler arasında çok popüler."
+      }
+    ],
+    "synonyms": [
+      "spectators",
+      "viewers",
+      "listeners"
+    ],
+    "antonyms": [],
+    "explainerTr": "Okul gösterisinde sen sahnede şarkı söylerken karşında oturup seni izleyen, sonunda da coşkuyla alkışlayan insanların hepsi seyircidir.",
+    "categories": [
+      "culture"
+    ],
+    "imageQuery": "concert audience standing ovation",
+    "imageScene": "In a warmly lit concert hall, rows of people rise from their seats and clap as a young pianist stands and bows beside the piano."
+  },
+  {
+    "id": "career",
+    "word": "career",
+    "partOfSpeech": "noun",
+    "level": "B1",
+    "phonetic": "/kəˈrɪr/",
+    "meaningTr": "kariyer, meslek hayatı",
+    "definitionEn": "the job or series of jobs someone does during their working life",
+    "example": "He began his career as a waiter and now owns two restaurants.",
+    "exampleTr": "Kariyerine garson olarak başladı, şimdi ise iki restoranın sahibi.",
+    "examples": [
+      {
+        "en": "She wants a career in medicine, so she studies very hard.",
+        "tr": "Tıp alanında kariyer yapmak istiyor, bu yüzden çok sıkı çalışıyor."
+      },
+      {
+        "en": "My mother is retiring after a long career as a bus driver.",
+        "tr": "Annem, otobüs şoförü olarak geçen uzun bir meslek hayatının ardından emekli oluyor."
+      }
+    ],
+    "synonyms": [
+      "profession",
+      "occupation"
+    ],
+    "antonyms": [],
+    "explainerTr": "Bir aşçının önce mutfakta bulaşık yıkayıp yıllar içinde kendi restoranını açtığını düşün. İş hayatında attığı bu adımların hepsi onun kariyerini oluşturur.",
+    "categories": [
+      "work"
+    ],
+    "imageQuery": "proud restaurant owner",
+    "imageScene": "A smiling middle-aged man in a neat apron stands in the doorway of his busy restaurant, holding an old photo of himself as a young waiter."
+  },
+  {
+    "id": "ceremony",
+    "word": "ceremony",
+    "partOfSpeech": "noun",
+    "level": "B1",
+    "phonetic": "/ˈserəmoʊni/",
+    "meaningTr": "tören, merasim",
+    "definitionEn": "a formal event held on an important occasion, such as a wedding",
+    "example": "Our whole family went to my sister's graduation ceremony last summer.",
+    "exampleTr": "Geçen yaz ablamın mezuniyet törenine ailecek gittik.",
+    "examples": [
+      {
+        "en": "Their wedding ceremony took place in a garden full of flowers.",
+        "tr": "Nikâh törenleri çiçeklerle dolu bir bahçede yapıldı."
+      },
+      {
+        "en": "At the opening ceremony of the new library, children cut a red ribbon.",
+        "tr": "Yeni kütüphanenin açılış töreninde kırmızı kurdeleyi çocuklar kesti."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "explainerTr": "Mezuniyet gününde herkesin şık giyinip bahçede toplandığı, diplomaların tek tek verilip alkışlandığı o özel kutlamayı düşün; işte o bir törendir.",
+    "categories": [
+      "culture"
+    ],
+    "imageQuery": "graduation ceremony family",
+    "imageScene": "Outside a university hall, a young woman in a graduation gown and cap hugs her parents and little brother while other graduates celebrate behind them."
+  },
+  {
+    "id": "competition",
+    "word": "competition",
+    "partOfSpeech": "noun",
+    "level": "B1",
+    "phonetic": "/ˌkɑːmpəˈtɪʃn/",
+    "meaningTr": "yarışma, müsabaka",
+    "definitionEn": "an organized event in which people try to win by being the best",
+    "example": "Our class won first prize in the school's science competition this year.",
+    "exampleTr": "Sınıfımız bu yıl okulun bilim yarışmasında birinci oldu.",
+    "examples": [
+      {
+        "en": "She entered a cooking competition and made a chocolate cake.",
+        "tr": "Bir yemek yarışmasına katıldı ve çikolatalı bir pasta yaptı."
+      },
+      {
+        "en": "The photography competition is open to anyone over sixteen.",
+        "tr": "Fotoğraf yarışmasına on altı yaşından büyük herkes katılabilir."
+      }
+    ],
+    "synonyms": [
+      "contest"
+    ],
+    "antonyms": [],
+    "explainerTr": "Okulda herkesin en güzel resmi yapmaya çalıştığı, en iyisine de kupa verilen bir gün düşün; işte bu bir yarışmadır.",
+    "categories": [
+      "learning",
+      "culture"
+    ],
+    "imageQuery": "students science fair trophy",
+    "imageScene": "In a school gym, three excited students stand beside their volcano model while a teacher hands them a shiny gold trophy and classmates clap."
+  },
+  {
+    "id": "crowd",
+    "word": "crowd",
+    "partOfSpeech": "noun",
+    "level": "B1",
+    "phonetic": "/kraʊd/",
+    "meaningTr": "kalabalık",
+    "definitionEn": "a large group of people together in one place",
+    "example": "A huge crowd waited outside the stadium for the gates to open.",
+    "exampleTr": "Kocaman bir kalabalık, stadın önünde kapıların açılmasını bekledi.",
+    "examples": [
+      {
+        "en": "We lost each other in the crowd at the festival.",
+        "tr": "Festivaldeki kalabalıkta birbirimizi kaybettik."
+      },
+      {
+        "en": "A small crowd gathered around the street musician.",
+        "tr": "Sokak müzisyeninin etrafında küçük bir kalabalık toplandı."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "explainerTr": "Lunaparkta ya da bir konserde omuz omuza duran, sayamayacağın kadar çok insanı düşün; işte bu bir kalabalıktır.",
+    "categories": [
+      "daily-life",
+      "culture"
+    ],
+    "imageQuery": "crowd outside stadium",
+    "imageScene": "Hundreds of fans in plain colorful scarves stand packed together outside a stadium gate at dusk, waiting and chatting as staff prepare to open it."
+  },
+  {
+    "id": "equipment",
+    "word": "equipment",
+    "partOfSpeech": "noun",
+    "level": "B1",
+    "phonetic": "/ɪˈkwɪpmənt/",
+    "meaningTr": "ekipman, donanım, teçhizat",
+    "definitionEn": "the tools, machines, or other things you need for a particular activity",
+    "example": "We packed all our camping equipment into the car the night before.",
+    "exampleTr": "Bütün kamp ekipmanımızı bir gece önceden arabaya yükledik.",
+    "examples": [
+      {
+        "en": "The gym bought new equipment, so it's always busy now.",
+        "tr": "Spor salonu yeni aletler aldı, o yüzden artık hep kalabalık."
+      },
+      {
+        "en": "This camera is the most expensive piece of equipment in our studio.",
+        "tr": "Bu kamera, stüdyomuzdaki en pahalı ekipman."
+      }
+    ],
+    "synonyms": [
+      "gear",
+      "kit"
+    ],
+    "antonyms": [],
+    "explainerTr": "Kampa giderken yanına çadır, uyku tulumu ve el feneri alırsın ya; bir işi yapabilmek için gereken bu alet ve eşyaların hepsi ekipmandır.",
+    "categories": [
+      "work",
+      "travel"
+    ],
+    "imageQuery": "camping gear car trunk",
+    "imageScene": "In a driveway at night under a porch light, a father and daughter squeeze a tent, sleeping bags and a cooler into the open trunk of a car."
+  },
+  {
+    "id": "harvest",
+    "word": "harvest",
+    "partOfSpeech": "noun",
+    "level": "B1",
+    "phonetic": "/ˈhɑːrvɪst/",
+    "meaningTr": "hasat, ürün toplama",
+    "definitionEn": "the time or work of gathering crops from the fields",
+    "example": "Every September, the whole family helps with the apple harvest on Grandpa's farm.",
+    "exampleTr": "Her eylül bütün aile, dedemin çiftliğindeki elma hasadına katılır.",
+    "examples": [
+      {
+        "en": "During the harvest, farmers often work from sunrise until dark.",
+        "tr": "Hasat döneminde çiftçiler çoğu zaman gün doğumundan hava kararana kadar çalışır."
+      },
+      {
+        "en": "After the rice harvest, the village holds a big dinner for everyone.",
+        "tr": "Pirinç hasadından sonra köyde herkes için büyük bir yemek verilir."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "explainerTr": "Baharda bahçeye ektiğin domatesler yaz sonunda kıpkırmızı olunca hepsini sepetlere toplarsın. Çiftçilerin tarlalarda yaptığı bu büyük toplama işine hasat denir.",
+    "categories": [
+      "nature",
+      "food"
+    ],
+    "imageQuery": "family apple harvest orchard",
+    "imageScene": "In a sunny orchard, a grandfather on a ladder hands red apples to his granddaughter while her parents fill wooden crates nearby."
+  },
+  {
+    "id": "ingredient",
+    "word": "ingredient",
+    "partOfSpeech": "noun",
+    "level": "B1",
+    "phonetic": "/ɪnˈɡriːdiənt/",
+    "meaningTr": "malzeme, bileşen",
+    "definitionEn": "one of the things that are mixed together to make a dish or product",
+    "example": "She checked that she had all the ingredients before baking the birthday cake.",
+    "exampleTr": "Doğum günü pastasını yapmadan önce bütün malzemelerin tamam olup olmadığını kontrol etti.",
+    "examples": [
+      {
+        "en": "Tomatoes, cheese and fresh basil are the main ingredients of this pizza.",
+        "tr": "Bu pizzanın ana malzemeleri domates, peynir ve taze fesleğen."
+      },
+      {
+        "en": "If you have an allergy, always read the ingredients on the label.",
+        "tr": "Alerjin varsa etiketteki içindekiler listesini mutlaka oku."
+      }
+    ],
+    "synonyms": [
+      "component"
+    ],
+    "antonyms": [],
+    "explainerTr": "Kek yapmak için un, yumurta, süt ve şekeri bir kâsede karıştırırsın ya; işte bunların her biri kekin bir malzemesidir.",
+    "categories": [
+      "food"
+    ],
+    "imageQuery": "baking ingredients kitchen counter",
+    "imageScene": "In a sunny kitchen, a young woman in an apron points at bowls of flour, sugar, eggs, butter and milk lined up beside an empty cake pan."
+  },
+  {
+    "id": "interview",
+    "word": "interview",
+    "partOfSpeech": "noun",
+    "level": "B1",
+    "phonetic": "/ˈɪntərvjuː/",
+    "meaningTr": "mülakat, iş görüşmesi",
+    "definitionEn": "a formal meeting where someone asks you questions to decide whether to hire you",
+    "example": "He wore his best suit to the job interview and arrived ten minutes early.",
+    "exampleTr": "İş görüşmesine en güzel takım elbisesiyle gitti ve on dakika erken vardı.",
+    "examples": [
+      {
+        "en": "I have an interview at a big hotel on Monday morning.",
+        "tr": "Pazartesi sabahı büyük bir otelde iş görüşmem var."
+      },
+      {
+        "en": "She was nervous before the interview, but she answered every question calmly.",
+        "tr": "Mülakattan önce gergindi ama bütün soruları sakince cevapladı."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "explainerTr": "Bir işe girmek isteyen kişi patronun karşısına oturur ve “Neleri iyi yaparsın?” gibi soruları cevaplar. Bu soru-cevap buluşması bir mülakattır.",
+    "categories": [
+      "work"
+    ],
+    "imageQuery": "job interview office",
+    "imageScene": "In a bright office, a young man in a dark suit shakes hands with a smiling female manager across a desk before sitting down for his interview."
+  },
+  {
+    "id": "landscape",
+    "word": "landscape",
+    "partOfSpeech": "noun",
+    "level": "B1",
+    "phonetic": "/ˈlændskeɪp/",
+    "meaningTr": "manzara, arazi",
+    "definitionEn": "the way a large area of land looks, especially in the countryside",
+    "example": "From the train window, we watched the green landscape turn into snowy mountains.",
+    "exampleTr": "Tren penceresinden yeşil manzaranın yavaş yavaş karlı dağlara dönüşmesini izledik.",
+    "examples": [
+      {
+        "en": "The landscape here is flat, so it's perfect for cycling.",
+        "tr": "Buradaki arazi dümdüz, bu yüzden bisiklet sürmek için mükemmel."
+      },
+      {
+        "en": "My uncle loves painting the landscape around his village.",
+        "tr": "Amcam, köyünün çevresindeki manzarayı resmetmeye bayılıyor."
+      }
+    ],
+    "synonyms": [
+      "scenery",
+      "view"
+    ],
+    "antonyms": [],
+    "explainerTr": "Arabayla giderken camdan baktığında gördüğün tepeler, tarlalar, ağaçlar ve dağlar birlikte kocaman bir tablo gibidir; işte o tablo bir manzaradır.",
+    "categories": [
+      "nature",
+      "travel"
+    ],
+    "imageQuery": "train window mountain landscape",
+    "imageScene": "A boy and his mother sit by a train window, faces close to the glass, watching green valleys and distant snowy peaks slide past."
+  },
+  {
+    "id": "memory",
+    "word": "memory",
+    "partOfSpeech": "noun",
+    "level": "B1",
+    "phonetic": "/ˈmeməri/",
+    "meaningTr": "anı, hatıra",
+    "definitionEn": "something from the past that you remember",
+    "example": "Looking at old photos brought back happy memories of our summers at the beach.",
+    "exampleTr": "Eski fotoğraflara bakmak, sahilde geçirdiğimiz yazların tatlı anılarını canlandırdı.",
+    "examples": [
+      {
+        "en": "My earliest memory is of a big snowstorm when I was three.",
+        "tr": "En eski anım, üç yaşındayken yaşadığımız büyük bir kar fırtınası."
+      },
+      {
+        "en": "My best memory from school is the day our class went camping.",
+        "tr": "Okul yıllarımdan en güzel anım, sınıfça kampa gittiğimiz gün."
+      }
+    ],
+    "synonyms": [
+      "recollection"
+    ],
+    "antonyms": [],
+    "explainerTr": "Geçen yaz sahilde kumdan kale yaptığın günü gözlerini kapatınca hâlâ görebiliyor musun? İşte aklında saklı kalan o güzel an bir anıdır.",
+    "categories": [
+      "emotions",
+      "relationships"
+    ],
+    "imageQuery": "family looking photo album",
+    "imageScene": "On a sofa, a grandmother and her teenage grandson laugh together as they turn the pages of an old photo album full of beach pictures."
+  },
+  {
+    "id": "neighborhood",
+    "word": "neighborhood",
+    "partOfSpeech": "noun",
+    "level": "B1",
+    "phonetic": "/ˈneɪbərhʊd/",
+    "meaningTr": "mahalle, semt, civar",
+    "definitionEn": "a small area of a town or city where people live",
+    "example": "Our neighborhood has a small park where children play after school.",
+    "exampleTr": "Mahallemizde çocukların okuldan sonra oynadığı küçük bir park var.",
+    "examples": [
+      {
+        "en": "Is there a good bakery in this neighborhood?",
+        "tr": "Bu civarda iyi bir fırın var mı?"
+      },
+      {
+        "en": "Last year we moved to a quiet neighborhood near the river.",
+        "tr": "Geçen yıl nehre yakın, sakin bir semte taşındık."
+      }
+    ],
+    "synonyms": [
+      "district",
+      "area"
+    ],
+    "antonyms": [],
+    "explainerTr": "Evinin etrafındaki sokaklar, köşedeki bakkal, parkta oynadığın arkadaşların ve selam verdiğin komşular; hepsi birlikte senin mahalleni oluşturur.",
+    "categories": [
+      "home",
+      "daily-life"
+    ],
+    "imageQuery": "children playing neighborhood park",
+    "imageScene": "On a sunny afternoon, children with school backpacks run onto a small playground between tree-lined houses while two neighbors chat on a nearby bench."
+  },
+  {
+    "id": "opportunity",
+    "word": "opportunity",
+    "partOfSpeech": "noun",
+    "level": "B1",
+    "phonetic": "/ˌɑːpərˈtuːnəti/",
+    "meaningTr": "fırsat, imkân",
+    "definitionEn": "a time or situation that makes it possible to do something you want",
+    "example": "The summer job at the zoo was a great opportunity to work with animals.",
+    "exampleTr": "Hayvanat bahçesindeki yaz işi, hayvanlarla çalışmak için harika bir fırsattı.",
+    "examples": [
+      {
+        "en": "If you get the opportunity, visit the old town at night.",
+        "tr": "Fırsat bulursan eski şehri bir de gece gez."
+      },
+      {
+        "en": "The new hospital will create job opportunities for young people in the town.",
+        "tr": "Yeni hastane, kasabadaki gençler için iş imkânları yaratacak."
+      }
+    ],
+    "synonyms": [
+      "chance"
+    ],
+    "antonyms": [],
+    "explainerTr": "Öğretmen “Kim okul gösterisinde şarkı söylemek ister?” diye sorduğunda parmağını kaldırabilirsin; bu, kaçırmaman gereken güzel bir fırsattır.",
+    "categories": [
+      "work"
+    ],
+    "imageQuery": "teenager zookeeper feeding giraffe",
+    "imageScene": "At a sunny zoo, a teenage girl in a green uniform shirt holds out lettuce to a tall giraffe, her face full of wonder and excitement."
+  },
+  {
+    "id": "pollution",
+    "word": "pollution",
+    "partOfSpeech": "noun",
+    "level": "B1",
+    "phonetic": "/pəˈluːʃn/",
+    "meaningTr": "kirlilik, çevre kirliliği",
+    "definitionEn": "harmful substances that make the air, water, or land dirty",
+    "example": "Because of the air pollution, we couldn't see the mountains behind the city.",
+    "exampleTr": "Hava kirliliği yüzünden şehrin arkasındaki dağları göremedik.",
+    "examples": [
+      {
+        "en": "Factories that pour waste into rivers cause serious pollution.",
+        "tr": "Atıklarını nehirlere döken fabrikalar ciddi bir kirliliğe yol açıyor."
+      },
+      {
+        "en": "Cycling to work is one small way to reduce pollution.",
+        "tr": "İşe bisikletle gitmek, kirliliği azaltmanın küçük bir yolu."
+      }
+    ],
+    "synonyms": [
+      "contamination"
+    ],
+    "antonyms": [],
+    "explainerTr": "Bacalardan çıkan kara duman havayı, denize atılan poşetler de suyu kirletir. Doğanın böyle kirlenip hastalanmasına kirlilik denir.",
+    "categories": [
+      "nature"
+    ],
+    "imageQuery": "smog city skyline mountains",
+    "imageScene": "From a rooftop, a young man in a face mask looks out over a city covered in thick gray smog, the mountains behind it barely visible."
+  },
+  {
+    "id": "reward",
+    "word": "reward",
+    "partOfSpeech": "noun",
+    "level": "B1",
+    "phonetic": "/rɪˈwɔːrd/",
+    "meaningTr": "ödül, mükâfat",
+    "definitionEn": "something given to you because you worked hard or did something good",
+    "example": "As a reward for cleaning his room, Dad took him out for ice cream.",
+    "exampleTr": "Odasını topladığı için babası onu ödül olarak dondurma yemeye götürdü.",
+    "examples": [
+      {
+        "en": "The family is offering a reward to anyone who finds their lost dog.",
+        "tr": "Aile, kaybolan köpeklerini bulana ödül verecek."
+      },
+      {
+        "en": "For a teacher, seeing her students succeed is the best reward.",
+        "tr": "Bir öğretmen için öğrencilerinin başarısını görmek en büyük ödüldür."
+      }
+    ],
+    "synonyms": [
+      "prize"
+    ],
+    "antonyms": [
+      "punishment"
+    ],
+    "explainerTr": "Bütün hafta ödevlerini zamanında bitirdin diye annen seni sinemaya götürürse, bu güzel sürpriz senin ödülündür. İyi bir şey yaptığın için sana söylenen kocaman bir “aferin” gibidir.",
+    "categories": [
+      "relationships",
+      "character"
+    ],
+    "imageQuery": "father son ice cream",
+    "imageScene": "On a park bench on a summer evening, a smiling father hands his young son a big ice cream cone, and the boy grins proudly."
+  },
+  {
+    "id": "schedule",
+    "word": "schedule",
+    "partOfSpeech": "noun",
+    "level": "B1",
+    "phonetic": "/ˈskedʒuːl/",
+    "meaningTr": "program, takvim, çizelge",
+    "definitionEn": "a plan that lists what you will do and when you will do it",
+    "example": "Her schedule is so busy this week that she eats lunch at her desk.",
+    "exampleTr": "Bu hafta programı o kadar yoğun ki öğle yemeğini masasında yiyor.",
+    "examples": [
+      {
+        "en": "We made a schedule for cleaning the house, and everyone has one day.",
+        "tr": "Ev temizliği için bir program yaptık, herkesin bir günü var."
+      },
+      {
+        "en": "The project is on schedule, so we'll finish by Friday.",
+        "tr": "Proje planlandığı gibi ilerliyor, yani cumaya kadar bitireceğiz."
+      }
+    ],
+    "synonyms": [
+      "timetable",
+      "plan",
+      "agenda"
+    ],
+    "antonyms": [],
+    "explainerTr": "Pazartesi yüzme, salı piyano, çarşamba ödev günü… Hangi gün, hangi saatte ne yapacağını gösteren bu plan senin programındır.",
+    "categories": [
+      "work",
+      "daily-life"
+    ],
+    "imageQuery": "woman eating lunch desk",
+    "imageScene": "A young woman eats a sandwich at her office desk while glancing at a laptop calendar packed with colorful meeting blocks."
+  },
+  {
+    "id": "shelter",
+    "word": "shelter",
+    "partOfSpeech": "noun",
+    "level": "B1",
+    "phonetic": "/ˈʃeltər/",
+    "meaningTr": "barınak, sığınak",
+    "definitionEn": "a place or building that protects you from bad weather or danger",
+    "example": "When the storm started, the hikers found shelter in a small wooden hut.",
+    "exampleTr": "Fırtına başlayınca yürüyüşçüler küçük, ahşap bir kulübeye sığındı.",
+    "examples": [
+      {
+        "en": "We waited in the bus shelter until the rain stopped.",
+        "tr": "Yağmur dinene kadar üstü kapalı otobüs durağında bekledik."
+      },
+      {
+        "en": "My cousin adopted a cat from the animal shelter.",
+        "tr": "Kuzenim hayvan barınağından bir kedi sahiplendi."
+      }
+    ],
+    "synonyms": [
+      "refuge",
+      "cover"
+    ],
+    "antonyms": [],
+    "explainerTr": "Fırtına çıktığında kuşlar ağaç kovuklarına, sen de evine koşarsın. Seni yağmurdan, soğuktan ve tehlikeden koruyan bu güvenli yerlere barınak denir.",
+    "categories": [
+      "home",
+      "nature"
+    ],
+    "imageQuery": "hikers wooden hut rain",
+    "imageScene": "A man and a woman in wet rain jackets hurry through the door of a small wooden mountain hut as dark clouds pour rain over the trail."
+  },
+  {
+    "id": "souvenir",
+    "word": "souvenir",
+    "partOfSpeech": "noun",
+    "level": "B1",
+    "phonetic": "/ˌsuːvəˈnɪr/",
+    "meaningTr": "hatıra, hediyelik eşya",
+    "definitionEn": "something you buy or keep to remember a place you visited",
+    "example": "She buys a fridge magnet as a souvenir from every city she visits.",
+    "exampleTr": "Gittiği her şehirden hatıra olarak bir buzdolabı magneti alıyor.",
+    "examples": [
+      {
+        "en": "These seashells are souvenirs from our summer vacation.",
+        "tr": "Bu deniz kabukları, yaz tatilimizden kalma hatıralar."
+      },
+      {
+        "en": "The shops near the castle sell cheap souvenirs to tourists.",
+        "tr": "Kalenin yakınındaki dükkânlar turistlere ucuz hediyelik eşyalar satıyor."
+      }
+    ],
+    "synonyms": [
+      "keepsake",
+      "memento"
+    ],
+    "antonyms": [],
+    "explainerTr": "Tatilden dönerken aldığın küçük bir anahtarlık, ona her baktığında o güzel günleri aklına getirir. Gezdiğin bir yeri hatırlamak için aldığın böyle şeylere hatıra denir.",
+    "categories": [
+      "travel"
+    ],
+    "imageQuery": "tourist souvenir stall magnets",
+    "imageScene": "At a busy seaside market stall, a young woman holds up a colorful fridge magnet shaped like a little boat, smiling as she decides to buy it."
+  },
+  {
+    "id": "stranger",
+    "word": "stranger",
+    "partOfSpeech": "noun",
+    "level": "B1",
+    "phonetic": "/ˈstreɪndʒər/",
+    "meaningTr": "yabancı, tanımadık biri",
+    "definitionEn": "a person you do not know",
+    "example": "A kind stranger helped me carry my heavy suitcase up the station stairs.",
+    "exampleTr": "Tanımadığım nazik biri, ağır valizimi istasyonun merdivenlerinden yukarı taşımama yardım etti.",
+    "examples": [
+      {
+        "en": "Our dog barks at every stranger who walks past the house.",
+        "tr": "Köpeğimiz evin önünden geçen her yabancıya havlıyor."
+      },
+      {
+        "en": "At first we were strangers, but now we're best friends.",
+        "tr": "Başta birbirimize yabancıydık ama şimdi en iyi arkadaşız."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [
+      "friend",
+      "acquaintance"
+    ],
+    "explainerTr": "Parkta ilk kez gördüğün, adını bilmediğin ve daha önce hiç konuşmadığın biri senin için bir yabancıdır. Ama bazen tek bir “merhaba” ile yabancılar arkadaş olur.",
+    "categories": [
+      "relationships"
+    ],
+    "imageQuery": "stranger helping suitcase stairs",
+    "imageScene": "On busy station stairs, a tall young man smiles and lifts one end of a heavy suitcase for an older woman he has never met."
+  },
+  {
+    "id": "tradition",
+    "word": "tradition",
+    "partOfSpeech": "noun",
+    "level": "B1",
+    "phonetic": "/trəˈdɪʃn/",
+    "meaningTr": "gelenek, âdet",
+    "definitionEn": "a custom that a family or group has followed for a long time",
+    "example": "In our family, it's a tradition to make pancakes together every Sunday morning.",
+    "exampleTr": "Bizim ailede her pazar sabahı hep birlikte pankek yapmak bir gelenektir.",
+    "examples": [
+      {
+        "en": "Watching fireworks at midnight is a New Year's tradition in many cities.",
+        "tr": "Gece yarısı havai fişekleri izlemek, birçok şehirde bir yılbaşı geleneğidir."
+      },
+      {
+        "en": "At our school, it's a tradition for final-year students to plant a tree.",
+        "tr": "Okulumuzda son sınıf öğrencilerinin ağaç dikmesi bir gelenektir."
+      }
+    ],
+    "synonyms": [
+      "custom"
+    ],
+    "antonyms": [],
+    "explainerTr": "Ninen de, annen de her yılbaşında aynı kurabiyeleri pişirdiyse ve şimdi sen de pişiriyorsan, bu sizin ailenizin bir geleneğidir. Büyüklerden küçüklere geçen güzel bir alışkanlık gibidir.",
+    "categories": [
+      "culture",
+      "relationships"
+    ],
+    "imageQuery": "family making pancakes together",
+    "imageScene": "On a sunny Sunday morning, a father flips pancakes at the stove while his two daughters and their grandmother set the table in pajamas, laughing."
+  },
+  {
+    "id": "volunteer",
+    "word": "volunteer",
+    "partOfSpeech": "noun",
+    "level": "B1",
+    "phonetic": "/ˌvɑːlənˈtɪr/",
+    "meaningTr": "gönüllü",
+    "definitionEn": "a person who does a job without being paid, usually to help others",
+    "example": "On Saturday morning, volunteers in yellow vests cleaned the whole beach.",
+    "exampleTr": "Cumartesi sabahı sarı yelekli gönüllüler bütün sahili temizledi.",
+    "examples": [
+      {
+        "en": "We need volunteers to help at the school festival on Sunday.",
+        "tr": "Pazar günkü okul şenliğinde yardım edecek gönüllülere ihtiyacımız var."
+      },
+      {
+        "en": "My grandfather works as a volunteer at the hospital, helping visitors find their way.",
+        "tr": "Dedem hastanede gönüllü olarak çalışıyor ve ziyaretçilere yol gösteriyor."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "explainerTr": "Bazı insanlar hiç para almadan, sırf iyilik olsun diye sokak hayvanlarına mama dağıtır ya da parkı temizler. Böyle kalbinden gelerek yardım eden kişiye gönüllü denir.",
+    "categories": [
+      "culture",
+      "work"
+    ],
+    "imageQuery": "volunteers beach cleanup",
+    "imageScene": "On a bright morning beach, a group of volunteers of all ages in yellow vests and gloves pick up litter and fill large bags together."
+  },
+  {
+    "id": "wildlife",
+    "word": "wildlife",
+    "partOfSpeech": "noun",
+    "level": "B1",
+    "phonetic": "/ˈwaɪldlaɪf/",
+    "meaningTr": "yaban hayatı, vahşi yaşam",
+    "definitionEn": "animals and birds that live freely in nature, not on farms or in homes",
+    "example": "From our car, we watched wildlife such as zebras and elephants by the river.",
+    "exampleTr": "Arabamızın içinden, nehir kenarındaki zebra ve fil gibi vahşi hayvanları izledik.",
+    "examples": [
+      {
+        "en": "Building new roads can be dangerous for local wildlife.",
+        "tr": "Yeni yollar yapmak, bölgedeki yaban hayatı için tehlikeli olabilir."
+      },
+      {
+        "en": "My daughter loves watching wildlife documentaries about the ocean.",
+        "tr": "Kızım okyanusla ilgili vahşi yaşam belgeselleri izlemeye bayılıyor."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "explainerTr": "Ormanda dolaşan tilkiler, gökyüzünde süzülen kartallar, nehirde yüzen balıklar kimsenin evcil hayvanı değildir. Doğada özgürce yaşayan bu canlıların hepsine birden yaban hayatı denir.",
+    "categories": [
+      "nature",
+      "travel"
+    ],
+    "imageQuery": "safari elephants zebras river",
+    "imageScene": "From an open safari vehicle, a family with binoculars quietly watches elephants and zebras drinking side by side at a muddy river at sunset."
+  },
+  {
+    "id": "award",
+    "word": "award",
+    "partOfSpeech": "noun",
+    "level": "B1",
+    "phonetic": "/əˈwɔːrd/",
+    "meaningTr": "ödül",
+    "definitionEn": "a prize or honor given officially to someone for a special achievement",
+    "example": "She smiled proudly as she received the award for best young scientist.",
+    "exampleTr": "En iyi genç bilim insanı ödülünü alırken gururla gülümsedi.",
+    "examples": [
+      {
+        "en": "The film won three awards, including best music.",
+        "tr": "Film, en iyi müzik dâhil üç ödül kazandı."
+      },
+      {
+        "en": "Our local bakery got an award for the best bread in town.",
+        "tr": "Mahallemizdeki fırın, şehrin en iyi ekmeği ödülünü aldı."
+      }
+    ],
+    "synonyms": [
+      "prize",
+      "honor"
+    ],
+    "antonyms": [],
+    "explainerTr": "Yılın en çok kitap okuyan öğrencisi seçilip sahnede alkışlar arasında kupanı aldığını düşün. Başarın için herkesin önünde verilen bu kupa bir ödüldür.",
+    "categories": [
+      "culture",
+      "work"
+    ],
+    "imageQuery": "woman receiving award stage",
+    "imageScene": "On a brightly lit stage, a young female scientist in a smart blazer holds up a glass trophy and smiles proudly as the audience applauds."
+  },
+  {
+    "id": "factory",
+    "word": "factory",
+    "partOfSpeech": "noun",
+    "level": "B1",
+    "phonetic": "/ˈfæktəri/",
+    "meaningTr": "fabrika",
+    "definitionEn": "a building where people use machines to make products in large numbers",
+    "example": "At the chocolate factory, workers in white caps check every bar carefully.",
+    "exampleTr": "Çikolata fabrikasında beyaz boneli işçiler her tableti dikkatle kontrol ediyor.",
+    "examples": [
+      {
+        "en": "My grandmother worked in a shoe factory for thirty years.",
+        "tr": "Büyükannem otuz yıl boyunca bir ayakkabı fabrikasında çalıştı."
+      },
+      {
+        "en": "The old factory by the river is now a modern art museum.",
+        "tr": "Nehir kenarındaki eski fabrika artık bir modern sanat müzesi."
+      }
+    ],
+    "synonyms": [
+      "plant"
+    ],
+    "antonyms": [],
+    "explainerTr": "Her gün yediğin bisküviler de giydiğin ayakkabılar da kocaman makinelerin çalıştığı büyük binalarda yapılır. Bir şeylerin çok sayıda üretildiği bu yerlere fabrika denir.",
+    "categories": [
+      "work"
+    ],
+    "imageQuery": "chocolate factory workers",
+    "imageScene": "Inside a bright chocolate factory, two workers in white caps and gloves inspect rows of chocolate bars moving past them on a long conveyor belt."
+  },
+  {
+    "id": "emergency",
+    "word": "emergency",
+    "partOfSpeech": "noun",
+    "level": "B1",
+    "phonetic": "/ɪˈmɜːrdʒənsi/",
+    "meaningTr": "acil durum",
+    "definitionEn": "a sudden, dangerous situation that you must deal with immediately",
+    "example": "The flight attendant showed us what to do in an emergency.",
+    "exampleTr": "Kabin memuru bize acil bir durumda ne yapmamız gerektiğini gösterdi.",
+    "examples": [
+      {
+        "en": "Keep some water and snacks in your car for emergencies.",
+        "tr": "Acil durumlar için arabanda biraz su ve atıştırmalık bulundur."
+      },
+      {
+        "en": "We left the party early because of a family emergency.",
+        "tr": "Ailede acil bir durum çıktığı için partiden erken ayrıldık."
+      }
+    ],
+    "synonyms": [
+      "crisis"
+    ],
+    "antonyms": [],
+    "explainerTr": "Biri düşüp ayağını incittiğinde ya da evde bir boru patlayıp her yer suyla dolduğunda hemen bir şey yapmak gerekir. Beklemeye hiç vakit olmayan böyle anlara acil durum denir.",
+    "categories": [
+      "daily-life",
+      "travel"
+    ],
+    "imageQuery": "flight attendant safety demonstration",
+    "imageScene": "In the aisle of a plane before takeoff, a male flight attendant holds up a yellow oxygen mask while passengers in their seats watch carefully."
+  },
+  {
+    "id": "admire",
+    "word": "admire",
+    "partOfSpeech": "verb",
+    "level": "B1",
+    "phonetic": "/ədˈmaɪər/",
+    "meaningTr": "hayran olmak, takdir etmek",
+    "definitionEn": "to respect and like someone very much for what they are or do",
+    "example": "The children admired the firefighter and asked her lots of questions about her job.",
+    "exampleTr": "Çocuklar itfaiyeci kadına hayran kaldı ve ona mesleğiyle ilgili bir sürü soru sordu.",
+    "examples": [
+      {
+        "en": "I admire my older sister because she never gives up.",
+        "tr": "Ablama hayranım, çünkü o asla pes etmez."
+      },
+      {
+        "en": "I really admire people who can speak several languages.",
+        "tr": "Birkaç dil konuşabilen insanlara gerçekten hayranım."
+      }
+    ],
+    "synonyms": [
+      "respect",
+      "look up to"
+    ],
+    "antonyms": [
+      "despise",
+      "look down on"
+    ],
+    "explainerTr": "Bir arkadaşın her gün çalışıp sonunda gitarı çok güzel çalmayı öğrenince içinden “Vay be, ne harika!” dersin ya; işte birini böyle içtenlikle beğenip ona saygı duymaya hayran olmak denir.",
+    "categories": [
+      "emotions",
+      "relationships"
+    ],
+    "imageQuery": "children meeting female firefighter",
+    "imageScene": "In a school playground, a group of wide-eyed children gather around a smiling female firefighter in full uniform, raising their hands to ask questions."
+  },
+  {
+    "id": "apologize",
+    "word": "apologize",
+    "partOfSpeech": "verb",
+    "level": "B1",
+    "phonetic": "/əˈpɑːlədʒaɪz/",
+    "meaningTr": "özür dilemek",
+    "definitionEn": "to say that you are sorry for doing something wrong",
+    "example": "He apologized to his little sister for breaking her favorite mug.",
+    "exampleTr": "Kız kardeşinin en sevdiği kupayı kırdığı için ondan özür diledi.",
+    "examples": [
+      {
+        "en": "She apologized for being late and bought everyone coffee.",
+        "tr": "Geç kaldığı için özür diledi ve herkese kahve ısmarladı."
+      },
+      {
+        "en": "The airline apologized to passengers for the three-hour delay.",
+        "tr": "Havayolu şirketi, üç saatlik rötar için yolculardan özür diledi."
+      }
+    ],
+    "synonyms": [
+      "say sorry"
+    ],
+    "antonyms": [],
+    "explainerTr": "Koşarken yanlışlıkla arkadaşının dondurmasını düşürünce ona “Çok üzgünüm, kusura bakma” dersin ya; işte buna özür dilemek denir.",
+    "categories": [
+      "relationships",
+      "character"
+    ],
+    "imageQuery": "boy apologizing broken mug",
+    "imageScene": "In a sunny kitchen, a boy holds the pieces of a broken mug and looks sorry, while his little sister stares at them with tearful eyes."
+  },
+  {
+    "id": "argue",
+    "word": "argue",
+    "partOfSpeech": "verb",
+    "level": "B1",
+    "phonetic": "/ˈɑːrɡjuː/",
+    "meaningTr": "tartışmak, atışmak",
+    "definitionEn": "to talk angrily with someone because you disagree with them",
+    "example": "The two brothers argued about who would sit in the front seat.",
+    "exampleTr": "İki kardeş, ön koltuğa kim oturacak diye tartıştı.",
+    "examples": [
+      {
+        "en": "Our neighbors often argue loudly late at night.",
+        "tr": "Komşularımız gece geç saatlerde sık sık yüksek sesle tartışıyor."
+      },
+      {
+        "en": "Let's not argue about money—we're on vacation!",
+        "tr": "Para yüzünden tartışmayalım, tatildeyiz!"
+      }
+    ],
+    "synonyms": [
+      "quarrel",
+      "fight"
+    ],
+    "antonyms": [
+      "agree"
+    ],
+    "explainerTr": "Sen “Kırmızı balon benim!” dersin, kardeşin “Hayır, benim!” der ve sesleriniz gitgide yükselir. Anlaşamadığınız için böyle kızgın kızgın konuşmanıza tartışmak denir.",
+    "categories": [
+      "relationships",
+      "emotions"
+    ],
+    "imageQuery": "siblings arguing car seat",
+    "imageScene": "Beside an open car door, two young brothers point at each other and shout while their mother stands behind them with her hand on her forehead."
+  },
+  {
+    "id": "attract",
+    "word": "attract",
+    "partOfSpeech": "verb",
+    "level": "B1",
+    "phonetic": "/əˈtrækt/",
+    "meaningTr": "çekmek, cezbetmek",
+    "definitionEn": "to make people or animals come to a place or feel interested",
+    "example": "The bright flowers in her garden attract lots of bees and butterflies.",
+    "exampleTr": "Bahçesindeki rengârenk çiçekler pek çok arıyı ve kelebeği kendine çekiyor.",
+    "examples": [
+      {
+        "en": "The old castle attracts thousands of tourists every summer.",
+        "tr": "Eski kale her yaz binlerce turisti kendine çekiyor."
+      },
+      {
+        "en": "His funny red hat attracted everyone's attention at the meeting.",
+        "tr": "Komik kırmızı şapkası toplantıda herkesin dikkatini çekti."
+      }
+    ],
+    "synonyms": [
+      "draw",
+      "pull in"
+    ],
+    "antonyms": [
+      "repel"
+    ],
+    "explainerTr": "Mutfaktan mis gibi kurabiye kokusu gelince evdeki herkes bir anda oraya koşar ya; işte o güzel koku herkesi kendine çekmiştir.",
+    "categories": [
+      "nature",
+      "travel"
+    ],
+    "imageQuery": "bees butterflies garden flowers",
+    "imageScene": "In a sunny backyard garden, an older woman kneels beside bright purple and yellow flowers as bees and butterflies circle and land on the blossoms."
+  },
+  {
+    "id": "avoid",
+    "word": "avoid",
+    "partOfSpeech": "verb",
+    "level": "B1",
+    "phonetic": "/əˈvɔɪd/",
+    "meaningTr": "kaçınmak, uzak durmak",
+    "definitionEn": "to keep away from something, or to try not to do it",
+    "example": "He walked around the puddle to avoid getting his new shoes wet.",
+    "exampleTr": "Yeni ayakkabıları ıslanmasın diye su birikintisinin etrafından dolaştı.",
+    "examples": [
+      {
+        "en": "We left home at six to avoid the heavy traffic.",
+        "tr": "Yoğun trafiğe yakalanmamak için evden saat altıda çıktık."
+      },
+      {
+        "en": "Why are you avoiding me? You haven't answered my calls for days.",
+        "tr": "Neden benden kaçıyorsun? Günlerdir telefonlarıma cevap vermiyorsun."
+      }
+    ],
+    "synonyms": [
+      "stay away from",
+      "dodge"
+    ],
+    "antonyms": [
+      "face",
+      "confront"
+    ],
+    "explainerTr": "Dişlerin çürümesin diye akşamları şekerli şeyler yemezsin ya; işte bir şeyden bilerek uzak durmaya kaçınmak denir.",
+    "categories": [
+      "daily-life"
+    ],
+    "imageQuery": "man stepping around puddle",
+    "imageScene": "On a wet city sidewalk after the rain, a young man in new white sneakers takes a big careful step around a wide puddle."
+  },
+  {
+    "id": "compete",
+    "word": "compete",
+    "partOfSpeech": "verb",
+    "level": "B1",
+    "phonetic": "/kəmˈpiːt/",
+    "meaningTr": "yarışmak, rekabet etmek",
+    "definitionEn": "to try to win or to be more successful than others",
+    "example": "Fifty runners from ten countries will compete in Sunday's mountain race.",
+    "exampleTr": "Pazar günkü dağ koşusunda on ülkeden elli koşucu yarışacak.",
+    "examples": [
+      {
+        "en": "Small shops find it hard to compete with big supermarkets.",
+        "tr": "Küçük dükkânlar büyük süpermarketlerle rekabet etmekte zorlanıyor."
+      },
+      {
+        "en": "My twin sisters always compete to see who can finish their homework first.",
+        "tr": "İkiz kız kardeşlerim ödevini ilk kim bitirecek diye hep yarışıyor."
+      }
+    ],
+    "synonyms": [
+      "contend"
+    ],
+    "antonyms": [
+      "cooperate"
+    ],
+    "explainerTr": "Teneffüste “Bakalım bahçenin sonuna ilk kim varacak!” deyip arkadaşlarınla koşarsın ya; birinci olmak için başkalarıyla böyle mücadele etmeye yarışmak denir.",
+    "categories": [
+      "work",
+      "culture"
+    ],
+    "imageQuery": "runners start line race",
+    "imageScene": "At a misty mountain start line, men and women runners in bright jerseys crouch side by side, waiting for the signal to begin the race."
+  },
+  {
+    "id": "complain",
+    "word": "complain",
+    "partOfSpeech": "verb",
+    "level": "B1",
+    "phonetic": "/kəmˈpleɪn/",
+    "meaningTr": "şikâyet etmek, yakınmak",
+    "definitionEn": "to say that you are unhappy or annoyed about something",
+    "example": "He called the waiter over to complain that his soup was cold.",
+    "exampleTr": "Çorbasının soğuk olduğundan şikâyet etmek için garsonu çağırdı.",
+    "examples": [
+      {
+        "en": "My little brother always complains when it's his turn to wash the dishes.",
+        "tr": "Bulaşık sırası kendisine gelince küçük kardeşim hep söylenir."
+      },
+      {
+        "en": "Passengers complained about the dirty seats on the train.",
+        "tr": "Yolcular trendeki kirli koltuklardan şikâyet etti."
+      }
+    ],
+    "synonyms": [
+      "grumble",
+      "whine"
+    ],
+    "antonyms": [
+      "praise"
+    ],
+    "explainerTr": "Yemekte sevmediğin bir sebze çıkınca “Of, yine mi bu!” diye mızırdanırsın ya; bir şeyden memnun olmadığını böyle söylemeye şikâyet etmek denir.",
+    "categories": [
+      "daily-life",
+      "emotions"
+    ],
+    "imageQuery": "customer complaining cold soup",
+    "imageScene": "In a cozy restaurant, an older man points at his bowl of soup and frowns while a young waitress leans in to listen apologetically."
+  },
+  {
+    "id": "decorate",
+    "word": "decorate",
+    "partOfSpeech": "verb",
+    "level": "B1",
+    "phonetic": "/ˈdekəreɪt/",
+    "meaningTr": "süslemek, dekore etmek",
+    "definitionEn": "to make something look nicer by adding pretty things to it",
+    "example": "The kids decorated the classroom with balloons for their teacher's birthday.",
+    "exampleTr": "Çocuklar öğretmenlerinin doğum günü için sınıfı balonlarla süsledi.",
+    "examples": [
+      {
+        "en": "She decorated the cake with strawberries and white chocolate.",
+        "tr": "Pastayı çilek ve beyaz çikolatayla süsledi."
+      },
+      {
+        "en": "They decorated their new apartment with plants and colorful pictures.",
+        "tr": "Yeni dairelerini bitkiler ve renkli tablolarla dekore ettiler."
+      }
+    ],
+    "synonyms": [
+      "adorn"
+    ],
+    "antonyms": [],
+    "explainerTr": "Odanın duvarlarına en sevdiğin resimleri asıp masana renkli bir lamba koyarsın ya; işte bir yeri böyle daha güzel göstermeye süslemek denir.",
+    "categories": [
+      "home",
+      "daily-life"
+    ],
+    "imageQuery": "children decorating classroom balloons",
+    "imageScene": "In a sunny classroom, excited children tape colorful balloons and paper streamers to the walls while one girl hides a gift behind the teacher's desk."
+  },
+  {
+    "id": "encourage",
+    "word": "encourage",
+    "partOfSpeech": "verb",
+    "level": "B1",
+    "phonetic": "/ɪnˈkɜːrɪdʒ/",
+    "meaningTr": "cesaretlendirmek, teşvik etmek",
+    "definitionEn": "to give someone the confidence to do something or to keep trying",
+    "example": "Her parents encouraged her to keep trying when she fell off her bike.",
+    "exampleTr": "Bisikletten düşünce annesiyle babası onu pes etmemesi için cesaretlendirdi.",
+    "examples": [
+      {
+        "en": "Our teacher encourages us to ask questions in class.",
+        "tr": "Öğretmenimiz bizi derste soru sormaya teşvik ediyor."
+      },
+      {
+        "en": "The crowd encouraged the last runner with loud cheers.",
+        "tr": "Seyirciler, en son gelen koşucuyu coşkulu tezahüratlarla yüreklendirdi."
+      }
+    ],
+    "synonyms": [
+      "motivate",
+      "support",
+      "cheer on"
+    ],
+    "antonyms": [
+      "discourage"
+    ],
+    "explainerTr": "Yüzmeyi öğrenirken suya girmekten korktuğunda annen “Hadi, sen yaparsın, ben buradayım!” der ya; işte sana böyle güç ve cesaret vermeye cesaretlendirmek denir.",
+    "categories": [
+      "relationships",
+      "emotions"
+    ],
+    "imageQuery": "parents teaching daughter bike",
+    "imageScene": "In a quiet park, a young girl in a helmet climbs back onto her bike after a fall while her mother and father clap and cheer her on."
+  }
+]

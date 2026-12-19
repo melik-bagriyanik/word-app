@@ -1,42 +1,42 @@
-import { Image } from 'expo-image';
 import { StyleSheet, View } from 'react-native';
 
-import { Check } from '@/components/ui/Icon';
+import { Info, Square, SquareCheck } from '@/components/ui/Icon';
 import { Pressable } from '@/components/ui/Pressable';
-import { SpeakButton } from '@/components/ui/SpeakButton';
 import { Text } from '@/components/ui/Text';
+import { WordImage } from '@/components/word/WordImage';
 import { radius, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 import type { Word } from '@/types/word';
 
 type Props = {
   word: Word;
-  /** Opens the word sheet. */
-  onOpen: () => void;
-  /** "Öğrendim" — takes the word out of the pool. */
-  onLearned: () => void;
+  selected: boolean;
+  /** True when the story already has its maximum and this word isn't in it. */
+  locked: boolean;
+  /** Why the word is offered: "zorlandın", "kaydettin". */
+  reason: string;
+  onToggle: () => void;
+  /** Opens the word's meaning over the list. */
+  onInfo: () => void;
 };
 
-/** One word in the story pool: tap for detail, speaker to hear it, tick when learned. */
-export function PoolWordRow({ word, onOpen, onLearned }: Props) {
+/** One word in the story picker: the row toggles it, the info button shows its meaning. */
+export function PoolWordRow({ word, selected, locked, reason, onToggle, onInfo }: Props) {
   const { c } = useTheme();
+  const Box = selected ? SquareCheck : Square;
 
   return (
     <View style={styles.root}>
       <Pressable
-        onPress={onOpen}
+        onPress={locked ? undefined : onToggle}
         scaleOnPress={false}
-        accessibilityRole="button"
-        accessibilityLabel={`${word.word}, ${word.meaningTr}`}
-        accessibilityHint="Kelimenin ayrıntılarını açar"
-        style={styles.main}>
-        <Image
-          source={{ uri: word.imageUrl }}
-          recyclingKey={word.id}
-          contentFit="cover"
-          transition={150}
-          style={[styles.thumb, { backgroundColor: c.surface2 }]}
-        />
+        accessibilityRole="checkbox"
+        accessibilityState={{ checked: selected, disabled: locked }}
+        accessibilityLabel={`${word.word}, ${word.meaningTr}. ${reason}`}
+        accessibilityHint={locked ? 'Hikâye en fazla sekiz kelime alır' : undefined}
+        style={[styles.main, locked && styles.locked]}>
+        <Box color={selected ? c.accent : c.text3} size={22} strokeWidth={selected ? 2.25 : 1.75} />
+        <WordImage word={word} variant="thumb" style={styles.thumb} />
         <View style={styles.text}>
           <Text variant="heading" numberOfLines={1}>
             {word.word}
@@ -44,44 +44,35 @@ export function PoolWordRow({ word, onOpen, onLearned }: Props) {
           <Text variant="bodySm" color="text2" numberOfLines={1}>
             {word.meaningTr}
           </Text>
+          <Text variant="caption" color="text3" numberOfLines={1}>
+            {reason}
+          </Text>
         </View>
       </Pressable>
 
-      <SpeakButton
-        size="sm"
-        text={word.word}
-        speechKey={`pool:${word.id}`}
-        label={`${word.word} kelimesini dinle`}
-      />
       <Pressable
-        onPress={onLearned}
-        haptic
+        onPress={onInfo}
         accessibilityRole="button"
-        accessibilityLabel={`${word.word}: öğrendim, havuzdan çıkar`}
-        style={[styles.learned, { borderColor: c.line }]}>
-        <Check color={c.know} size={18} strokeWidth={2.25} />
+        accessibilityLabel={`${word.word}: anlamını göster`}
+        style={styles.info}>
+        <Info color={c.text3} size={20} strokeWidth={1.75} />
       </Pressable>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  root: {
+  root: { flexDirection: 'row', alignItems: 'center', gap: spacing[2] },
+  main: {
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing[3],
     paddingVertical: spacing[2],
+    minHeight: 64,
   },
-  main: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: spacing[3] },
-  thumb: { width: 52, height: 52, borderRadius: radius.thumb },
+  locked: { opacity: 0.4 },
+  thumb: { width: 48, height: 48, borderRadius: radius.thumb },
   text: { flex: 1 },
-  learned: {
-    width: 36,
-    height: 36,
-    minHeight: 36,
-    borderRadius: radius.pill,
-    borderWidth: StyleSheet.hairlineWidth,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  info: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
 });

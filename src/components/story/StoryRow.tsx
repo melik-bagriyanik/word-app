@@ -3,18 +3,27 @@ import { StyleSheet, View } from 'react-native';
 import { ChevronRight } from '@/components/ui/Icon';
 import { Pressable } from '@/components/ui/Pressable';
 import { Text } from '@/components/ui/Text';
+import { STORY_LENGTHS } from '@/components/story/storyOptions';
+import { formatShortDate } from '@/lib/format';
 import { spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 import type { Story } from '@/types/story';
 
 type Props = { story: Story; onPress: () => void };
 
-const dateFormat = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long' });
-
-/** An entry in "Hikâyelerin": title, level, word count, date. */
+/** An entry in "Hikâyelerin": title, level, length, word count, date. */
 export function StoryRow({ story, onPress }: Props) {
   const { c } = useTheme();
-  const meta = `${story.level} · ${story.wordIds.length} kelime · ${dateFormat.format(story.createdAt)}`;
+  const length = STORY_LENGTHS.find((l) => l.value === story.length);
+  const meta = [
+    story.level,
+    length?.short,
+    `${story.wordIds.length} kelime`,
+    formatShortDate(story.createdAt),
+    story.source === 'mock' ? 'örnek' : null,
+  ]
+    .filter(Boolean)
+    .join(' · ');
 
   return (
     <Pressable
@@ -27,7 +36,7 @@ export function StoryRow({ story, onPress }: Props) {
         <Text variant="heading" numberOfLines={1}>
           {story.title}
         </Text>
-        <Text variant="caption" color="text3">
+        <Text variant="caption" color="text3" numberOfLines={1}>
           {meta}
         </Text>
       </View>

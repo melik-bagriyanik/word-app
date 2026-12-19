@@ -5,6 +5,7 @@ import { Text } from '@/components/ui/Text';
 import { matchTargetWord, parseMarkup } from '@/lib/storyMarkup';
 import { family } from '@/theme/fonts';
 import { spacing } from '@/theme/tokens';
+import { typography } from '@/theme/typography';
 import { useTheme } from '@/theme/useTheme';
 import type { StoryParagraph } from '@/types/story';
 import type { Word } from '@/types/word';
@@ -16,6 +17,8 @@ type Props = {
   showTranslation: boolean;
   /** True while this paragraph is being read aloud. */
   active: boolean;
+  /** The reader's text size, as a multiple of the reading style (A− / A+). */
+  scale?: number;
   onWordPress: (word: Word) => void;
 };
 
@@ -36,14 +39,24 @@ export function StoryParagraphView({
   words,
   showTranslation,
   active,
+  scale = 1,
   onWordPress,
 }: Props) {
   const { c } = useTheme();
   const segments = parseMarkup(paragraph.en);
+  // Derived from the type scale, never a free-standing size.
+  const sized = {
+    fontSize: typography.reading.fontSize * scale,
+    lineHeight: Math.round(typography.reading.lineHeight * scale),
+  };
+  const sizedTr = {
+    fontSize: typography.bodySm.fontSize * scale,
+    lineHeight: Math.round(typography.bodySm.lineHeight * scale),
+  };
 
   return (
     <View style={[styles.root, { borderLeftColor: active ? c.accent : 'transparent' }]}>
-      <Text variant="reading">
+      <Text variant="reading" style={sized}>
         {segments.map((segment, i) => {
           if (segment.kind === 'text') {
             return <Fragment key={i}>{segment.text}</Fragment>;
@@ -55,7 +68,7 @@ export function StoryParagraphView({
               key={i}
               variant="reading"
               color={word ? 'accent' : 'text'}
-              style={styles.target}
+              style={[styles.target, sized]}
               onPress={word ? () => onWordPress(word) : undefined}
               accessibilityRole={word ? 'link' : undefined}
               accessibilityHint={word ? 'Kelimenin anlamını açar' : undefined}>
@@ -66,7 +79,7 @@ export function StoryParagraphView({
       </Text>
 
       {showTranslation && paragraph.tr ? (
-        <Text variant="bodySm" color="text2" style={styles.translation}>
+        <Text variant="bodySm" color="text2" style={[styles.translation, sizedTr]}>
           {paragraph.tr}
         </Text>
       ) : null}

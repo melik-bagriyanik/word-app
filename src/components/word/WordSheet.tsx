@@ -1,4 +1,3 @@
-import { Image } from 'expo-image';
 import { useEffect, useState } from 'react';
 import { Modal, Pressable as RNPressable, StyleSheet, View } from 'react-native';
 import Animated, {
@@ -16,6 +15,7 @@ import { X } from '@/components/ui/Icon';
 import { Pressable } from '@/components/ui/Pressable';
 import { SpeakButton } from '@/components/ui/SpeakButton';
 import { Text } from '@/components/ui/Text';
+import { WordImage } from '@/components/word/WordImage';
 import { partOfSpeechTr } from '@/constants/story';
 import { shadows } from '@/theme/shadows';
 import { radius, screenPadding, spacing } from '@/theme/tokens';
@@ -35,8 +35,9 @@ type Props = {
 };
 
 /**
- * Word detail over the current screen — the story reader and the story pool
- * both use it, so the reader keeps its place instead of navigating away.
+ * A word's meaning over the current screen — the story reader and the story
+ * picker both use it, so the reader keeps their place instead of navigating
+ * away. The full detail page is /word/[id]; this is the compact popover.
  *
  * Built on RN's Modal rather than a bottom-sheet library: one fixed height,
  * no snap points, no gestures to compose. The Modal fades the scrim in and
@@ -113,13 +114,7 @@ function SheetBody({ word, onClose }: { word: Word; onClose: () => void }) {
           </Pressable>
         </View>
 
-        <Image
-          source={{ uri: word.imageUrl }}
-          contentFit="cover"
-          transition={150}
-          accessibilityLabel={`${word.word} kelimesini anlatan fotoğraf`}
-          style={[styles.image, { backgroundColor: c.surface2 }]}
-        />
+        <WordImage word={word} variant="detail" style={styles.image} />
 
         <View style={styles.headRow}>
           <View style={styles.grow}>

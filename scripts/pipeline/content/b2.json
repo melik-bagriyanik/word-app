@@ -1,0 +1,2093 @@
+[
+  {
+    "id": "ambition",
+    "word": "ambition",
+    "partOfSpeech": "noun",
+    "level": "B2",
+    "phonetic": "/æmˈbɪʃn/",
+    "meaningTr": "hırs, tutku, emel",
+    "definitionEn": "a strong wish to achieve something, such as success or a particular goal",
+    "example": "Her ambition is to open a small bakery in her hometown one day.",
+    "exampleTr": "En büyük hedefi, bir gün memleketinde küçük bir fırın açmak.",
+    "examples": [
+      {
+        "en": "The young pianist has both the talent and the ambition to play on big stages.",
+        "tr": "Genç piyanistte büyük sahnelerde çalacak yetenek de var, hırs da."
+      },
+      {
+        "en": "After his first marathon, his ambition grew and he began training for a longer race.",
+        "tr": "İlk maratonundan sonra hırsı arttı ve daha uzun bir yarış için antrenmana başladı."
+      }
+    ],
+    "synonyms": [
+      "aspiration",
+      "drive",
+      "goal"
+    ],
+    "antonyms": [
+      "apathy"
+    ],
+    "explainerTr": "İçinde \"Bunu mutlaka başaracağım!\" diyen küçük bir ses gibidir. Futbolcu olmak isteyen bir çocuğun her gün bahçede top sürmesi gibi.",
+    "categories": [
+      "character",
+      "work"
+    ],
+    "imageQuery": "young baker sketching plans",
+    "imageScene": "A young woman sits at a kitchen table late at night, sketching plans for her own bakery among flour bags, recipe cards and a small savings jar."
+  },
+  {
+    "id": "burden",
+    "word": "burden",
+    "partOfSpeech": "noun",
+    "level": "B2",
+    "phonetic": "/ˈbɜːrdn/",
+    "meaningTr": "yük, külfet",
+    "definitionEn": "a difficult duty or responsibility that causes worry or hard work",
+    "example": "Caring for three small children alone was a heavy burden for the young father.",
+    "exampleTr": "Üç küçük çocuğa tek başına bakmak, genç baba için ağır bir yüktü.",
+    "examples": [
+      {
+        "en": "She didn't want to be a burden to her family, so she found her own flat.",
+        "tr": "Ailesine yük olmak istemediği için kendine bir daire buldu."
+      },
+      {
+        "en": "Paying back the loan every month became a real burden for the couple.",
+        "tr": "Her ay kredi taksitini ödemek, çift için tam bir külfete dönüştü."
+      }
+    ],
+    "synonyms": [
+      "load",
+      "weight",
+      "responsibility"
+    ],
+    "antonyms": [],
+    "explainerTr": "Sırtında taş dolu bir çantayla yürüdüğünü düşün; her adım biraz daha zorlaşır. Bazı sorumluluklar da insanı tıpkı bu çanta gibi yorar.",
+    "categories": [
+      "emotions",
+      "relationships"
+    ],
+    "imageQuery": "tired father carrying children",
+    "imageScene": "A tired young father carries a sleeping toddler on one arm and heavy shopping bags in the other hand while two small children tug at his coat."
+  },
+  {
+    "id": "consequence",
+    "word": "consequence",
+    "partOfSpeech": "noun",
+    "level": "B2",
+    "phonetic": "/ˈkɑːnsəkwens/",
+    "meaningTr": "sonuç, netice",
+    "definitionEn": "a result of an action or situation, often a bad or unpleasant one",
+    "example": "She forgot to water her plants for a month, and the consequences were clear.",
+    "exampleTr": "Bir ay boyunca çiçeklerini sulamayı unuttu ve bunun sonuçları ortadaydı.",
+    "examples": [
+      {
+        "en": "Every choice we make has consequences, both good and bad.",
+        "tr": "Yaptığımız her seçimin iyi ya da kötü sonuçları olur."
+      },
+      {
+        "en": "The heavy rain had serious consequences for the farmers' crops.",
+        "tr": "Şiddetli yağmur, çiftçilerin ekinleri için ciddi sonuçlar doğurdu."
+      }
+    ],
+    "synonyms": [
+      "result",
+      "outcome",
+      "effect"
+    ],
+    "antonyms": [
+      "cause"
+    ],
+    "explainerTr": "Yağmurda şemsiyesiz çıkarsan sırılsıklam olursun; ıslanmak, şemsiyeyi evde unutmanın bedelidir. Yaptığımız bir şeyin ardından gelen, çoğu zaman pek de hoş olmayan durumlar bu kelimeyle anlatılır.",
+    "categories": [
+      "daily-life"
+    ],
+    "imageQuery": "dried dead houseplants",
+    "imageScene": "A woman back from a long trip stares in dismay at a row of dried, drooping houseplants on her sunny windowsill, still holding her suitcase."
+  },
+  {
+    "id": "debate",
+    "word": "debate",
+    "partOfSpeech": "noun",
+    "level": "B2",
+    "phonetic": "/dɪˈbeɪt/",
+    "meaningTr": "tartışma, münazara",
+    "definitionEn": "a discussion in which people express different opinions about a subject",
+    "example": "The students held a lively debate about whether homework should be banned.",
+    "exampleTr": "Öğrenciler, ev ödevlerinin kaldırılıp kaldırılmaması üzerine hararetli bir münazara yaptı.",
+    "examples": [
+      {
+        "en": "After dinner, there was a long debate about where to go on holiday.",
+        "tr": "Akşam yemeğinden sonra tatile nereye gidileceği konusunda uzun bir tartışma oldu."
+      },
+      {
+        "en": "There is still a debate among scientists about what dinosaurs really looked like.",
+        "tr": "Bilim insanları arasında dinozorların aslında neye benzediğine dair tartışma hâlâ sürüyor."
+      }
+    ],
+    "synonyms": [
+      "discussion",
+      "argument"
+    ],
+    "antonyms": [],
+    "explainerTr": "Bir konuda farklı düşünen insanların sırayla söz alıp birbirini ikna etmeye çalıştığı konuşmadır. Sınıfın \"Kedi mi daha iyi, köpek mi?\" diye ikiye ayrılması gibi.",
+    "categories": [
+      "learning",
+      "relationships"
+    ],
+    "imageQuery": "students classroom debate",
+    "imageScene": "Two teams of teenagers face each other across a classroom; a girl speaks passionately with one hand raised while students on the other side wait to reply."
+  },
+  {
+    "id": "dilemma",
+    "word": "dilemma",
+    "partOfSpeech": "noun",
+    "level": "B2",
+    "phonetic": "/dɪˈlemə/",
+    "meaningTr": "ikilem, açmaz",
+    "definitionEn": "a situation in which you must choose between two difficult options",
+    "example": "She faced a dilemma: take the job abroad or stay near her family.",
+    "exampleTr": "Bir ikilemle karşı karşıyaydı: Ya yurt dışındaki işi kabul edecek ya da ailesinin yanında kalacaktı.",
+    "examples": [
+      {
+        "en": "Standing in front of two cakes, the little boy was in a real dilemma.",
+        "tr": "İki pastanın önünde duran küçük çocuk tam bir ikilemde kalmıştı."
+      },
+      {
+        "en": "The team faced a dilemma: finish the project late or drop some features.",
+        "tr": "Ekip bir açmazın içindeydi: Ya projeyi geç bitirecek ya da bazı özelliklerden vazgeçecekti."
+      }
+    ],
+    "synonyms": [
+      "predicament",
+      "quandary"
+    ],
+    "antonyms": [],
+    "explainerTr": "Bir yanda en sevdiğin dondurma, öbür yanda en sevdiğin çikolata var ama sadece birini seçebilirsin. İkisini de istediğin için karar veremediğin o an tam böyle bir durumdur.",
+    "categories": [
+      "emotions",
+      "daily-life"
+    ],
+    "imageQuery": "woman passport difficult decision",
+    "imageScene": "A young woman sits on her bed with a plane ticket in one hand and a framed family photo in the other, frowning in doubt."
+  },
+  {
+    "id": "drought",
+    "word": "drought",
+    "partOfSpeech": "noun",
+    "level": "B2",
+    "phonetic": "/draʊt/",
+    "meaningTr": "kuraklık",
+    "definitionEn": "a long period with little or no rain, when water becomes scarce",
+    "example": "After months of drought, the lake had shrunk and the ground was cracked.",
+    "exampleTr": "Aylarca süren kuraklıktan sonra göl küçülmüş, toprak çatlamıştı.",
+    "examples": [
+      {
+        "en": "Farmers are worried because the drought has destroyed most of their crops.",
+        "tr": "Kuraklık ekinlerin çoğunu mahvettiği için çiftçiler endişeli."
+      },
+      {
+        "en": "During the drought, people were asked not to water their gardens.",
+        "tr": "Kuraklık süresince insanlardan bahçelerini sulamamaları istendi."
+      }
+    ],
+    "synonyms": [
+      "dry spell"
+    ],
+    "antonyms": [
+      "flood"
+    ],
+    "explainerTr": "Aylarca hiç yağmur yağmazsa toprak susuzluktan çatlar, çiçekler solar, dereler kurur. Gökyüzünün uzun süre su göndermediği böyle zamanlara bu ad verilir.",
+    "categories": [
+      "nature"
+    ],
+    "imageQuery": "cracked dry lake bed",
+    "imageScene": "A farmer crouches on a cracked, dried-up lake bed under a hazy sun, crumbling dusty soil in his hand beside a stranded wooden rowing boat."
+  },
+  {
+    "id": "evidence",
+    "word": "evidence",
+    "partOfSpeech": "noun",
+    "level": "B2",
+    "phonetic": "/ˈevɪdəns/",
+    "meaningTr": "kanıt, delil",
+    "definitionEn": "facts, signs or objects that show that something is true",
+    "example": "Muddy paw prints on the sofa were clear evidence that the dog had been inside.",
+    "exampleTr": "Kanepedeki çamurlu pati izleri, köpeğin içeri girdiğinin açık bir kanıtıydı.",
+    "examples": [
+      {
+        "en": "Scientists have found new evidence that the planet once had water.",
+        "tr": "Bilim insanları, gezegende bir zamanlar su olduğuna dair yeni kanıtlar buldu."
+      },
+      {
+        "en": "There is no evidence that this new diet actually works.",
+        "tr": "Bu yeni diyetin gerçekten işe yaradığına dair hiçbir kanıt yok."
+      }
+    ],
+    "synonyms": [
+      "proof"
+    ],
+    "antonyms": [],
+    "explainerTr": "Kurabiye kavanozu boş, senin ağzının kenarında da kırıntılar var! O kırıntılar, kurabiyeleri kimin yediğini herkese gösterir.",
+    "categories": [
+      "learning",
+      "daily-life"
+    ],
+    "imageQuery": "muddy paw prints sofa",
+    "imageScene": "A woman stands in her living room with hands on her hips, looking at muddy paw prints across a white sofa while a guilty dog peeks from behind it."
+  },
+  {
+    "id": "feast",
+    "word": "feast",
+    "partOfSpeech": "noun",
+    "level": "B2",
+    "phonetic": "/fiːst/",
+    "meaningTr": "ziyafet, şölen",
+    "definitionEn": "a large, special meal, often prepared to celebrate something",
+    "example": "For their grandmother's birthday, the whole family prepared a feast in the garden.",
+    "exampleTr": "Büyükannelerinin doğum günü için bütün aile bahçede bir ziyafet hazırladı.",
+    "examples": [
+      {
+        "en": "After the long hike, even a simple soup felt like a feast.",
+        "tr": "Uzun yürüyüşten sonra sade bir çorba bile ziyafet gibi geldi."
+      },
+      {
+        "en": "Every autumn the villagers hold a harvest feast with music and dancing.",
+        "tr": "Köylüler her sonbahar müzikli, danslı bir hasat şöleni düzenler."
+      }
+    ],
+    "synonyms": [
+      "banquet"
+    ],
+    "antonyms": [],
+    "explainerTr": "Masada o kadar çok yemek var ki tabak koyacak yer kalmamış, herkes gülerek doya doya yiyor. Özel bir gün için kurulan böyle kocaman sofralara bu ad verilir.",
+    "categories": [
+      "food",
+      "culture"
+    ],
+    "imageQuery": "family garden feast table",
+    "imageScene": "A large family gathers around a long garden table piled with roasted dishes, salads and fresh bread while an elderly woman smiles at the head of the table."
+  },
+  {
+    "id": "fortune",
+    "word": "fortune",
+    "partOfSpeech": "noun",
+    "level": "B2",
+    "phonetic": "/ˈfɔːrtʃən/",
+    "meaningTr": "servet, büyük para",
+    "definitionEn": "a very large amount of money",
+    "example": "The diamond necklace in the shop window must cost a fortune.",
+    "exampleTr": "Vitrindeki o pırlanta kolye kesin bir servet değerindedir.",
+    "examples": [
+      {
+        "en": "He made his fortune by opening a chain of small cafés.",
+        "tr": "Servetini küçük kafelerden oluşan bir zincir kurarak kazandı."
+      },
+      {
+        "en": "They spent a fortune renovating the old stone house by the sea.",
+        "tr": "Deniz kenarındaki eski taş evi yenilemek için bir servet harcadılar."
+      }
+    ],
+    "synonyms": [
+      "wealth",
+      "riches"
+    ],
+    "antonyms": [
+      "poverty"
+    ],
+    "explainerTr": "Kumbaranı değil, koca bir odayı ağzına kadar dolduracak kadar çok para düşün. Harcadıkça bitmeyecekmiş gibi görünen böyle büyük paraya bu ad verilir.",
+    "categories": [
+      "money"
+    ],
+    "imageQuery": "diamond necklace shop window",
+    "imageScene": "A young woman leans close to a jewelry shop window at night, eyes wide, staring at a sparkling diamond necklace displayed on dark velvet."
+  },
+  {
+    "id": "glimpse",
+    "word": "glimpse",
+    "partOfSpeech": "noun",
+    "level": "B2",
+    "phonetic": "/glɪmps/",
+    "meaningTr": "bir anlık bakış, göz ucuyla görme",
+    "definitionEn": "a very short look at someone or something",
+    "example": "From the train window, we caught a glimpse of the snowy mountains.",
+    "exampleTr": "Tren penceresinden karla kaplı dağları bir anlığına gördük.",
+    "examples": [
+      {
+        "en": "Fans waited outside the theater for hours, hoping for a glimpse of the actors.",
+        "tr": "Hayranlar, oyuncuları bir anlığına da olsa görebilmek umuduyla tiyatronun önünde saatlerce bekledi."
+      },
+      {
+        "en": "These old photos give us a glimpse of village life a hundred years ago.",
+        "tr": "Bu eski fotoğraflar, yüz yıl önceki köy hayatına kısa bir bakış sunuyor."
+      }
+    ],
+    "synonyms": [
+      "glance",
+      "peek"
+    ],
+    "antonyms": [],
+    "explainerTr": "Bir kuş pencerenin önünden vınn diye geçiyor ve sen onu sadece bir saniye görebiliyorsun. Gözünün şimşek gibi kısa bir anda yakaladığı o görüntüye bu ad verilir.",
+    "categories": [
+      "travel"
+    ],
+    "imageQuery": "train window snowy mountains",
+    "imageScene": "A boy presses his face to a moving train's window as snowy mountain peaks flash into view for a moment between dark pine trees."
+  },
+  {
+    "id": "heritage",
+    "word": "heritage",
+    "partOfSpeech": "noun",
+    "level": "B2",
+    "phonetic": "/ˈherɪtɪdʒ/",
+    "meaningTr": "(kültürel) miras",
+    "definitionEn": "the history, traditions and buildings that a society has kept from the past",
+    "example": "The old town's narrow streets and stone houses are part of the region's heritage.",
+    "exampleTr": "Eski kentin dar sokakları ve taş evleri, bölgenin kültürel mirasının bir parçası.",
+    "examples": [
+      {
+        "en": "My grandmother teaches us traditional songs so that we don't forget our heritage.",
+        "tr": "Büyükannem, mirasımızı unutmayalım diye bize geleneksel şarkılar öğretiyor."
+      },
+      {
+        "en": "The museum works hard to protect the city's industrial heritage.",
+        "tr": "Müze, şehrin sanayi mirasını korumak için büyük çaba harcıyor."
+      }
+    ],
+    "synonyms": [
+      "legacy",
+      "tradition"
+    ],
+    "antonyms": [],
+    "explainerTr": "Dedelerimizin ve ninelerimizin bize bıraktığı eski evler, şarkılar, yemek tarifleri ve hikâyelerin hepsidir. Nesilden nesile dikkatle aktarılan bir hazine sandığı gibi.",
+    "categories": [
+      "culture",
+      "travel"
+    ],
+    "imageQuery": "historic town stone houses",
+    "imageScene": "Locals and visitors stroll along a narrow cobbled street lined with centuries-old stone houses, wooden balconies and flower pots in warm evening light."
+  },
+  {
+    "id": "landmark",
+    "word": "landmark",
+    "partOfSpeech": "noun",
+    "level": "B2",
+    "phonetic": "/ˈlændmɑːrk/",
+    "meaningTr": "simge yapı, tanınmış yer",
+    "definitionEn": "a building or place that is easy to recognize and helps you find your way",
+    "example": "The old lighthouse is the town's best-known landmark, visible from every beach.",
+    "exampleTr": "Eski deniz feneri, kasabanın her plajından görülen en tanınmış simge yapısıdır.",
+    "examples": [
+      {
+        "en": "We used the clock tower as a landmark to find our way back to the hotel.",
+        "tr": "Otele dönüş yolunu saat kulesine bakarak bulduk."
+      },
+      {
+        "en": "The bridge has become a famous landmark that appears on many postcards.",
+        "tr": "Köprü, pek çok kartpostalda yer alan ünlü bir simge yapı hâline geldi."
+      }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "explainerTr": "Yolunu kaybeden birine \"Büyük saat kulesini görüyor musun? Otel onun hemen yanında!\" dersin. Herkesin tanıdığı, yön bulmaya yardım eden böyle yerlere bu ad verilir.",
+    "categories": [
+      "travel",
+      "culture"
+    ],
+    "imageQuery": "lighthouse coastal town",
+    "imageScene": "A tall red-and-white lighthouse rises above a small coastal town at sunset while a family on the beach below points toward it."
+  },
+  {
+    "id": "obstacle",
+    "word": "obstacle",
+    "partOfSpeech": "noun",
+    "level": "B2",
+    "phonetic": "/ˈɑːbstəkl/",
+    "meaningTr": "engel",
+    "definitionEn": "something that blocks your way or makes progress difficult",
+    "example": "A fallen tree was an obstacle on the path, so the cyclists had to stop.",
+    "exampleTr": "Patikaya devrilen bir ağaç yolu kesiyordu, bu yüzden bisikletçiler durmak zorunda kaldı.",
+    "examples": [
+      {
+        "en": "Not speaking the language was the biggest obstacle when she moved abroad.",
+        "tr": "Yurt dışına taşındığında önündeki en büyük engel, dili bilmemesiydi."
+      },
+      {
+        "en": "The horse jumped over every obstacle on the course without a single mistake.",
+        "tr": "At, parkurdaki bütün engellerin üzerinden tek bir hata yapmadan atladı."
+      }
+    ],
+    "synonyms": [
+      "barrier",
+      "hurdle",
+      "obstruction"
+    ],
+    "antonyms": [],
+    "explainerTr": "Koşarken önüne kocaman bir taş çıktığını düşün; ya üstünden atlarsın ya da etrafından dolaşırsın. Yolunu kesen, işini zorlaştıran her şey böyledir.",
+    "categories": [
+      "daily-life"
+    ],
+    "imageQuery": "fallen tree blocking path",
+    "imageScene": "Two cyclists brake hard on a forest trail where a large fallen tree lies across the path, its thick branches blocking the way completely."
+  },
+  {
+    "id": "outcome",
+    "word": "outcome",
+    "partOfSpeech": "noun",
+    "level": "B2",
+    "phonetic": "/ˈaʊtkʌm/",
+    "meaningTr": "sonuç",
+    "definitionEn": "the final result of an action, event or process",
+    "example": "The game ended in a draw, and both chess players were happy with the outcome.",
+    "exampleTr": "Oyun berabere bitti ve iki satranç oyuncusu da sonuçtan memnun kaldı.",
+    "examples": [
+      {
+        "en": "The doctors are hopeful about the outcome of the operation.",
+        "tr": "Doktorlar ameliyatın sonucu konusunda umutlu."
+      },
+      {
+        "en": "Nobody could predict the outcome of the cooking contest until the last minute.",
+        "tr": "Yemek yarışmasının nasıl sonuçlanacağını son dakikaya kadar kimse tahmin edemedi."
+      }
+    ],
+    "synonyms": [
+      "result",
+      "consequence"
+    ],
+    "antonyms": [],
+    "explainerTr": "Bir maç bittiğinde skor tabelasına bakarsın: Kim kazandı, kim kaybetti? Bir işin ya da olayın en sonunda ortaya çıkan duruma bu ad verilir.",
+    "categories": [
+      "daily-life",
+      "work"
+    ],
+    "imageQuery": "chess players shaking hands",
+    "imageScene": "A young woman and an older man smile and shake hands across a wooden chessboard in a quiet park at the end of their game."
+  },
+  {
+    "id": "perspective",
+    "word": "perspective",
+    "partOfSpeech": "noun",
+    "level": "B2",
+    "phonetic": "/pərˈspektɪv/",
+    "meaningTr": "bakış açısı, perspektif",
+    "definitionEn": "a particular way of thinking about or understanding something",
+    "example": "A long talk with her grandfather on the porch gave her a fresh perspective.",
+    "exampleTr": "Verandada dedesiyle yaptığı uzun sohbet, ona olaylara yeni bir gözle bakmayı öğretti.",
+    "examples": [
+      {
+        "en": "Living abroad gave him a completely different perspective on his own country.",
+        "tr": "Yurt dışında yaşamak, ona kendi ülkesine dair bambaşka bir bakış açısı kazandırdı."
+      },
+      {
+        "en": "Try to see the problem from the customer's perspective.",
+        "tr": "Soruna bir de müşterinin gözünden bakmaya çalış."
+      }
+    ],
+    "synonyms": [
+      "viewpoint",
+      "point of view",
+      "outlook"
+    ],
+    "antonyms": [],
+    "explainerTr": "Bir bardağa yukarıdan bakınca yuvarlak, yandan bakınca dikdörtgen görürsün. İnsanlar da olaylara farklı yerlerden bakar ve her biri biraz başka bir şey görür.",
+    "categories": [
+      "learning",
+      "relationships"
+    ],
+    "imageQuery": "granddaughter grandfather porch talk",
+    "imageScene": "A teenage girl sits on a wooden porch beside her grandfather, listening closely as he gestures calmly toward the open fields while explaining something."
+  },
+  {
+    "id": "shortage",
+    "word": "shortage",
+    "partOfSpeech": "noun",
+    "level": "B2",
+    "phonetic": "/ˈʃɔːrtɪdʒ/",
+    "meaningTr": "eksiklik, kıtlık, yetersizlik",
+    "definitionEn": "a situation in which there is not enough of something people need",
+    "example": "Because of a shortage of eggs, the supermarket shelves were almost empty.",
+    "exampleTr": "Yumurta kıtlığı yüzünden market rafları neredeyse bomboştu.",
+    "examples": [
+      {
+        "en": "The hospital is dealing with a shortage of nurses this winter.",
+        "tr": "Hastane bu kış hemşire eksikliğiyle boğuşuyor."
+      },
+      {
+        "en": "During the hot summer, the town faced a serious water shortage.",
+        "tr": "Sıcak yaz boyunca kasaba ciddi bir su sıkıntısı yaşadı."
+      }
+    ],
+    "synonyms": [
+      "lack",
+      "scarcity"
+    ],
+    "antonyms": [
+      "surplus",
+      "abundance"
+    ],
+    "explainerTr": "Sınıfta on çocuk var ama sadece altı kalem kalmış; dört kişi yazamıyor. Herkese yetecek kadar bir şeyin olmadığı böyle durumlar bu kelimeyle anlatılır.",
+    "categories": [
+      "daily-life"
+    ],
+    "imageQuery": "empty supermarket shelves eggs",
+    "imageScene": "A man holding a shopping basket stares at nearly empty supermarket shelves where only a single carton of eggs remains in the corner."
+  },
+  {
+    "id": "struggle",
+    "word": "struggle",
+    "partOfSpeech": "noun",
+    "level": "B2",
+    "phonetic": "/ˈstrʌgl/",
+    "meaningTr": "mücadele, uğraş, çaba",
+    "definitionEn": "a great effort over a long time to achieve or deal with something difficult",
+    "example": "Getting the heavy sofa up the narrow stairs was a real struggle for the two friends.",
+    "exampleTr": "Ağır kanepeyi dar merdivenlerden yukarı çıkarmak, iki arkadaş için tam bir mücadeleydi.",
+    "examples": [
+      {
+        "en": "After a long struggle with her illness, she is finally healthy again.",
+        "tr": "Hastalığıyla uzun bir mücadelenin ardından sonunda yeniden sağlığına kavuştu."
+      },
+      {
+        "en": "Learning to read was a daily struggle for him, but he never gave up.",
+        "tr": "Okumayı öğrenmek onun için her gün ayrı bir mücadeleydi ama asla pes etmedi."
+      }
+    ],
+    "synonyms": [
+      "effort",
+      "fight",
+      "battle"
+    ],
+    "antonyms": [
+      "ease"
+    ],
+    "explainerTr": "Kavanozun kapağı çok sıkı, sen de kıpkırmızı olana kadar çevirmeye çalışıyorsun. Zor bir şeyi başarmak için kendini böyle zorlayarak uğraşmak bu kelimeyle anlatılır.",
+    "categories": [
+      "daily-life",
+      "emotions"
+    ],
+    "imageQuery": "friends carrying sofa stairs",
+    "imageScene": "Two red-faced friends push and pull a heavy sofa up a narrow apartment staircase, one stepping backwards with his arms straining under the weight."
+  },
+  {
+    "id": "triumph",
+    "word": "triumph",
+    "partOfSpeech": "noun",
+    "level": "B2",
+    "phonetic": "/ˈtraɪʌmf/",
+    "meaningTr": "zafer, büyük başarı",
+    "definitionEn": "a great success or victory, or the joy that it brings",
+    "example": "The young climber raised her arms in triumph when she reached the summit.",
+    "exampleTr": "Genç dağcı zirveye ulaşınca zafer sevinciyle kollarını havaya kaldırdı.",
+    "examples": [
+      {
+        "en": "The school play was a triumph, and the audience stood up to clap.",
+        "tr": "Okul piyesi büyük bir başarıydı; seyirciler ayağa kalkıp alkışladı."
+      },
+      {
+        "en": "Finishing his first novel after ten years felt like a personal triumph.",
+        "tr": "On yıl sonra ilk romanını bitirmek, ona kişisel bir zafer gibi geldi."
+      }
+    ],
+    "synonyms": [
+      "victory",
+      "success",
+      "achievement"
+    ],
+    "antonyms": [
+      "defeat",
+      "failure"
+    ],
+    "explainerTr": "Aylarca uğraştığın yapbozun son parçasını yerine koyuyor ve \"Yaşasın!\" diye zıplıyorsun. Zor bir işi başarmak ve onun verdiği o büyük sevinç böyle bir şeydir.",
+    "categories": [
+      "emotions"
+    ],
+    "imageQuery": "climber arms raised summit",
+    "imageScene": "A young female climber stands on a rocky summit at sunrise, arms raised high above her head, with a sea of clouds stretching out below."
+  },
+  {
+    "id": "venue",
+    "word": "venue",
+    "partOfSpeech": "noun",
+    "level": "B2",
+    "phonetic": "/ˈvenjuː/",
+    "meaningTr": "mekân, etkinlik yeri",
+    "definitionEn": "a place where an event such as a concert or meeting takes place",
+    "example": "The old factory has become a popular venue for concerts and weddings.",
+    "exampleTr": "Eski fabrika, konserler ve düğünler için gözde bir mekâna dönüştü.",
+    "examples": [
+      {
+        "en": "We need to book a venue for the conference before the end of the month.",
+        "tr": "Ay sonundan önce konferans için bir mekân ayarlamamız gerekiyor."
+      },
+      {
+        "en": "The venue was so small that the band could almost touch the audience.",
+        "tr": "Mekân o kadar küçüktü ki grup neredeyse seyircilere dokunabiliyordu."
+      }
+    ],
+    "synonyms": [
+      "location",
+      "place"
+    ],
+    "antonyms": [],
+    "explainerTr": "Doğum günü partisi, konser ya da düğün gibi bir etkinliğin yapıldığı yerdir. Okul gösterisi spor salonunda yapılıyorsa, o gün spor salonu gösterinin yeridir.",
+    "categories": [
+      "culture"
+    ],
+    "imageQuery": "converted factory concert venue",
+    "imageScene": "Strings of warm lights hang across a converted brick factory hall where guests gather around a small stage as a band sets up its instruments."
+  },
+  {
+    "id": "workshop",
+    "word": "workshop",
+    "partOfSpeech": "noun",
+    "level": "B2",
+    "phonetic": "/ˈwɜːrkʃɑːp/",
+    "meaningTr": "atölye, tamirhane",
+    "definitionEn": "a room or building where people make or repair things",
+    "example": "My grandfather spends every morning in his workshop, fixing old wooden chairs.",
+    "exampleTr": "Dedem her sabahı atölyesinde eski ahşap sandalyeleri onararak geçiriyor.",
+    "examples": [
+      {
+        "en": "The bike workshop down the street can repair your brakes in an hour.",
+        "tr": "Sokağın aşağısındaki bisiklet tamircisi frenlerini bir saatte onarabilir."
+      },
+      {
+        "en": "She turned her garage into a small workshop where she makes pottery.",
+        "tr": "Garajını, seramik yaptığı küçük bir atölyeye dönüştürdü."
+      }
+    ],
+    "synonyms": [
+      "studio"
+    ],
+    "antonyms": [],
+    "explainerTr": "Tezgâhların, çekiçlerin, testerelerin ve talaşların olduğu, bir şeylerin yapılıp tamir edildiği odadır. Bir marangozun tahta kokan odasında masa yapması gibi.",
+    "categories": [
+      "work",
+      "home"
+    ],
+    "imageQuery": "grandfather woodworking workshop",
+    "imageScene": "An elderly man in an apron sands an old wooden chair at a cluttered workbench, sunlight falling on hanging tools and curls of wood shavings."
+  },
+  {
+    "id": "craft",
+    "word": "craft",
+    "partOfSpeech": "noun",
+    "level": "B2",
+    "phonetic": "/kræft/",
+    "meaningTr": "el sanatı, zanaat",
+    "definitionEn": "an activity or skill of making things by hand, such as weaving or pottery",
+    "example": "He learned the craft of making violins from an old master in his village.",
+    "exampleTr": "Keman yapma zanaatını köyündeki yaşlı bir ustadan öğrendi.",
+    "examples": [
+      {
+        "en": "The children spent the rainy afternoon doing arts and crafts at the kitchen table.",
+        "tr": "Çocuklar yağmurlu öğleden sonrayı mutfak masasında el işi yaparak geçirdi."
+      },
+      {
+        "en": "The town fair sells pottery, jewelry and other local crafts.",
+        "tr": "Kasaba panayırında çanak çömlek, takı ve başka yöresel el sanatları satılıyor."
+      }
+    ],
+    "synonyms": [
+      "handicraft"
+    ],
+    "antonyms": [],
+    "explainerTr": "Bir parça kili ellerinle yoğurup güzel bir vazoya çevirmek ya da yünü örüp bere yapmak gibi, sabır ve ustalık isteyen işlerdir. Bunlar çoğu zaman bir ustadan öğrenilir.",
+    "categories": [
+      "culture",
+      "work"
+    ],
+    "imageQuery": "violin maker carving wood",
+    "imageScene": "A young man in a dusty workshop carefully carves the curved wooden body of a violin while an old master watches closely over his shoulder."
+  },
+  {
+    "id": "abandon",
+    "word": "abandon",
+    "partOfSpeech": "verb",
+    "level": "B2",
+    "phonetic": "/əˈbændən/",
+    "meaningTr": "terk etmek, bırakıp gitmek",
+    "definitionEn": "to leave a place, person or thing forever, often when you should not",
+    "example": "Someone had abandoned a tiny kitten in a cardboard box outside the shop.",
+    "exampleTr": "Biri, dükkânın önüne bir karton kutunun içinde minicik bir kedi yavrusu bırakıp gitmişti.",
+    "examples": [
+      {
+        "en": "The village was abandoned when the young people moved to the cities.",
+        "tr": "Gençler şehirlere taşınınca köy terk edildi."
+      },
+      {
+        "en": "The sailors had to abandon the ship as the storm grew worse.",
+        "tr": "Fırtına şiddetlenince denizciler gemiyi terk etmek zorunda kaldı."
+      }
+    ],
+    "synonyms": [
+      "leave",
+      "desert",
+      "forsake"
+    ],
+    "antonyms": [],
+    "explainerTr": "Bir oyuncağı parkta bırakıp bir daha hiç dönmediğini düşün; oyuncak orada yapayalnız kalır. Birini ya da bir şeyi böyle yüzüstü bırakıp gitmek bu kelimeyle anlatılır.",
+    "categories": [
+      "relationships",
+      "daily-life"
+    ],
+    "imageQuery": "abandoned kitten cardboard box",
+    "imageScene": "A young woman crouches on a rainy sidewalk outside a shop, gently lifting a tiny kitten out of a damp cardboard box someone left behind."
+  },
+  {
+    "id": "adapt",
+    "word": "adapt",
+    "partOfSpeech": "verb",
+    "level": "B2",
+    "phonetic": "/əˈdæpt/",
+    "meaningTr": "uyum sağlamak, alışmak",
+    "definitionEn": "to change your behavior so that you can deal with a new situation",
+    "example": "After moving from the coast, the children quickly adapted to the cold mountain winters.",
+    "exampleTr": "Sahilden taşındıktan sonra çocuklar soğuk dağ kışlarına çabucak alıştı.",
+    "examples": [
+      {
+        "en": "Camels have adapted to survive for days without water in the desert.",
+        "tr": "Develer, çölde günlerce susuz yaşayabilecek şekilde uyum sağlamıştır."
+      },
+      {
+        "en": "New employees usually need a few weeks to adapt to the way the team works.",
+        "tr": "Yeni çalışanların ekibin çalışma düzenine uyum sağlaması genellikle birkaç hafta sürer."
+      }
+    ],
+    "synonyms": [
+      "adjust",
+      "get used to"
+    ],
+    "antonyms": [],
+    "explainerTr": "Yeni bir okula gittiğinde ilk günler her şey tuhaf gelir, ama birkaç hafta sonra arkadaşlar edinir, koridorları ezberlersin. Yeni bir duruma böyle yavaş yavaş ayak uydurmak bu kelimeyle anlatılır.",
+    "categories": [
+      "daily-life",
+      "nature"
+    ],
+    "imageQuery": "children sledding snowy mountain",
+    "imageScene": "Two children in bright snowsuits laugh as they pull a sled up a snowy mountain slope, their wooden chalet half buried in snow behind them."
+  },
+  {
+    "id": "assemble",
+    "word": "assemble",
+    "partOfSpeech": "verb",
+    "level": "B2",
+    "phonetic": "/əˈsembl/",
+    "meaningTr": "toplanmak, bir araya gelmek, toplamak",
+    "definitionEn": "to come together, or bring people together, in one place as a group",
+    "example": "The whole school assembled in the yard for a photo on the last day.",
+    "exampleTr": "Son gün bütün okul fotoğraf çekilmek için bahçede toplandı.",
+    "examples": [
+      {
+        "en": "A small crowd assembled at the harbor to watch the fishing boats return.",
+        "tr": "Balıkçı teknelerinin dönüşünü izlemek için limanda küçük bir kalabalık toplandı."
+      },
+      {
+        "en": "The coach assembled a strong team of young players for the new season.",
+        "tr": "Antrenör, yeni sezon için genç oyunculardan oluşan güçlü bir takımı bir araya getirdi."
+      }
+    ],
+    "synonyms": [
+      "gather",
+      "come together"
+    ],
+    "antonyms": [
+      "disperse",
+      "scatter"
+    ],
+    "explainerTr": "Öğretmen düdüğü çalınca bahçenin dört bir yanındaki çocuklar koşup aynı yerde sıraya girer. İnsanların böyle bir yerde buluşup bir grup oluşturması bu kelimeyle anlatılır.",
+    "categories": [
+      "daily-life",
+      "learning"
+    ],
+    "imageQuery": "students gathered school yard",
+    "imageScene": "Hundreds of students and teachers stand together in rows in a sunny school yard while a photographer on a ladder raises a hand for their attention."
+  },
+  {
+    "id": "cherish",
+    "word": "cherish",
+    "partOfSpeech": "verb",
+    "level": "B2",
+    "phonetic": "/ˈtʃerɪʃ/",
+    "meaningTr": "çok değer vermek, kıymetini bilmek, üzerine titremek",
+    "definitionEn": "to love someone or something very much and treat them as precious",
+    "example": "She still cherishes the old letters her grandfather wrote to her while at sea.",
+    "exampleTr": "Dedesinin denizdeyken ona yazdığı eski mektupların hâlâ üzerine titriyor.",
+    "examples": [
+      {
+        "en": "We cherished every moment of our last summer together before university.",
+        "tr": "Üniversiteden önce birlikte geçirdiğimiz son yazın her anının kıymetini bildik."
+      },
+      {
+        "en": "He cherishes the little garden behind his house and works in it every evening.",
+        "tr": "Evinin arkasındaki küçük bahçenin üzerine titriyor, her akşam orada çalışıyor."
+      }
+    ],
+    "synonyms": [
+      "treasure",
+      "value"
+    ],
+    "antonyms": [
+      "neglect"
+    ],
+    "explainerTr": "En sevdiğin oyuncak ayını kimseye vermez, her gece ona sarılıp uyursun. Birini ya da bir şeyi böyle kalbinde özel bir yerde tutmak bu kelimeyle anlatılır.",
+    "categories": [
+      "emotions",
+      "relationships"
+    ],
+    "imageQuery": "woman reading old letters",
+    "imageScene": "A woman sits by a sunny window holding a bundle of yellowed letters tied with ribbon, smiling softly as she presses one to her chest."
+  },
+  {
+    "id": "collapse",
+    "word": "collapse",
+    "partOfSpeech": "verb",
+    "level": "B2",
+    "phonetic": "/kəˈlæps/",
+    "meaningTr": "çökmek, yıkılmak",
+    "definitionEn": "to fall down suddenly, especially because of weakness or damage",
+    "example": "The old wooden barn finally collapsed under the weight of the heavy snow.",
+    "exampleTr": "Eski ahşap ambar, ağır karın yüküne daha fazla dayanamayıp sonunda çöktü.",
+    "examples": [
+      {
+        "en": "After the marathon, the exhausted runner collapsed on the grass.",
+        "tr": "Maratondan sonra bitkin düşen koşucu çimlerin üzerine yığıldı."
+      },
+      {
+        "en": "The sandcastle collapsed as soon as the first wave reached it.",
+        "tr": "İlk dalga gelir gelmez kumdan kale yıkıldı."
+      }
+    ],
+    "synonyms": [
+      "fall down",
+      "cave in",
+      "crumble"
+    ],
+    "antonyms": [],
+    "explainerTr": "Oyuncak bloklarla çok yüksek bir kule yapıp en alttaki parçayı çektiğini düşün: Bütün kule bir anda yere iner. Bir şeyin böyle birden yıkılıp gitmesi bu kelimeyle anlatılır.",
+    "categories": [
+      "daily-life",
+      "nature"
+    ],
+    "imageQuery": "collapsed barn heavy snow",
+    "imageScene": "An old wooden barn lies flattened in a snowy field, its roof caved in under a thick white layer, while a farmer stands staring at it."
+  },
+  {
+    "id": "consume",
+    "word": "consume",
+    "partOfSpeech": "verb",
+    "level": "B2",
+    "phonetic": "/kənˈsuːm/",
+    "meaningTr": "tüketmek, harcamak",
+    "definitionEn": "to use up fuel, energy, time or a product",
+    "example": "Their big old car consumes so much fuel that they now take the train.",
+    "exampleTr": "Eski büyük arabaları o kadar çok yakıt tüketiyor ki artık trenle gidiyorlar.",
+    "examples": [
+      {
+        "en": "Children should consume less sugar and more fresh fruit.",
+        "tr": "Çocuklar daha az şeker, daha çok taze meyve tüketmeli."
+      },
+      {
+        "en": "Writing the report consumed most of her weekend.",
+        "tr": "Raporu yazmak hafta sonunun büyük kısmını aldı."
+      }
+    ],
+    "synonyms": [
+      "use",
+      "use up"
+    ],
+    "antonyms": [
+      "save",
+      "conserve"
+    ],
+    "explainerTr": "Telefonunla bütün gün oyun oynarsan şarjı biter, çünkü oyun pilini yavaş yavaş yer. Bir şeyin enerjiyi, yakıtı ya da zamanı böyle kullanıp azaltması bu kelimeyle anlatılır.",
+    "categories": [
+      "daily-life",
+      "money"
+    ],
+    "imageQuery": "man fueling large car",
+    "imageScene": "A man winces at a petrol station as he fills the tank of a huge old family car, the pump running on and on in the afternoon heat."
+  },
+  {
+    "id": "emerge",
+    "word": "emerge",
+    "partOfSpeech": "verb",
+    "level": "B2",
+    "phonetic": "/iˈmɜːrdʒ/",
+    "meaningTr": "ortaya çıkmak, belirmek, çıkmak",
+    "definitionEn": "to come out from somewhere and become visible",
+    "example": "The divers slowly emerged from the dark water, smiling and waving at the boat.",
+    "exampleTr": "Dalgıçlar karanlık sudan yavaş yavaş çıktı ve gülümseyerek tekneye el salladı.",
+    "examples": [
+      {
+        "en": "After the rain, the sun emerged from behind the clouds.",
+        "tr": "Yağmurdan sonra güneş bulutların arkasından belirdi."
+      },
+      {
+        "en": "A small fox emerged from the bushes and looked around carefully.",
+        "tr": "Çalıların arasından küçük bir tilki çıktı ve dikkatle etrafına bakındı."
+      }
+    ],
+    "synonyms": [
+      "appear",
+      "come out",
+      "surface"
+    ],
+    "antonyms": [
+      "disappear",
+      "vanish"
+    ],
+    "explainerTr": "Kaplumbağa bir süre kabuğunun içinde saklanır, sonra başını yavaşça dışarı uzatır. Saklandığı yerden böyle yavaş yavaş görünür hâle gelmek bu kelimeyle anlatılır.",
+    "categories": [
+      "nature",
+      "travel"
+    ],
+    "imageQuery": "divers emerging from water",
+    "imageScene": "Two scuba divers break the surface of a calm blue sea beside a small boat, pushing up their masks and waving at the crew on deck."
+  },
+  {
+    "id": "endure",
+    "word": "endure",
+    "partOfSpeech": "verb",
+    "level": "B2",
+    "phonetic": "/ɪnˈdʊr/",
+    "meaningTr": "katlanmak, dayanmak, tahammül etmek",
+    "definitionEn": "to experience and accept something painful or difficult for a long time",
+    "example": "The hikers endured hours of freezing wind before they reached the mountain hut.",
+    "exampleTr": "Yürüyüşçüler dağ kulübesine varana kadar saatlerce dondurucu rüzgâra katlandı.",
+    "examples": [
+      {
+        "en": "She endured months of painful exercises so that she could walk again.",
+        "tr": "Yeniden yürüyebilmek için aylarca acı veren egzersizlere katlandı."
+      },
+      {
+        "en": "I can't endure another long meeting about the budget today.",
+        "tr": "Bugün bütçeyle ilgili uzun bir toplantıya daha tahammül edemem."
+      }
+    ],
+    "synonyms": [
+      "bear",
+      "tolerate",
+      "put up with"
+    ],
+    "antonyms": [],
+    "explainerTr": "Dişçide ağzın açık beklerken biraz canın acır ama sabredip sonuna kadar dayanırsın. Zor ya da acı veren bir şeye uzun süre böyle katlanmak bu kelimeyle anlatılır.",
+    "categories": [
+      "emotions",
+      "character"
+    ],
+    "imageQuery": "hikers freezing wind mountain",
+    "imageScene": "Three hikers in frosted jackets lean into a fierce, snowy wind on a mountain ridge, gripping their poles as they push toward a distant hut."
+  },
+  {
+    "id": "exaggerate",
+    "word": "exaggerate",
+    "partOfSpeech": "verb",
+    "level": "B2",
+    "phonetic": "/ɪgˈzædʒəreɪt/",
+    "meaningTr": "abartmak",
+    "definitionEn": "to describe something as bigger, better or worse than it really is",
+    "example": "My uncle always exaggerates the size of the fish he catches.",
+    "exampleTr": "Amcam yakaladığı balıkların büyüklüğünü hep abartır.",
+    "examples": [
+      {
+        "en": "Don't exaggerate, the hotel room really wasn't that small!",
+        "tr": "Abartma, otel odası gerçekten o kadar küçük değildi!"
+      },
+      {
+        "en": "She tends to exaggerate a little when she gets excited about a story.",
+        "tr": "Bir hikâyeyi anlatırken heyecanlanınca biraz abartmaya meyillidir."
+      }
+    ],
+    "synonyms": [
+      "overstate",
+      "magnify"
+    ],
+    "antonyms": [
+      "understate",
+      "play down"
+    ],
+    "explainerTr": "Bahçede küçük bir kertenkele gördün ama eve koşup \"Timsah kadar kocaman bir şey gördüm!\" diyorsun. Bir şeyi olduğundan çok daha büyükmüş gibi anlatmak işte budur.",
+    "categories": [
+      "character",
+      "relationships"
+    ],
+    "imageQuery": "fisherman showing tiny fish",
+    "imageScene": "A grinning man on a lakeside dock stretches his arms wide to show friends how big his catch was, while a tiny fish dangles from his line."
+  },
+  {
+    "id": "flourish",
+    "word": "flourish",
+    "partOfSpeech": "verb",
+    "level": "B2",
+    "phonetic": "/ˈflɜːrɪʃ/",
+    "meaningTr": "gelişmek, serpilmek, büyümek",
+    "definitionEn": "to grow or develop well and be healthy or successful",
+    "example": "Her tomato plants flourished in the sunny corner of the balcony.",
+    "exampleTr": "Balkonun güneşli köşesine koyduğu domatesler harika gelişti.",
+    "examples": [
+      {
+        "en": "Thanks to the new tram line, small shops in the area are flourishing.",
+        "tr": "Yeni tramvay hattı sayesinde bölgedeki küçük dükkânların işleri çok iyi gidiyor."
+      },
+      {
+        "en": "Children flourish when they feel safe and loved.",
+        "tr": "Çocuklar kendilerini güvende ve sevilmiş hissettiklerinde serpilip gelişir."
+      }
+    ],
+    "synonyms": [
+      "thrive",
+      "prosper",
+      "bloom"
+    ],
+    "antonyms": [
+      "wither",
+      "decline"
+    ],
+    "explainerTr": "Bir fideyi güneşe koyup her gün sularsan kocaman yapraklar açar, çiçek verir. Bir şeyin iyi koşullarda böyle canlanıp büyümesi bu kelimeyle anlatılır.",
+    "categories": [
+      "nature",
+      "home"
+    ],
+    "imageQuery": "tomato plants sunny balcony",
+    "imageScene": "A smiling woman kneels on a sunny city balcony among tall, leafy tomato plants heavy with ripe red fruit, a watering can at her side."
+  },
+  {
+    "id": "hesitate",
+    "word": "hesitate",
+    "partOfSpeech": "verb",
+    "level": "B2",
+    "phonetic": "/ˈhezɪteɪt/",
+    "meaningTr": "tereddüt etmek, duraksamak, çekinmek",
+    "definitionEn": "to pause before doing or saying something because you feel unsure",
+    "example": "The little girl hesitated at the edge of the pool before jumping in.",
+    "exampleTr": "Küçük kız suya atlamadan önce havuzun kenarında bir an tereddüt etti.",
+    "examples": [
+      {
+        "en": "If you have any questions, don't hesitate to ask me.",
+        "tr": "Aklına takılan bir şey olursa bana sormaktan çekinme."
+      },
+      {
+        "en": "He hesitated for a moment before he knocked on the director's door.",
+        "tr": "Müdürün kapısını çalmadan önce bir an duraksadı."
+      }
+    ],
+    "synonyms": [
+      "pause",
+      "waver",
+      "hold back"
+    ],
+    "antonyms": [],
+    "explainerTr": "Soğuk denize ayak parmağını sokup \"Girsem mi, girmesem mi?\" diye bir an durursun ya, işte o an. Emin olamadığın için bir şeyi yapmadan önce kısa bir süre beklemektir.",
+    "categories": [
+      "emotions",
+      "character"
+    ],
+    "imageQuery": "girl hesitating pool edge",
+    "imageScene": "A little girl in a swimsuit stands on the edge of a swimming pool, toes curled over the side, looking nervously down at the water."
+  },
+  {
+    "id": "inherit",
+    "word": "inherit",
+    "partOfSpeech": "verb",
+    "level": "B2",
+    "phonetic": "/ɪnˈherɪt/",
+    "meaningTr": "miras almak, mirasa konmak",
+    "definitionEn": "to receive money, property or objects from someone after they die",
+    "example": "She inherited her grandmother's old piano and plays it every evening.",
+    "exampleTr": "Büyükannesinin eski piyanosu ona miras kaldı; her akşam onu çalıyor.",
+    "examples": [
+      {
+        "en": "When his uncle died, he inherited a small farm near the coast.",
+        "tr": "Amcası ölünce kıyıya yakın küçük bir çiftlik ona miras kaldı."
+      },
+      {
+        "en": "They inherited a large collection of books from their grandfather.",
+        "tr": "Dedelerinden onlara büyük bir kitap koleksiyonu miras kaldı."
+      }
+    ],
+    "synonyms": [
+      "come into"
+    ],
+    "antonyms": [],
+    "explainerTr": "Büyükannen çok sevdiği kolyesinin bir gün sana kalmasını istemiş; artık o kolye senin. Bir yakınımız aramızdan ayrılınca onun eşyalarının bize geçmesi bu kelimeyle anlatılır.",
+    "categories": [
+      "money",
+      "relationships"
+    ],
+    "imageQuery": "woman playing old piano",
+    "imageScene": "A young woman plays an old upright piano in a cozy living room, a framed photo of her grandmother smiling down from the top of it."
+  },
+  {
+    "id": "negotiate",
+    "word": "negotiate",
+    "partOfSpeech": "verb",
+    "level": "B2",
+    "phonetic": "/nɪˈgoʊʃieɪt/",
+    "meaningTr": "pazarlık etmek, müzakere etmek",
+    "definitionEn": "to discuss something with someone in order to reach an agreement",
+    "example": "At the flea market, she negotiated a lower price for the old lamp.",
+    "exampleTr": "Bit pazarında eski lamba için pazarlık edip fiyatı düşürdü.",
+    "examples": [
+      {
+        "en": "The staff negotiated with their managers for more flexible working hours.",
+        "tr": "Çalışanlar daha esnek çalışma saatleri için yöneticileriyle müzakere etti."
+      },
+      {
+        "en": "We negotiated with the landlord, and he finally agreed to fix the heating.",
+        "tr": "Ev sahibiyle uzun uzun konuştuk ve sonunda kaloriferi tamir ettirmeyi kabul etti."
+      }
+    ],
+    "synonyms": [
+      "bargain",
+      "haggle"
+    ],
+    "antonyms": [],
+    "explainerTr": "Kardeşin bisikletini istiyor; sen de \"Olur, ama sen de bana tabletini ver\" diyorsun. İki tarafın da memnun kalacağı bir anlaşma bulmak için böyle konuşmak bu kelimeyle anlatılır.",
+    "categories": [
+      "work",
+      "money"
+    ],
+    "imageQuery": "flea market bargaining lamp",
+    "imageScene": "At a busy outdoor flea market, a woman holds up an old brass lamp and talks with a smiling elderly seller, both gesturing as they settle on a price."
+  },
+  {
+    "id": "overcome",
+    "word": "overcome",
+    "partOfSpeech": "verb",
+    "level": "B2",
+    "phonetic": "/ˌoʊvərˈkʌm/",
+    "meaningTr": "üstesinden gelmek, yenmek, aşmak",
+    "definitionEn": "to succeed in dealing with a problem or difficulty",
+    "example": "After years of practice, he finally overcame his fear of speaking in public.",
+    "exampleTr": "Yıllarca pratik yaptıktan sonra sonunda topluluk önünde konuşma korkusunu yendi.",
+    "examples": [
+      {
+        "en": "With the help of her friends, she overcame many difficulties at her new school.",
+        "tr": "Arkadaşlarının yardımıyla yeni okulundaki pek çok zorluğun üstesinden geldi."
+      },
+      {
+        "en": "The team overcame a bad start and won the match in the final minutes.",
+        "tr": "Takım kötü başlangıcı geride bırakıp maçı son dakikalarda kazandı."
+      }
+    ],
+    "synonyms": [
+      "conquer",
+      "get over",
+      "beat"
+    ],
+    "antonyms": [
+      "give in",
+      "surrender"
+    ],
+    "explainerTr": "Karanlıktan korkan bir çocuk, bir gece ışığı kapatıp rahatça uyuyabildiğinde korkusunu yenmiş olur. Zor bir şeyi böyle cesaretle geride bırakmak bu kelimeyle anlatılır.",
+    "categories": [
+      "emotions",
+      "character"
+    ],
+    "imageQuery": "young man speaking audience",
+    "imageScene": "A young man grips a microphone on a small stage, his hands finally steady, as a friendly audience smiles and leans forward to listen."
+  },
+  {
+    "id": "preserve",
+    "word": "preserve",
+    "partOfSpeech": "verb",
+    "level": "B2",
+    "phonetic": "/prɪˈzɜːrv/",
+    "meaningTr": "korumak, muhafaza etmek",
+    "definitionEn": "to keep something in its original condition or protect it from harm",
+    "example": "Volunteers are working hard to preserve the old wooden windmill on the hill.",
+    "exampleTr": "Gönüllüler tepedeki eski ahşap yel değirmenini korumak için büyük emek veriyor.",
+    "examples": [
+      {
+        "en": "It is important to preserve the forest for future generations.",
+        "tr": "Ormanı gelecek nesiller için korumak çok önemli."
+      },
+      {
+        "en": "Even during difficult times, she preserved her sense of humor.",
+        "tr": "Zor zamanlarda bile mizah anlayışını kaybetmedi."
+      }
+    ],
+    "synonyms": [
+      "protect",
+      "conserve",
+      "maintain"
+    ],
+    "antonyms": [
+      "destroy",
+      "damage"
+    ],
+    "explainerTr": "Kumsalda bulduğun güzel deniz kabuğunu kırılmasın diye pamuklu bir kutuda saklarsın. Bir şeyi bozulmadan, ilk günkü gibi kalsın diye özenle korumak bu kelimeyle anlatılır.",
+    "categories": [
+      "culture",
+      "nature"
+    ],
+    "imageQuery": "old wooden windmill volunteers",
+    "imageScene": "Volunteers in work clothes oil and paint the sails of an old wooden windmill on a grassy hill while an older man shows them how."
+  },
+  {
+    "id": "pursue",
+    "word": "pursue",
+    "partOfSpeech": "verb",
+    "level": "B2",
+    "phonetic": "/pərˈsuː/",
+    "meaningTr": "peşinden gitmek, peşinde koşmak",
+    "definitionEn": "to try to achieve something, such as a goal or career, over time",
+    "example": "After ten years in a bank, he left to pursue his dream of becoming a chef.",
+    "exampleTr": "Bankada on yıl çalıştıktan sonra aşçı olma hayalinin peşinden gitmek için işinden ayrıldı.",
+    "examples": [
+      {
+        "en": "She wants to pursue a career in marine biology after university.",
+        "tr": "Üniversiteden sonra deniz biyolojisi alanında kariyer yapmak istiyor."
+      },
+      {
+        "en": "He is pursuing a master's degree while working part-time.",
+        "tr": "Yarı zamanlı çalışırken bir yandan da yüksek lisans yapıyor."
+      }
+    ],
+    "synonyms": [
+      "follow",
+      "chase",
+      "strive for"
+    ],
+    "antonyms": [
+      "abandon",
+      "give up"
+    ],
+    "explainerTr": "Büyüyünce astronot olmak istiyorsan bilim kitapları okur, yıldızları izler, matematiğe sıkı çalışırsın. Bir hayalin ardından vazgeçmeden adım adım ilerlemek bu kelimeyle anlatılır.",
+    "categories": [
+      "work",
+      "character"
+    ],
+    "imageQuery": "new chef restaurant kitchen",
+    "imageScene": "A man in his thirties, wearing a crisp new chef's jacket, concentrates as he plates a dish in a busy restaurant kitchen on his first day."
+  },
+  {
+    "id": "reveal",
+    "word": "reveal",
+    "partOfSpeech": "verb",
+    "level": "B2",
+    "phonetic": "/rɪˈviːl/",
+    "meaningTr": "ortaya çıkarmak, açıklamak, göstermek",
+    "definitionEn": "to show or make known something that was hidden or secret",
+    "example": "The magician lifted his hat and revealed a small white rabbit.",
+    "exampleTr": "Sihirbaz şapkasını kaldırdı ve altındaki küçük beyaz tavşanı ortaya çıkardı.",
+    "examples": [
+      {
+        "en": "In her new book, the singer reveals the secrets of her childhood.",
+        "tr": "Şarkıcı yeni kitabında çocukluğuna dair sırları açıklıyor."
+      },
+      {
+        "en": "When the snow melted, it revealed the first spring flowers.",
+        "tr": "Kar eriyince altından ilk bahar çiçekleri çıktı."
+      }
+    ],
+    "synonyms": [
+      "show",
+      "disclose",
+      "uncover"
+    ],
+    "antonyms": [
+      "hide",
+      "conceal"
+    ],
+    "explainerTr": "Doğum günü hediyesinin süslü kâğıdını yırttığında içinde ne olduğunu o an görürsün. Saklı duran bir şeyi böyle meydana çıkarmak bu kelimeyle anlatılır.",
+    "categories": [
+      "daily-life",
+      "culture"
+    ],
+    "imageQuery": "magician rabbit top hat",
+    "imageScene": "A magician lifts a black top hat on a small stage, revealing a fluffy white rabbit, as delighted children in the front row gasp and point."
+  },
+  {
+    "id": "restore",
+    "word": "restore",
+    "partOfSpeech": "verb",
+    "level": "B2",
+    "phonetic": "/rɪˈstɔːr/",
+    "meaningTr": "eski hâline getirmek, restore etmek, onarmak",
+    "definitionEn": "to repair something old so that it looks as good as it once did",
+    "example": "It took them two years to restore the old sailing boat to its original beauty.",
+    "exampleTr": "Eski yelkenliyi ilk günkü güzelliğine kavuşturmak iki yıllarını aldı.",
+    "examples": [
+      {
+        "en": "Experts are carefully restoring a damaged painting from the 17th century.",
+        "tr": "Uzmanlar 17. yüzyıldan kalma hasarlı bir tabloyu titizlikle restore ediyor."
+      },
+      {
+        "en": "My dad loves restoring old motorbikes in the garage on weekends.",
+        "tr": "Babam hafta sonları garajda eski motosikletleri yenilemeye bayılıyor."
+      }
+    ],
+    "synonyms": [
+      "repair",
+      "renovate",
+      "fix"
+    ],
+    "antonyms": [
+      "damage",
+      "ruin"
+    ],
+    "explainerTr": "Tozlu, boyası dökülmüş eski bir bisikleti temizleyip boyadığını ve yepyeni gibi parlattığını düşün. Eskimiş bir şeyi böyle ilk günkü hâline geri getirmek bu kelimeyle anlatılır.",
+    "categories": [
+      "culture",
+      "daily-life"
+    ],
+    "imageQuery": "restoring old wooden boat",
+    "imageScene": "A woman and a man sand and varnish the hull of an old wooden sailing boat in a sunny boatyard, one half already gleaming like new."
+  },
+  {
+    "id": "commute",
+    "word": "commute",
+    "partOfSpeech": "verb",
+    "level": "B2",
+    "phonetic": "/kəˈmjuːt/",
+    "meaningTr": "(işe) gidip gelmek",
+    "definitionEn": "to travel regularly between your home and your place of work or study",
+    "example": "She commutes to the city by train every day and reads on the way.",
+    "exampleTr": "Her gün şehirdeki işine trenle gidip geliyor, yolda da kitap okuyor.",
+    "examples": [
+      {
+        "en": "He commutes by bike, even in winter, because it's faster than the bus.",
+        "tr": "Kışın bile işe bisikletle gidip geliyor, çünkü bu otobüsten daha hızlı."
+      },
+      {
+        "en": "Many students commute two hours a day to get to the university.",
+        "tr": "Pek çok öğrenci üniversiteye ulaşmak için her gün iki saat yol gidiyor."
+      }
+    ],
+    "synonyms": [
+      "travel"
+    ],
+    "antonyms": [],
+    "explainerTr": "Annen her sabah otobüse binip işe gider, akşam da aynı yoldan eve döner. Ev ile iş ya da okul arasında her gün böyle gidip gelmek bu kelimeyle anlatılır.",
+    "categories": [
+      "travel",
+      "work",
+      "daily-life"
+    ],
+    "imageQuery": "woman reading commuter train",
+    "imageScene": "A young woman in a winter coat reads a paperback on a crowded morning commuter train as the suburbs slide past the window."
+  },
+  {
+    "id": "scatter",
+    "word": "scatter",
+    "partOfSpeech": "verb",
+    "level": "B2",
+    "phonetic": "/ˈskætər/",
+    "meaningTr": "saçmak, serpmek",
+    "definitionEn": "to throw or drop things so that they spread over a wide area",
+    "example": "An old woman scattered breadcrumbs on the ground for the hungry pigeons.",
+    "exampleTr": "Yaşlı bir kadın aç güvercinler için yere ekmek kırıntıları serpti.",
+    "examples": [
+      {
+        "en": "The wind scattered the autumn leaves all over the garden.",
+        "tr": "Rüzgâr sonbahar yapraklarını bahçenin her yerine saçtı."
+      },
+      {
+        "en": "His toys were scattered across the bedroom floor.",
+        "tr": "Oyuncakları yatak odasının her yanına saçılmıştı."
+      }
+    ],
+    "synonyms": [
+      "spread",
+      "sprinkle",
+      "strew"
+    ],
+    "antonyms": [
+      "gather",
+      "collect"
+    ],
+    "explainerTr": "Bir avuç pirinci havaya atınca taneler her yere dağılır, biri oraya biri buraya düşer. Bir şeyleri böyle geniş bir alana serpiştirmek bu kelimeyle anlatılır.",
+    "categories": [
+      "nature",
+      "daily-life"
+    ],
+    "imageQuery": "woman feeding pigeons breadcrumbs",
+    "imageScene": "An elderly woman on a park bench tosses a handful of breadcrumbs across the path, and dozens of pigeons flutter down around her feet."
+  },
+  {
+    "id": "launch",
+    "word": "launch",
+    "partOfSpeech": "verb",
+    "level": "B2",
+    "phonetic": "/lɔːntʃ/",
+    "meaningTr": "başlatmak, piyasaya sürmek",
+    "definitionEn": "to start something new or make a new product available to the public",
+    "example": "Last summer, two friends launched their own small ice-cream business at the beach.",
+    "exampleTr": "Geçen yaz iki arkadaş sahilde kendi küçük dondurma işlerini kurdu.",
+    "examples": [
+      {
+        "en": "The company will launch its new phone next month.",
+        "tr": "Şirket yeni telefonunu gelecek ay piyasaya sürecek."
+      },
+      {
+        "en": "The city has launched a campaign to plant ten thousand trees.",
+        "tr": "Belediye on bin ağaç dikmek için bir kampanya başlattı."
+      }
+    ],
+    "synonyms": [
+      "start",
+      "introduce",
+      "release"
+    ],
+    "antonyms": [],
+    "explainerTr": "Mahallede limonata tezgâhı kurup ilk bardağı sattığın gün, işini başlatmış olursun. Yeni bir şeyi ilk kez insanların karşısına çıkarmak bu kelimeyle anlatılır.",
+    "categories": [
+      "work",
+      "money"
+    ],
+    "imageQuery": "women opening ice-cream cart",
+    "imageScene": "Two young women in matching aprons cut a ribbon in front of their brand-new ice-cream cart on a sunny beach promenade as passers-by clap."
+  },
+  {
+    "id": "ambitious",
+    "word": "ambitious",
+    "partOfSpeech": "adjective",
+    "level": "B2",
+    "phonetic": "/æmˈbɪʃəs/",
+    "meaningTr": "hırslı, azimli",
+    "definitionEn": "having a strong wish to be successful, powerful or rich",
+    "example": "The ambitious young architect works late every night on her designs.",
+    "exampleTr": "Hırslı genç mimar her gece tasarımları üzerinde geç saatlere kadar çalışıyor.",
+    "examples": [
+      {
+        "en": "He's very ambitious and wants to run his own company by the age of thirty.",
+        "tr": "Çok hırslı; otuz yaşına gelmeden kendi şirketini yönetmek istiyor."
+      },
+      {
+        "en": "Ambitious students often take extra classes during the summer.",
+        "tr": "Azimli öğrenciler yazın genellikle ek derslere katılır."
+      }
+    ],
+    "synonyms": [
+      "driven",
+      "determined",
+      "motivated"
+    ],
+    "antonyms": [
+      "unambitious"
+    ],
+    "explainerTr": "Sınıfta herkes bir kitap okurken o üç kitap okumak ister, çünkü hep daha iyisini başarmaya can atar. Hedeflerine ulaşmak için durmadan çalışan insanlar böyledir.",
+    "categories": [
+      "character",
+      "work"
+    ],
+    "imageQuery": "architect working late night",
+    "imageScene": "A young female architect leans over a desk covered in building plans late at night, her lamp glowing while city lights twinkle outside."
+  },
+  {
+    "id": "cautious",
+    "word": "cautious",
+    "partOfSpeech": "adjective",
+    "level": "B2",
+    "phonetic": "/ˈkɔːʃəs/",
+    "meaningTr": "temkinli, dikkatli, tedbirli",
+    "definitionEn": "careful to avoid danger, risks or problems",
+    "example": "The cautious driver slowed down as soon as the road became icy.",
+    "exampleTr": "Temkinli sürücü, yol buzlanır buzlanmaz yavaşladı.",
+    "examples": [
+      {
+        "en": "Be cautious when you open emails from people you don't know.",
+        "tr": "Tanımadığın kişilerden gelen e-postaları açarken dikkatli ol."
+      },
+      {
+        "en": "The cat took a few cautious steps toward the strange new dog.",
+        "tr": "Kedi, yabancı köpeğe doğru birkaç temkinli adım attı."
+      }
+    ],
+    "synonyms": [
+      "careful",
+      "wary",
+      "prudent"
+    ],
+    "antonyms": [
+      "careless",
+      "reckless"
+    ],
+    "explainerTr": "Buzlu bir kaldırımda düşmemek için küçük küçük, yavaş adımlarla yürürsün. Başına kötü bir şey gelmesin diye her adımını böyle düşünerek atan biri bu kelimeyle anlatılır.",
+    "categories": [
+      "character"
+    ],
+    "imageQuery": "careful driving icy road",
+    "imageScene": "A small car creeps along an icy country road at dusk with its headlights on, the driver leaning forward and gripping the wheel with both hands."
+  },
+  {
+    "id": "deliberate",
+    "word": "deliberate",
+    "partOfSpeech": "adjective",
+    "level": "B2",
+    "phonetic": "/dɪˈlɪbərət/",
+    "meaningTr": "kasıtlı, bilerek yapılan",
+    "definitionEn": "done on purpose, not by accident",
+    "example": "Leaving the last piece of cake for her brother was a deliberate act of kindness.",
+    "exampleTr": "Pastanın son dilimini kardeşine bırakması, bilerek yaptığı bir iyilikti.",
+    "examples": [
+      {
+        "en": "The mistake wasn't deliberate; I simply forgot to call you back.",
+        "tr": "Bu hata kasıtlı değildi; seni geri aramayı sadece unuttum."
+      },
+      {
+        "en": "The designers made a deliberate choice to use only natural colors in the room.",
+        "tr": "Tasarımcılar odada yalnızca doğal renkler kullanmayı bilinçli olarak seçti."
+      }
+    ],
+    "synonyms": [
+      "intentional",
+      "planned",
+      "conscious"
+    ],
+    "antonyms": [
+      "accidental",
+      "unintentional"
+    ],
+    "explainerTr": "Bardağı yanlışlıkla devirirsen bu bir kazadır; ama ne yaptığını bilerek devirirsen, bunu isteyerek yapmışsındır. Bir şeyi kaza eseri değil, düşünüp planlayarak yapmak bu kelimeyle anlatılır.",
+    "categories": [
+      "character",
+      "relationships"
+    ],
+    "imageQuery": "girl sharing last cake",
+    "imageScene": "At a kitchen table, a girl smiles and slides a plate holding the last slice of chocolate cake toward her surprised little brother."
+  },
+  {
+    "id": "eager",
+    "word": "eager",
+    "partOfSpeech": "adjective",
+    "level": "B2",
+    "phonetic": "/ˈiːgər/",
+    "meaningTr": "hevesli, istekli, can atan",
+    "definitionEn": "very much wanting to do or have something",
+    "example": "The eager puppy waited by the door with its leash in its mouth.",
+    "exampleTr": "Hevesli yavru köpek, tasması ağzında kapının önünde bekliyordu.",
+    "examples": [
+      {
+        "en": "The students were eager to start their first science experiment.",
+        "tr": "Öğrenciler ilk bilim deneylerine başlamak için sabırsızlanıyordu."
+      },
+      {
+        "en": "She was eager to hear all the news from her sister abroad.",
+        "tr": "Yurt dışındaki kız kardeşinden bütün haberleri duymak için can atıyordu."
+      }
+    ],
+    "synonyms": [
+      "keen",
+      "enthusiastic"
+    ],
+    "antonyms": [
+      "reluctant",
+      "unwilling"
+    ],
+    "explainerTr": "Lunaparka gideceğin sabah herkesten önce uyanır, ayakkabılarını giyip kapıda beklersin. Bir şeyi böyle büyük bir istekle bekleyen biri bu kelimeyle anlatılır.",
+    "categories": [
+      "emotions",
+      "character"
+    ],
+    "imageQuery": "puppy holding leash door",
+    "imageScene": "A golden puppy sits by the front door with its leash in its mouth, tail wagging hard, staring up at its owner pulling on her shoes."
+  },
+  {
+    "id": "fragile",
+    "word": "fragile",
+    "partOfSpeech": "adjective",
+    "level": "B2",
+    "phonetic": "/ˈfrædʒl/",
+    "meaningTr": "kırılgan, kolay kırılan, narin",
+    "definitionEn": "easily broken or damaged",
+    "example": "Be careful with that box, it's full of my grandmother's fragile glasses.",
+    "exampleTr": "O kutuya dikkat et, içi büyükannemin kolay kırılan bardaklarıyla dolu.",
+    "examples": [
+      {
+        "en": "The museum keeps the fragile old maps inside a glass case.",
+        "tr": "Müze, narin eski haritaları cam bir vitrinin içinde saklıyor."
+      },
+      {
+        "en": "Birds' eggs are very fragile, so never touch them.",
+        "tr": "Kuş yumurtaları çok kırılgandır, sakın onlara dokunma."
+      }
+    ],
+    "synonyms": [
+      "delicate",
+      "breakable"
+    ],
+    "antonyms": [
+      "sturdy",
+      "durable"
+    ],
+    "explainerTr": "Bir sabun köpüğüne parmağınla dokunduğunda hemen \"pıt\" diye patlar. Küçücük bir darbeyle bile kırılabilen ya da bozulabilen şeyler böyledir.",
+    "categories": [
+      "home",
+      "daily-life"
+    ],
+    "imageQuery": "wrapping glasses moving box",
+    "imageScene": "A young man carefully wraps delicate antique glasses in paper and places them one by one into a moving box on the kitchen floor."
+  },
+  {
+    "id": "genuine",
+    "word": "genuine",
+    "partOfSpeech": "adjective",
+    "level": "B2",
+    "phonetic": "/ˈdʒenjuɪn/",
+    "meaningTr": "gerçek, hakiki, orijinal",
+    "definitionEn": "real and exactly what it appears to be, not false or copied",
+    "example": "The jeweler confirmed that the old ring was made of genuine gold.",
+    "exampleTr": "Kuyumcu, eski yüzüğün hakiki altından yapıldığını doğruladı.",
+    "examples": [
+      {
+        "en": "Is this bag made of genuine leather or plastic?",
+        "tr": "Bu çanta hakiki deriden mi, yoksa plastikten mi?"
+      },
+      {
+        "en": "The museum's experts say the painting is genuine, not a copy.",
+        "tr": "Müzenin uzmanlarına göre tablo orijinal, kopya değil."
+      }
+    ],
+    "synonyms": [
+      "real",
+      "authentic",
+      "original"
+    ],
+    "antonyms": [
+      "fake",
+      "counterfeit"
+    ],
+    "explainerTr": "Oyuncak paralar gerçek paralara benzer ama dondurmayı yalnızca gerçek parayla alabilirsin. Taklit ya da sahte olmayan, tam da göründüğü gibi olan şeyler böyledir.",
+    "categories": [
+      "daily-life",
+      "money"
+    ],
+    "imageQuery": "jeweler examining gold ring",
+    "imageScene": "An elderly jeweler peers through a small magnifying lens at a worn gold ring while a young woman across the counter waits hopefully."
+  },
+  {
+    "id": "inevitable",
+    "word": "inevitable",
+    "partOfSpeech": "adjective",
+    "level": "B2",
+    "phonetic": "/ɪnˈevɪtəbl/",
+    "meaningTr": "kaçınılmaz",
+    "definitionEn": "certain to happen and impossible to avoid or prevent",
+    "example": "With dark clouds everywhere, rain seemed inevitable, so we packed up the picnic.",
+    "exampleTr": "Her yeri kara bulutlar kaplamıştı, yağmur kaçınılmaz görünüyordu; biz de pikniği toplayıp kalktık.",
+    "examples": [
+      {
+        "en": "Some mistakes are inevitable when you learn a new language.",
+        "tr": "Yeni bir dil öğrenirken bazı hatalar kaçınılmazdır."
+      },
+      {
+        "en": "After months of arguing, their breakup was inevitable.",
+        "tr": "Aylarca süren tartışmaların ardından ayrılmaları kaçınılmazdı."
+      }
+    ],
+    "synonyms": [
+      "unavoidable",
+      "certain",
+      "inescapable"
+    ],
+    "antonyms": [
+      "avoidable"
+    ],
+    "explainerTr": "Dondurmanı sıcak güneşin altında tutarsan ne yaparsan yap eriyecektir. Ne kadar uğraşırsan uğraş mutlaka olacak şeyler bu kelimeyle anlatılır.",
+    "categories": [
+      "daily-life"
+    ],
+    "imageQuery": "picnic approaching storm clouds",
+    "imageScene": "A family hurriedly packs up a picnic blanket and basket in a meadow as huge dark storm clouds roll in and the first drops begin to fall."
+  },
+  {
+    "id": "isolated",
+    "word": "isolated",
+    "partOfSpeech": "adjective",
+    "level": "B2",
+    "phonetic": "/ˈaɪsəleɪtɪd/",
+    "meaningTr": "ıssız, dünyadan kopuk",
+    "definitionEn": "far away from other places, buildings or people",
+    "example": "They live in an isolated cottage, an hour's drive from the nearest shop.",
+    "exampleTr": "En yakın dükkâna arabayla bir saat uzaklıktaki ıssız bir kır evinde yaşıyorlar.",
+    "examples": [
+      {
+        "en": "In winter, heavy snow leaves the mountain village completely isolated.",
+        "tr": "Kışın yoğun kar, dağ köyünü dünyadan tamamen koparıyor."
+      },
+      {
+        "en": "The research station sits on an isolated island in the cold northern sea.",
+        "tr": "Araştırma istasyonu, soğuk kuzey denizindeki ıssız bir adada bulunuyor."
+      }
+    ],
+    "synonyms": [
+      "remote",
+      "secluded",
+      "cut off"
+    ],
+    "antonyms": [
+      "accessible"
+    ],
+    "explainerTr": "Kocaman, karlı bir ovanın ortasında tek başına duran küçük bir ev düşün; etrafında ne komşu var ne de market. Başka yerlerden ve insanlardan böyle çok uzakta kalmış yerler bu kelimeyle anlatılır.",
+    "categories": [
+      "travel",
+      "nature"
+    ],
+    "imageQuery": "lonely cottage empty valley",
+    "imageScene": "A small white cottage stands alone in a vast, empty green valley, a single dirt road winding toward it and no other buildings in sight."
+  },
+  {
+    "id": "magnificent",
+    "word": "magnificent",
+    "partOfSpeech": "adjective",
+    "level": "B2",
+    "phonetic": "/mægˈnɪfɪsnt/",
+    "meaningTr": "muhteşem, görkemli, şahane",
+    "definitionEn": "extremely beautiful, impressive or grand",
+    "example": "From the top of the tower, we had a magnificent view of the whole valley.",
+    "exampleTr": "Kulenin tepesinden bütün vadinin muhteşem manzarasını seyrettik.",
+    "examples": [
+      {
+        "en": "The bride wore a magnificent dress that her mother had made by hand.",
+        "tr": "Gelin, annesinin kendi elleriyle diktiği görkemli bir gelinlik giymişti."
+      },
+      {
+        "en": "The orchestra gave a magnificent performance last night.",
+        "tr": "Orkestra dün akşam muhteşem bir konser verdi."
+      }
+    ],
+    "synonyms": [
+      "splendid",
+      "superb",
+      "spectacular"
+    ],
+    "antonyms": [
+      "ordinary"
+    ],
+    "explainerTr": "Gün batımında gökyüzü turuncu, pembe ve mora boyandığında ağzın açık kalır ya, işte öyle bir şey. Çok güzel, göz kamaştırıcı ve etkileyici şeyler bu kelimeyle anlatılır.",
+    "categories": [
+      "travel",
+      "nature"
+    ],
+    "imageQuery": "tower view green valley",
+    "imageScene": "A couple leans on the stone wall at the top of an old tower, gazing over a sweeping green valley with a river glittering far below."
+  },
+  {
+    "id": "reluctant",
+    "word": "reluctant",
+    "partOfSpeech": "adjective",
+    "level": "B2",
+    "phonetic": "/rɪˈlʌktənt/",
+    "meaningTr": "isteksiz, gönülsüz",
+    "definitionEn": "unwilling to do something and therefore slow to do it",
+    "example": "She was reluctant to leave and lingered at the door with her suitcase.",
+    "exampleTr": "Gitmeye hiç gönlü yoktu; elinde bavuluyla kapıda uzun süre oyalandı.",
+    "examples": [
+      {
+        "en": "Many people are reluctant to talk about how much they earn.",
+        "tr": "Çoğu insan ne kadar kazandığı hakkında konuşmaya pek istekli değildir."
+      },
+      {
+        "en": "After a long discussion, my father gave his reluctant agreement to the trip.",
+        "tr": "Uzun bir konuşmanın ardından babam geziye gönülsüzce izin verdi."
+      }
+    ],
+    "synonyms": [
+      "unwilling",
+      "hesitant",
+      "disinclined"
+    ],
+    "antonyms": [
+      "eager",
+      "willing"
+    ],
+    "explainerTr": "Annen \"Hadi, odanı topla!\" dediğinde ayaklarını sürüye sürüye, hiç istemeden kalkarsın ya. Bir şeyi yapmak içinden gelmeyen biri böyledir.",
+    "categories": [
+      "emotions",
+      "character"
+    ],
+    "imageQuery": "hesitant woman doorway suitcase",
+    "imageScene": "A young woman stands in an open front doorway with her suitcase, looking back into the warm hallway at her parents instead of stepping outside."
+  },
+  {
+    "id": "remote",
+    "word": "remote",
+    "partOfSpeech": "adjective",
+    "level": "B2",
+    "phonetic": "/rɪˈmoʊt/",
+    "meaningTr": "uzak, ücra, sapa",
+    "definitionEn": "far away from towns and cities, in a place where few people live",
+    "example": "The doctor flies a small plane to reach patients in remote mountain villages.",
+    "exampleTr": "Doktor, ücra dağ köylerindeki hastalara ulaşmak için küçük bir uçak kullanıyor.",
+    "examples": [
+      {
+        "en": "We spent our holiday in a remote cabin with no internet.",
+        "tr": "Tatilimizi internetin bile olmadığı ücra bir kulübede geçirdik."
+      },
+      {
+        "en": "Some remote islands can only be reached by boat once a week.",
+        "tr": "Bazı uzak adalara haftada yalnızca bir kez tekneyle ulaşılabiliyor."
+      }
+    ],
+    "synonyms": [
+      "distant",
+      "isolated",
+      "faraway"
+    ],
+    "antonyms": [
+      "nearby",
+      "accessible"
+    ],
+    "explainerTr": "Haritada en yakın şehirden çok uzakta, yolu zor bulunan küçük bir köy düşün. Oraya varmak için saatlerce yol gitmek gereken yerler bu kelimeyle anlatılır.",
+    "categories": [
+      "travel",
+      "nature"
+    ],
+    "imageQuery": "small plane mountain village",
+    "imageScene": "A female doctor with a medical bag steps out of a small propeller plane onto a grassy airstrip beside a tiny village high in the mountains."
+  },
+  {
+    "id": "spontaneous",
+    "word": "spontaneous",
+    "partOfSpeech": "adjective",
+    "level": "B2",
+    "phonetic": "/spɑːnˈteɪniəs/",
+    "meaningTr": "plansız, kendiliğinden olan, içten gelen",
+    "definitionEn": "happening naturally and suddenly, without being planned",
+    "example": "On a sunny Friday, we made a spontaneous decision to drive to the sea.",
+    "exampleTr": "Güneşli bir cuma günü, bir anda arabaya atlayıp denize gitmeye karar verdik.",
+    "examples": [
+      {
+        "en": "The audience burst into spontaneous applause when the little girl finished her song.",
+        "tr": "Küçük kız şarkısını bitirince seyirciler kendiliğinden alkışlamaya başladı."
+      },
+      {
+        "en": "She is a spontaneous person who loves trying new things at the last minute.",
+        "tr": "Yeni şeyleri son dakikada denemeye bayılan, anı yaşayan biridir."
+      }
+    ],
+    "synonyms": [
+      "unplanned",
+      "impulsive",
+      "natural"
+    ],
+    "antonyms": [
+      "planned",
+      "deliberate"
+    ],
+    "explainerTr": "Yağmur yağarken birden dışarı koşup su birikintilerinde zıplamaya başlarsın; bunu önceden hiç düşünmemişsindir. Hiç planlamadan, içinden geldiği an yapılan şeyler böyledir.",
+    "categories": [
+      "character",
+      "travel"
+    ],
+    "imageQuery": "friends driving coast sunny",
+    "imageScene": "Three laughing friends drive along a sunny coastal road with the windows down, beach towels piled on the back seat and the sea sparkling beside them."
+  },
+  {
+    "id": "vivid",
+    "word": "vivid",
+    "partOfSpeech": "adjective",
+    "level": "B2",
+    "phonetic": "/ˈvɪvɪd/",
+    "meaningTr": "canlı, parlak",
+    "definitionEn": "very bright and strong in color",
+    "example": "The market stalls were piled with vivid red peppers and bright yellow lemons.",
+    "exampleTr": "Pazar tezgâhları canlı kırmızı biberler ve parlak sarı limonlarla doluydu.",
+    "examples": [
+      {
+        "en": "She painted her front door a vivid shade of blue.",
+        "tr": "Ön kapısını canlı bir mavi tonuna boyadı."
+      },
+      {
+        "en": "In autumn, the forest turns vivid orange and gold.",
+        "tr": "Sonbaharda orman canlı turuncu ve altın sarısı renklere bürünür."
+      }
+    ],
+    "synonyms": [
+      "bright",
+      "brilliant",
+      "intense"
+    ],
+    "antonyms": [
+      "dull",
+      "pale"
+    ],
+    "explainerTr": "Yeni açılmış bir kutudaki boya kalemlerini düşün: kıpkırmızı, masmavi, sapsarı. Göz alan, cıvıl cıvıl renkler bu kelimeyle anlatılır.",
+    "categories": [
+      "culture",
+      "daily-life"
+    ],
+    "imageQuery": "colorful market stall peppers",
+    "imageScene": "A market stall glows in the morning sun, piled high with glossy red peppers, yellow lemons and deep purple aubergines as a vendor arranges them."
+  },
+  {
+    "id": "weary",
+    "word": "weary",
+    "partOfSpeech": "adjective",
+    "level": "B2",
+    "phonetic": "/ˈwɪri/",
+    "meaningTr": "bitkin, çok yorgun, yorgun argın",
+    "definitionEn": "very tired, especially after working hard or traveling for a long time",
+    "example": "The weary travelers dropped their bags and fell asleep on the station bench.",
+    "exampleTr": "Yorgun argın yolcular çantalarını bırakıp istasyondaki bankta uyuyakaldı.",
+    "examples": [
+      {
+        "en": "After a long night shift, the nurse walked home with weary steps.",
+        "tr": "Uzun bir gece nöbetinin ardından hemşire bitkin adımlarla eve yürüdü."
+      },
+      {
+        "en": "He gave a weary sigh when he saw the pile of dishes in the sink.",
+        "tr": "Lavabodaki bulaşık yığınını görünce yorgun bir iç geçirdi."
+      }
+    ],
+    "synonyms": [
+      "tired",
+      "exhausted",
+      "worn out"
+    ],
+    "antonyms": [
+      "energetic",
+      "refreshed"
+    ],
+    "explainerTr": "Bütün gün lunaparkta koşturduktan sonra arabada gözlerin kendiliğinden kapanır, bacakların sızlar. Uzun ve yorucu bir günün sonunda hissettiğin o ağır yorgunluk böyledir.",
+    "categories": [
+      "emotions",
+      "travel"
+    ],
+    "imageQuery": "tired travelers station bench",
+    "imageScene": "Two backpackers, a man and a woman, sleep slumped against each other on a wooden bench in a quiet train station late at night, bags at their feet."
+  },
+  {
+    "id": "stubborn",
+    "word": "stubborn",
+    "partOfSpeech": "adjective",
+    "level": "B2",
+    "phonetic": "/ˈstʌbərn/",
+    "meaningTr": "inatçı, dik kafalı",
+    "definitionEn": "refusing to change your opinion or behavior, even when you should",
+    "example": "The stubborn donkey sat down in the middle of the path and refused to move.",
+    "exampleTr": "İnatçı eşek patikanın ortasına oturdu ve yerinden kıpırdamadı.",
+    "examples": [
+      {
+        "en": "My grandfather is too stubborn to admit that he needs glasses.",
+        "tr": "Dedem gözlüğe ihtiyacı olduğunu kabul etmeyecek kadar inatçı."
+      },
+      {
+        "en": "Don't be so stubborn, just try one spoonful of the soup.",
+        "tr": "Bu kadar inat etme, çorbadan bir kaşık tadıver."
+      }
+    ],
+    "synonyms": [
+      "obstinate",
+      "headstrong",
+      "inflexible"
+    ],
+    "antonyms": [
+      "flexible"
+    ],
+    "explainerTr": "Annen \"Hava soğuk, montunu giy\" der ama sen \"Giymeyeceğim!\" diye ayak direrisin. Haklı olmasa bile fikrini bir türlü değiştirmeyen biri böyledir.",
+    "categories": [
+      "character"
+    ],
+    "imageQuery": "stubborn donkey sitting path",
+    "imageScene": "A farmer tugs at the rope of a donkey that has sat down firmly in the middle of a dusty country path, ears back, refusing to budge."
+  },
+  {
+    "id": "barely",
+    "word": "barely",
+    "partOfSpeech": "adverb",
+    "level": "B2",
+    "phonetic": "/ˈberli/",
+    "meaningTr": "zar zor, güçlükle, neredeyse hiç",
+    "definitionEn": "only just, or almost not at all",
+    "example": "The fog was so thick that we could barely see the car in front of us.",
+    "exampleTr": "Sis o kadar yoğundu ki önümüzdeki arabayı zar zor görebiliyorduk.",
+    "examples": [
+      {
+        "en": "She was so nervous before the exam that she barely ate any breakfast.",
+        "tr": "Sınavdan önce o kadar gergindi ki kahvaltıda neredeyse hiçbir şey yemedi."
+      },
+      {
+        "en": "We barely caught the last bus home.",
+        "tr": "Eve giden son otobüse zar zor yetiştik."
+      }
+    ],
+    "synonyms": [
+      "hardly",
+      "scarcely"
+    ],
+    "antonyms": [],
+    "explainerTr": "Sabah uykudan gözlerini öyle zor açarsın ki göz kapakların yapışmış sanırsın. Bir şeyi çok az, son anda ya da büyük güçlükle yapabildiğinde bu kelime kullanılır.",
+    "categories": [
+      "daily-life"
+    ],
+    "imageQuery": "car driving thick fog",
+    "imageScene": "Headlights glow faintly through thick white fog on a country road, the outline of another car only just visible a few meters ahead."
+  },
+  {
+    "id": "thoroughly",
+    "word": "thoroughly",
+    "partOfSpeech": "adverb",
+    "level": "B2",
+    "phonetic": "/ˈθɜːroʊli/",
+    "meaningTr": "iyice, baştan sona, etraflıca",
+    "definitionEn": "completely and carefully, paying attention to every detail",
+    "example": "Wash the vegetables thoroughly before you put them in the salad.",
+    "exampleTr": "Sebzeleri salataya koymadan önce iyice yıka.",
+    "examples": [
+      {
+        "en": "The mechanic checked the car thoroughly before our long trip.",
+        "tr": "Uzun yolculuğumuzdan önce tamirci arabayı baştan sona kontrol etti."
+      },
+      {
+        "en": "She read the contract thoroughly before she signed it.",
+        "tr": "Sözleşmeyi imzalamadan önce baştan sona dikkatle okudu."
+      }
+    ],
+    "synonyms": [
+      "carefully",
+      "completely",
+      "fully"
+    ],
+    "antonyms": [
+      "carelessly",
+      "superficially"
+    ],
+    "explainerTr": "Odanı toplarken sadece ortadakileri değil, yatağın altını ve dolabın arkasını da temizlersen işi tam yapmış olursun. Bir işi hiçbir köşeyi atlamadan, en ince ayrıntısına kadar yapmak böyle anlatılır.",
+    "categories": [
+      "daily-life",
+      "home"
+    ],
+    "imageQuery": "washing vegetables kitchen sink",
+    "imageScene": "A man rinses lettuce leaves one by one under running water at a bright kitchen sink, turning each leaf to check both sides carefully."
+  },
+  {
+    "id": "seldom",
+    "word": "seldom",
+    "partOfSpeech": "adverb",
+    "level": "B2",
+    "phonetic": "/ˈseldəm/",
+    "meaningTr": "nadiren, seyrek olarak",
+    "definitionEn": "not often; almost never",
+    "example": "It seldom rains in the desert, so the plants there store water.",
+    "exampleTr": "Çölde nadiren yağmur yağar, bu yüzden oradaki bitkiler su depolar.",
+    "examples": [
+      {
+        "en": "My grandparents live far away, so we seldom see them in winter.",
+        "tr": "Büyükannemle dedem çok uzakta yaşıyor, bu yüzden kışın onları nadiren görüyoruz."
+      },
+      {
+        "en": "He seldom watches TV; he prefers reading in the evenings.",
+        "tr": "Nadiren televizyon izler; akşamları kitap okumayı tercih eder."
+      }
+    ],
+    "synonyms": [
+      "rarely",
+      "hardly ever",
+      "infrequently"
+    ],
+    "antonyms": [
+      "often",
+      "frequently"
+    ],
+    "explainerTr": "Doğum günün yılda yalnızca bir kez gelir; bazı şehirlere de kar yılda ancak bir iki kez yağar. Çok az, arada bir olan şeyler için bu kelime kullanılır.",
+    "categories": [
+      "daily-life",
+      "nature"
+    ],
+    "imageQuery": "cactus desert clear sky",
+    "imageScene": "A tall cactus stands in a sunbaked desert under a cloudless blue sky, the cracked ground around it pale and dry."
+  }
+]
