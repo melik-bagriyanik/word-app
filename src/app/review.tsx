@@ -1,11 +1,357 @@
-import { Placeholder } from '@/components/ui/Placeholder';
+import * as Haptics from 'expo-haptics';
+import { Image } from 'expo-image';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useEffect, useRef, useState } from 'react';
+import { AccessibilityInfo, StyleSheet, View } from 'react-native';
+import Animated, { FadeIn } from 'react-native-reanimated';
 
+import { ANSWER_AREA_HEIGHT, GradeButtons, RevealButton } from '@/components/review/GradeButtons';
+import { ReviewSummary } from '@/components/review/ReviewSummary';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { CircleCheck, X } from '@/components/ui/Icon';
+import { Pressable } from '@/components/ui/Pressable';
+import { ProgressBar } from '@/components/ui/ProgressBar';
+import { Screen } from '@/components/ui/Screen';
+import { Text } from '@/components/ui/Text';
+import { showToast } from '@/components/ui/Toast';
+import { WordCard } from '@/components/word/WordCard';
+import { getWordById } from '@/data/words';
+import { db, useLive } from '@/db';
+import { dueWordIds, getUserWord, nextDueAt } from '@/db/progress';
+import { track } from '@/lib/analytics';
+import { formatDue } from '@/lib/format';
+import { speak, stopSpeaking } from '@/services/speech';
+import { REVIEW_CAP } from '@/srs/queue';
+import {
+  EMPTY_TALLY,
+  parseIdsParam,
+  recordGrade,
+  reviewQueue,
+  summarize,
+  type ReviewTally,
+} from '@/srs/reviewSession';
+import {
+  advance,
+  createSession,
+  currentCard,
+  distinctWords,
+  isFinished,
+  upcoming,
+  type Session,
+} from '@/srs/session';
+import { getSettings, useSettingsStore } from '@/store/useSettingsStore';
+import { spacing } from '@/theme/tokens';
+import { useTheme } from '@/theme/useTheme';
+import type { Grade } from '@/types/srs';
+
+/**
+ * The review session (plan §6, screen 8): the same card, a different queue
+ * and four grades instead of two. `/review` takes what is due; `/review?ids=
+ * a,b,c` takes the given words (a story's, a selection of saved ones).
+ *
+ * Recall first: the Turkish meaning stays hidden until "Cevabı göster". Every
+ * grade is saved the moment it is given, so closing halfway loses nothing,
+ * and a missed word comes back a few cards later in the same sitting.
+ */
 export default function ReviewScreen() {
+  const { ids } = useLocalSearchParams<{ ids?: string }>();
+  // Built once: answering changes what is due, and the sitting must not
+  // reshuffle under the learner's thumb.
+  const [start] = useState(() => startSession(ids));
+  const close = useClose();
+
+  if (start.session.cards.length === 0) {
+    return <ReviewEmpty requested={start.requested} onClose={close} />;
+  }
+  return <ReviewRun initial={start.session} requested={start.requested} onClose={close} />;
+}
+
+function startSession(raw: string | string[] | undefined): { session: Session; requested: boolean } {
+  const requested = parseIdsParam(raw);
+  const due = requested.length > 0 ? [] : db.read((sql) => dueWordIds(sql, Date.now(), REVIEW_CAP));
+  const queue = reviewQueue({ requested, due, exists: (id) => getWordById(id) !== undefined });
+  return { session: createSession(queue, new Set(queue)), requested: requested.length > 0 };
+}
+
+/** Back where the review was opened from; on a cold deep link, to the tabs. */
+function useClose(): () => void {
+  const router = useRouter();
+  return () => {
+    if (router.canGoBack()) {
+      router.back();
+    } else {
+      router.replace('/');
+    }
+  };
+}
+
+function ReviewRun({
+  initial,
+  requested,
+  onClose,
+}: {
+  initial: Session;
+  requested: boolean;
+  onClose: () => void;
+}) {
+  const router = useRouter();
+  const [session, setSession] = useState(initial);
+  const [revealed, setRevealed] = useState(false);
+  const [tally, setTally] = useState<ReviewTally>(EMPTY_TALLY);
+  // When the current card came up: hesitation is a difficulty signal (review_events.elapsed_ms).
+  const shownAt = useRef(0);
+  const completionTracked = useRef(false);
+
+  const haptics = useSettingsStore((s) => s.haptics);
+  const showTranslations = useSettingsStore((s) => s.showTranslations);
+  const autoPronounce = useSettingsStore((s) => s.autoPronounce);
+
+  const card = currentCard(session);
+  const word = card ? getWordById(card.wordId) : undefined;
+  const finished = isFinished(session);
+  const total = session.cards.length;
+  const done = session.position;
+
+  const cardKey = card?.key;
+  const headword = word?.word;
+  const headwordId = word?.id;
+  useEffect(() => {
+    shownAt.current = Date.now();
+    if (cardKey && autoPronounce && headword && headwordId) {
+      speak(headword, `word:${headwordId}`);
+    }
+  }, [cardKey, autoPronounce, headword, headwordId]);
+
+  useEffect(() => stopSpeaking, []);
+
+  // Decode the next photos before they are needed.
+  const prefetchKey = upcoming(session, 4)
+    .map((c) => c.wordId)
+    .join(',');
+  useEffect(() => {
+    const urls = prefetchKey
+      .split(',')
+      .map((id) => getWordById(id)?.imageUrl)
+      .filter((u): u is string => Boolean(u));
+    if (urls.length > 0) {
+      void Image.prefetch(urls, 'memory-disk');
+    }
+  }, [prefetchKey]);
+
+  function reveal() {
+    setRevealed(true);
+    if (word) {
+      AccessibilityInfo.announceForAccessibility(word.meaningTr);
+    }
+  }
+
+  function grade(g: Grade) {
+    if (!card) {
+      return;
+    }
+    stopSpeaking();
+    const result = db.answer({
+      wordId: card.wordId,
+      grade: g,
+      source: 'review',
+      elapsedMs: Date.now() - shownAt.current,
+      dailyGoal: getSettings().dailyGoal,
+    });
+    track('card_answered', { known: g > 0, grade: g, kind: card.kind, source: 'review' });
+    if (result.goalJustMet) {
+      track('goal_met', { cards: result.day.cards });
+    }
+
+    const before = session;
+    const tallyBefore = tally;
+    const next = advance(session, g === 0);
+    const nextTally = recordGrade(tally, card.wordId, g);
+    setSession(next);
+    setTally(nextTally);
+    setRevealed(false);
+
+    if (isFinished(next)) {
+      if (haptics) {
+        void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+      }
+      if (!completionTracked.current) {
+        completionTracked.current = true;
+        const { retained, forgotten } = summarize(nextTally);
+        track('review_completed', {
+          words: nextTally.length,
+          retained: retained.length,
+          forgotten: forgotten.length,
+          requested,
+        });
+      }
+    }
+
+    const name = getWordById(card.wordId)?.word ?? '';
+    showToast(
+      g === 0
+        ? `“${name}” birazdan yeniden gelecek`
+        : `“${name}” · sonraki tekrar ${formatDue(result.word.dueAt, Date.now())}`,
+      {
+        actionLabel: 'Geri al',
+        duration: 4000,
+        onAction: () => {
+          db.undo(result.undo);
+          setSession(before);
+          setTally(tallyBefore);
+          // They had seen the answer; go straight back to the grades.
+          setRevealed(true);
+        },
+      },
+    );
+  }
+
   return (
-    <Placeholder
-      title="Tekrar"
-      note="Aynı kart, dört dereceli cevap: bilmiyorum, zor, biliyorum, çok kolay."
-      step={9}
+    <Screen>
+      <ReviewHeader words={distinctWords(session)} done={done} total={total} onClose={onClose} />
+
+      {finished ? (
+        <ReviewSummary
+          tally={tally}
+          onDone={onClose}
+          onStory={(wordIds) =>
+            // Back to the tabs and into the story generator: a push from this
+            // modal would open the tabs underneath it.
+            router.dismissTo({ pathname: '/stories', params: { words: wordIds.join(',') } })
+          }
+        />
+      ) : (
+        <>
+          <View style={styles.cardArea}>
+            {card && word ? (
+              <Animated.View key={card.key} entering={FadeIn.duration(200)} style={styles.fill}>
+                <ReviewCard wordId={word.id} hideAnswer={!revealed} showTranslation={showTranslations} />
+              </Animated.View>
+            ) : null}
+          </View>
+          <View style={styles.answer}>
+            {revealed && card ? (
+              <GradeButtons wordId={card.wordId} onGrade={grade} haptics={haptics} />
+            ) : (
+              <RevealButton onReveal={reveal} haptics={haptics} />
+            )}
+          </View>
+        </>
+      )}
+    </Screen>
+  );
+}
+
+function ReviewHeader({
+  words,
+  done,
+  total,
+  onClose,
+}: {
+  words: number;
+  done: number;
+  total: number;
+  onClose: () => void;
+}) {
+  const { c } = useTheme();
+  return (
+    <View style={styles.header}>
+      <View style={styles.headerRow}>
+        <Pressable
+          onPress={onClose}
+          accessibilityRole="button"
+          accessibilityLabel="Tekrarı kapat"
+          accessibilityHint="Verdiğin cevaplar kaydedildi"
+          style={styles.close}>
+          <X color={c.text} size={24} strokeWidth={2} />
+        </Pressable>
+        <Text variant="heading" numberOfLines={1} style={styles.title} accessibilityRole="header">
+          Tekrar — {words} kelime
+        </Text>
+        <Text
+          variant="numberSm"
+          color="text2"
+          style={styles.count}
+          accessibilityLabel={`${total} kartın ${done} tanesi bitti`}>
+          {done}/{total}
+        </Text>
+      </View>
+      <ProgressBar progress={total > 0 ? done / total : 0} label={`${total} kartın ${done} tanesi bitti`} />
+    </View>
+  );
+}
+
+/** The card, with its own live saved flag. */
+function ReviewCard({
+  wordId,
+  hideAnswer,
+  showTranslation,
+}: {
+  wordId: string;
+  hideAnswer: boolean;
+  showTranslation: boolean;
+}) {
+  const word = getWordById(wordId);
+  const saved = useLive((sql) => getUserWord(sql, wordId)?.isSaved ?? false, [wordId]);
+  if (!word) {
+    return null;
+  }
+  return (
+    <WordCard
+      word={word}
+      saved={saved}
+      onToggleSave={() => {
+        db.setSaved(wordId, !saved);
+        track('word_saved', { wordId, saved: !saved, from: 'review' });
+        showToast(saved ? 'Kaydedilenlerden çıkarıldı' : 'Kaydedildi', { duration: 1800 });
+      }}
+      hideAnswer={hideAnswer}
+      showTranslation={showTranslation}
     />
   );
 }
+
+function ReviewEmpty({ requested, onClose }: { requested: boolean; onClose: () => void }) {
+  const router = useRouter();
+  const { c } = useTheme();
+  const { next, now } = useLive((sql) => {
+    const at = Date.now();
+    return { now: at, next: nextDueAt(sql, at) };
+  }, []);
+
+  let description: string;
+  if (requested) {
+    description = 'Seçtiğin kelimeler artık sözlükte yok. Bugünün kelimeleriyle devam edebilirsin.';
+  } else if (next !== null) {
+    description = `Sıradaki tekrar: ${formatDue(next, now)}. O zamana kadar yeni kelimelerle devam edebilirsin.`;
+  } else {
+    description = 'Kelime öğrendikçe tekrar zamanı gelenler burada toplanacak.';
+  }
+
+  return (
+    <Screen>
+      <View style={styles.headerRow}>
+        <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel="Kapat" style={styles.close}>
+          <X color={c.text} size={24} strokeWidth={2} />
+        </Pressable>
+      </View>
+      <EmptyState
+        icon={CircleCheck}
+        title={requested ? 'Bu kelimeler bulunamadı' : 'Şu an tekrar bekleyen kelime yok'}
+        description={description}
+        actionLabel="Yeni kelimelere geç"
+        onAction={() => router.dismissTo('/learn')}
+      />
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  header: { gap: spacing[3], paddingBottom: spacing[4] },
+  headerRow: { flexDirection: 'row', alignItems: 'center', gap: spacing[2] },
+  close: { width: 44, alignItems: 'flex-start' },
+  title: { flex: 1, textAlign: 'center' },
+  count: { minWidth: 44, textAlign: 'right' },
+  cardArea: { flex: 1 },
+  fill: { flex: 1 },
+  answer: { minHeight: ANSWER_AREA_HEIGHT, paddingTop: spacing[4], paddingBottom: spacing[2] },
+});

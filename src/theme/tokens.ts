@@ -7,6 +7,11 @@
  *
  * Step 1 defines colour, spacing and radius only. Typography tokens and the
  * font loading arrive in step 2 alongside the UI primitives.
+ *
+ * Answer colours: `know` (green) is "Biliyorum"; `learn` (orange) is
+ * "Öğreneceğim" — a word to learn, not a failure, which is why it is not the
+ * rose `unknown` that also marks errors. Both carry `accentInk` text, which
+ * clears 4.5:1 on them in both schemes.
  */
 
 export type ColorScheme = 'dark' | 'light';
@@ -23,6 +28,7 @@ export type ColorToken =
   | 'accentInk'
   | 'know'
   | 'unknown'
+  | 'learn'
   | 'streak';
 
 export type Colors = Record<ColorToken, string>;
@@ -46,6 +52,7 @@ export const palette: Record<ColorScheme, Colors> = {
     accentInk: '#04140E',
     know: '#4ADE80',
     unknown: '#FB7185',
+    learn: '#FB923C',
     streak: '#F5B547',
   },
   light: {
@@ -60,6 +67,7 @@ export const palette: Record<ColorScheme, Colors> = {
     accentInk: '#FFFFFF',
     know: '#15803D',
     unknown: '#BE123C',
+    learn: '#C2410C',
     streak: '#B4740A',
   },
 };

@@ -1,72 +1,180 @@
 # Lexio
 
-Türkçe konuşanlar için görsel odaklı İngilizce kelime öğrenme uygulaması. Her kelime tam ekran bir kart: bir fotoğraf, kelimenin kendisi, Türkçe karşılığı, telaffuzu ve kullanımını gösteren bir örnek cümle. Altta sessizce çalışan bir aralıklı tekrar motoru hangi kelimenin ne zaman geri geleceğine karar verir.
+Türkçe konuşanlar için görsel odaklı İngilizce kelime uygulaması. Her kelime tam ekran bir kart: fotoğraf (ya da kelimeden çizilen bir kapak), Türkçe karşılığı, telaffuzu ve örnek cümlesi. Arkada çalışan aralıklı tekrar motoru hangi kelimenin ne zaman geri geleceğine karar verir. Öğrendiğin kelimelerle seviyene uygun kısa hikâyeler de üretebilirsin.
 
-> Durum: **geliştirme aşamasında.** 20 adımlık yol haritasının 1. adımı tamamlandı (proje iskeleti). Henüz özellik kodu yok.
+> **Durum:** Plandaki ([`docs/lexio-plan.html`](docs/lexio-plan.html)) uygulama tarafı tamam: bütün ekranlar, cihazdaki veritabanı, aralıklı tekrar, eşitleme, bildirimler ve 200 kelimelik içerik. Supabase arka ucunun kodu ve testleri hazır, ama henüz bir projeye kurulmadı. Kurulmadan da uygulama hesapsız ve tamamen çevrimdışı çalışır. Senin hesaplarını ya da kararını bekleyen işler: [Yayından önce](#yayından-önce).
 
-## Ürün
+## Ne yapıyor
 
-- **Kelime destesi** — kartları kaydırarak cevapla: sağa "biliyorum", sola "bilmiyorum".
-- **Aralıklı tekrar** — yanlış bilinen kelimeler artan aralıklarla geri döner (1, 2, 4, 8, 16, 35, 90 gün).
-- **AI hikâye üreteci** — zorlandığın kelimelerden doğal, seviyene uygun kısa hikâyeler. Vurgulanan kelimelere dokunarak anlamını gör.
-- **Günlük hedef ve seri** — abartılı oyunlaştırma yok; üç dürüst sayı: öğrenilen kelime, seri, seviye ilerlemesi.
-
-Tam ürün konsepti, mimari, veritabanı şeması ve yol haritası: [`docs/lexio-plan.html`](docs/lexio-plan.html)
+- **Bugün:** günün özeti ve sıradaki adım: tekrar bekleyen kelimeler, günlük hedef, seri.
+- **Öğren:** kart destesi. Sağa kaydır "biliyorum", sola "bilmiyorum". Önce vadesi gelen tekrarlar gelir (bir oturumda en fazla 40), sonra günlük hedefin kadar yeni kelime. Üç tekrara bir yeni kelime düşer.
+- **Tekrar:** kart önce kapalı gelir. Açınca dört seçenek çıkar: Bilmiyorum · Zor · Biliyorum · Çok kolay. Her düğmenin altında kelimenin ne zaman döneceği yazar. Bilinmeyen kelime 10 dakika sonra aynı oturumda yeniden gelir.
+- **Kelime detayı:** anlam, IPA ve sesli okuma, üç örnek cümle, eş ve zıt anlamlılar, "10 yaşındaymışım gibi anlat" açıklaması, kategoriler, kaydetme ve hatalı içeriği bildirme.
+- **Hikâyeler:** seçtiğin 3–8 kelimeyle, seviyene uygun bir hikâye. Vurgulu kelimeye dokununca anlamı açılır; hikâye sesli okunabilir. Günde 3 hikâye üretilebilir. Aynı kelimeler, seviye ve uzunlukla daha önce üretilmiş bir hikâye kotadan düşmez.
+- **Profil:** kaydedilenler, 12 konu kategorisi, istatistikler (seri, 12 haftalık ısı haritası, hatırlama oranı) ve ayarlar.
+- **Başlangıç:** karşılama → seviye seçimi ya da kısa seviye testi → günlük hedef (5, 10, 20 ya da 30 kelime) ve hatırlatma saati.
+- **Hesap:** uygulama hesapsız başlar. İstersen e-postana gelen 6 haneli kodla hesabını kaydedersin; ilerlemen cihazlar arasında eşitlenir.
+- **Hatırlatma:** seçtiğin saatte günde bir yerel bildirim. Tekrar bekleyen kelime varsa sayısını, yoksa günün yeni kelimelerini söyler.
 
 ## Teknoloji
 
 | Katman | Seçim |
 | --- | --- |
 | Uygulama | Expo SDK 57, React Native 0.86, React 19, TypeScript (strict) |
-| Navigasyon | Expo Router (dosya tabanlı, tipli rotalar) |
-| Animasyon | Reanimated 4 + Gesture Handler (kaydırma tamamen UI thread'de) |
-| Yerel veri | expo-sqlite + Drizzle — kelime korpusu ve tüm ilerleme cihazda |
-| Durum | Zustand (oturum) + TanStack Query (yalnızca uzak veri) |
-| Backend | Supabase — Postgres + RLS, Auth, Storage, Edge Functions |
-| AI | Claude (`claude-opus-5`), yalnızca Edge Functions üzerinden |
+| Gezinme | Expo Router (dosya tabanlı, tipli rotalar) |
+| Animasyon | Reanimated 4 + Gesture Handler; kaydırma UI iş parçacığında çalışır |
+| Cihazdaki veri | expo-sqlite: ilerleme, tekrar takvimi, cevap geçmişi, günlük sayaçlar |
+| Durum | Zustand: ayarlar, deste, hikâyeler |
+| Arka uç | Supabase: Postgres + RLS, anonim ve e-posta girişi, Edge Functions |
+| Yapay zekâ | Claude (`claude-opus-5-5`), yalnızca hikâye fonksiyonunda ve içerik betiğinde |
+| Testler | `node:test`; Postgres testleri Docker gerektirmez, PGlite üzerinde çalışır |
 
-Mimarinin temel fikri: **içerik düzlemi ile kullanıcı düzlemini ayırmak.** Tanımlar, çeviriler, görseller ve sesler bir kez, çevrimdışı bir toplu iş hattında üretilir ve uygulamaya salt-okunur bir SQLite dosyası olarak gömülür. Çalışan uygulama kelime başına içerik veya görsel üretmez — bu yüzden hem çevrimdışı çalışır hem de maliyeti kullanıcı sayısıyla artmaz.
+Mimarinin ana fikri **içerik ile kullanıcı verisini ayırmak.** Kelime içeriği bir kez, bilgisayarda çalışan bir betikle hazırlanır ve uygulamaya gömülür. Uygulama çalışırken kelime başına hiçbir şey üretmez; bu yüzden çevrimdışı çalışır ve maliyeti kullanıcı sayısıyla artmaz. Kullanıcının ilerlemesi önce cihazdaki SQLite'a yazılır, ağ varsa arka planda eşitlenir.
 
-## Kurulum
+## Çalıştırma
 
 ```bash
 npm install
-npx expo start
+npx expo start --go      # Expo Go ile; iOS simülatörü için terminalde i'ye bas
 ```
 
-Şu anki bağımlılıklar Expo Go ile uyumlu. 6. adımdan (expo-sqlite) sonra development build gerekir:
+Proje `expo-dev-client` içerdiği için `npx expo start` tek başına development build arar. Expo Go için `--go` gerekir.
+
+Expo Go'da bildirimler sınırlıdır. Hatırlatmaları gerçekten denemek için development build kullan:
 
 ```bash
-npx eas init
-npx eas build --profile development --platform android
+npm run ios              # ya da npm run android; Xcode / Android Studio gerekir
 ```
+
+EAS ile derlemek için `eas.json` hazır. Önce bir Expo hesabıyla projeyi bağla:
+
+```bash
+npx eas-cli@latest init
+npx eas-cli@latest build --profile development --platform ios
+```
+
+**Örnek veri:** Geliştirme sürümünde *Ayarlar → Hakkında → Örnek veri (geliştirici)* 30 günlük bir geçmiş oluşturur. İstatistik ve tekrar ekranlarını dolu görmek için kullan.
 
 ## Komutlar
 
 | Komut | Ne yapar |
 | --- | --- |
-| `npm start` | Metro geliştirme sunucusu |
+| `npx expo start --go` | Metro + Expo Go |
+| `npm run ios` / `npm run android` | Development build derler ve açar |
+| `npm test` | Bütün testler |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run lint` | `expo lint` |
-| `npm run doctor` | `expo-doctor` — bağımlılık ve config denetimi |
+| `npm run doctor` | `expo-doctor`: bağımlılık ve yapılandırma denetimi |
+| `npm run corpus` | İçerik dosyalarını denetler, `src/data/corpus.ts` dosyasını yeniden yazar |
+
+## Ortam değişkenleri
+
+[`.env.example`](.env.example) dosyasını `.env.local` adıyla kopyala. Bu dosya git'e girmez.
+
+| Değişken | Kim okur | Ne zaman gerekir |
+| --- | --- | --- |
+| `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY` | Uygulama | Hesap, eşitleme ve gerçek hikâye üretimi için. Boşsa uygulama çevrimdışı çalışır, hikâyeler yerel örnek üreticiden gelir. |
+| `UNSPLASH_ACCESS_KEY` | İçerik betiği | Yalnızca `--photos` için. |
+| `ANTHROPIC_API_KEY` | İçerik betiği | Yalnızca `--photos` ve `--enrich` için, `ant auth login` yapmadıysan. |
+
+`EXPO_PUBLIC_` ile başlayan her değer uygulama paketine gömülür ve uygulamayı indiren herkes okuyabilir. Supabase'in URL'si ve anon anahtarı tasarım gereği herkese açıktır; veriyi RLS korur. Claude anahtarı ve Supabase `service_role` anahtarı hiçbir zaman `EXPO_PUBLIC_` değişkenine konmaz. Hikâye fonksiyonunun Claude anahtarı Supabase'in sırlarında (secrets) durur.
+
+## Arka uç (Supabase)
+
+Kurulum adım adım [`supabase/README.md`](supabase/README.md) dosyasında. Kısaca:
+
+1. Bir Supabase projesi aç, `supabase db push` ile şemayı uygula.
+2. Anonim girişi ve e-posta girişini aç. E-posta şablonlarına `{{ .Token }}` ekle: uygulama bağlantı değil, 6 haneli kod ister.
+3. Claude anahtarını fonksiyonun sırlarına koy, `generate-story` fonksiyonunu yayınla.
+4. Proje URL'sini ve anon anahtarını `.env.local` dosyasına yaz.
+
+Eşitleme şöyle çalışır:
+
+- Her değişiklik önce cihazdaki veritabanına yazılır ve gönderilecek diye işaretlenir.
+- Eşitleme uygulama açılınca, öne gelince ve arka plana geçince çalışır. Değişen satırları `push_progress()` ile gönderir, sonra sunucuda değişenleri `rev > imleç` sorgusuyla çeker.
+- Birleştirme kuralları sunucudadır: tekrar takviminde yeni olan kazanır, kaydetme durumu ayrıca birleşir, cevaplar bir kez eklenir, gün sayaçlarında büyük olan kalır.
+- Cihazda başka bir hesaba geçilirse yereldeki her şey yeniden gönderilir ve iki taraf birleşir.
+
+## Kelime içeriği
+
+Uygulamada 200 kelime var:
+
+- `src/data/mockWords.ts`: elle denetlenmiş, fotoğraflı 10 B1 kelimesi.
+- `src/data/corpus.ts`: içerik betiğinin ürettiği 190 kelime (A2: 60, B1: 70, B2: 60).
+
+Kaynak `scripts/pipeline/content/*.json` dosyalarıdır. Her kelimede Türkçe anlam, IPA, tanım, üç örnek cümle, eş ve zıt anlamlılar, "10 yaşındaymışım gibi anlat" açıklaması ve kategoriler bulunur. Betik her girdiyi denetler:
+
+- kelime `seed.json` listesinde olmalı,
+- sözcük türü ve seviye listeyle uyuşmalı,
+- her örnek cümle kelimeyi ya da çekimli bir hâlini içermeli.
+
+```bash
+npm run corpus                         # denetle ve src/data/corpus.ts'i yaz; ağ gerekmez
+npm run corpus -- --photos             # Unsplash'te ara, Claude her kelimeye uygun fotoğrafı seçsin
+npm run corpus -- --enrich             # seed.json'da içeriği olmayan kelimeler için Claude taslak yazsın
+npm run corpus -- --photos --limit 5   # önce birkaç kelimeyle dene
+```
+
+- **Giriş:** `--photos` ve `--enrich` için Claude'a giriş gerekir: `ant auth login` ya da `.env.local` içinde `ANTHROPIC_API_KEY`. `--photos` ayrıca `UNSPLASH_ACCESS_KEY` ister ([unsplash.com/oauth/applications](https://unsplash.com/oauth/applications)).
+- **Çıktılar:** Seçilen fotoğraflar `content/photos.json` dosyasına yazılır. `--enrich` taslakları `content/generated.json` dosyasına yazar ve sonraki `npm run corpus` bu dosyayı da derlemeye katar. Commit etmeden önce oku.
+- **Fotoğrafsız kelimeler:** Cihaz, kelimeden bir kapak çizer; içerik fotoğrafsız da eksiksizdir. Şu an 190 kelimenin hiçbirinde fotoğraf yok.
+- **Unsplash kuralları:** Fotoğraflar Unsplash'in adresinden gösterilir. Seçilen her fotoğraf için indirme Unsplash'e bildirilir. Fotoğrafçının adı kartta ve detayda, profiline bağlantıyla yazılır.
+- **İstek sınırı:** Unsplash'in deneme anahtarı saatte 50 istekle sınırlıdır. Limit dolunca betik bir saat bekleyip kaldığı yerden devam eder.
+- **Denetim:** İçerik Claude'la yazıldı. Her `npm run corpus` çalışması `scripts/pipeline/.work/review.md` listesini yeniler. Yayından önce bu listeyi ana dili Türkçe olan biri okumalı.
 
 ## Yapı
 
 ```
 src/
-├─ app/              expo-router rotaları — yalnızca yönlendirme
-│  ├─ (onboarding)/  welcome · level · goals · auth
-│  ├─ (tabs)/        ana sayfa · öğren · hikâyeler · profil
-│  ├─ word/[id]      story/[id]      review
-│  └─ saved · categories · stats · settings
-├─ components/ui/    tasarım sistemi ilkelleri
-├─ theme/            renk, boşluk ve yarıçap token'ları
-└─ hooks/
+├─ app/                 rotalar (expo-router); iş mantığı burada değil
+│  ├─ (onboarding)/     welcome · level · placement (seviye testi) · goals
+│  ├─ (tabs)/           index (Bugün) · learn (Öğren) · stories (Hikâyeler) · profile (Profil)
+│  ├─ word/[id]         kelime detayı (alttan açılan sayfa)
+│  ├─ review            tekrar oturumu
+│  ├─ story/[id]        hikâye okuyucu
+│  ├─ category/[slug]   bir kategorinin kelimeleri
+│  ├─ saved · categories · stats · settings · account
+│  └─ dev/              tokens · seed (yalnızca geliştirme sürümünde)
+├─ components/          ekran gruplarına göre: deck, word, detail, review, story, home,
+│                       browse, saved, stats, settings, onboarding; ui/ tasarım sistemi
+├─ db/                  SQLite: şema, ilerleme yazma ve okuma, eski veriyi içe aktarma, örnek veri
+├─ srs/                 zamanlayıcı (SM-2 Lite), günlük kuyruk, oturumlar, seri
+├─ sync/                eşitleme: gönderilecek satırlar, birleştirme, gönder ve çek motoru
+├─ services/            supabase, giriş, hesap işlemleri, bildirimler, hikâye üretimi, sesli okuma
+├─ store/               Zustand: ayarlar, deste, hikâyeler
+├─ data/                corpus.ts (betik üretir) · mockWords · words (erişim)
+├─ lib/                 saf yardımcılar: tarih, biçim, istatistik, seviye testi, kapak, …
+└─ constants/ · types/ · theme/ · hooks/
+supabase/               şema + RLS + RPC'ler, generate-story fonksiyonu, kurulum rehberi
+scripts/pipeline/       içerik betiği, kelime listesi ve içerik dosyaları
+tests/                  birim testleri ve veritabanı testleri
+docs/lexio-plan.html    ürün ve mimari planı
 ```
 
-Adlandırma: rotalar küçük harf (birer URL oldukları için), bileşenler PascalCase. İş mantığı `app/` içine girmez — böylece navigasyon yapısı mantığa dokunmadan değiştirilebilir.
+Rotalar küçük harfle yazılır (birer URL oldukları için), bileşenler PascalCase. Navigasyon yapısı iş mantığına dokunmadan değiştirilebilsin diye mantık `app/` dışında durur.
 
-## Notlar
+## Plandan ayrılan kararlar
 
-- `com.lexio.app` paket kimliği geçicidir; mağaza gönderiminden önce kesinleştirilmeli.
-- Gizli anahtarlar yalnızca Supabase Edge Function secrets içinde tutulur. `EXPO_PUBLIC_*` ile başlayan her değişken JS paketine gömülür ve herkes tarafından okunabilir.
+- **Kategoriler:** sınav listeleri yerine 12 konu kategorisi var (Günlük hayat, Ev, Yemek, Seyahat…).
+- **Tekrar ekranı:** dört seçenek kart açılınca görünür, böylece önce hatırlamaya çalışırsın.
+- **Kaydetme:** tekrar takviminden ayrı, kendi zamanına (`saved_at`) göre birleşir. İki cihazda aynı anda kaydetme ve çalışma birbirini ezmez.
+- **Seviyeler:** içerik A2–B2 aralığında. C2 seçeneği yok. C1 seçilebilir ama henüz C1 kelimesi yok; bu kullanıcıya en yakın seviyelerden kelime gelir. Seviye testi en çok B2 önerir.
+- **Bildirimler:** sunucudan gelmez, cihazda planlanır. Uygulama her arka plana geçtiğinde önümüzdeki 7 gün yeniden kurulur.
+- **Giriş:** yalnızca anonim başlangıç ve e-posta kodu var. Apple ve Google ile giriş yok.
+
+## Yayından önce
+
+Bunlar senin hesaplarını ya da kararını istiyor:
+
+1. **Supabase projesi:** [`supabase/README.md`](supabase/README.md) adımları. Kurulana kadar hesap ekranı kapalı kalır, eşitleme çalışmaz, hikâyeler örnek üreticiden gelir.
+2. **Fotoğraflar:** Unsplash anahtarıyla `npm run corpus -- --photos`.
+3. **İçerik denetimi:** `scripts/pipeline/.work/review.md` listesini ana dili Türkçe olan biri okumalı. İçeriği yazarken şu kelimelerin karşılıkları özellikle kontrol edilmek üzere işaretlendi: memory, competition, interview, harvest, landscape, shelter, argue, gather, valuable, nervous, survive, wander, proud, fortune, workshop, assemble, genuine, vivid, isolated, consume, glimpse, commute, landmark, inherit, deliberate, cherish, market, warm, luggage, pack, deliver, rent, healthy, cross, carry.
+4. **Mağaza:** `com.lexio.app` kimliği geçici; mağazaya göndermeden önce kesinleştir. EAS projesi (`npx eas-cli@latest init`), Apple Developer ve Google Play hesapları gerekir.
+5. **Hata ve kullanım takibi:** Sentry ya da PostHog bağlı değil. Bağlantı noktaları hazır: [`setReporter`](src/lib/logger.ts) ve [`setAnalyticsSink`](src/lib/analytics.ts).
+6. **Apple / Google ile giriş:** yapılmadı. Google ile giriş eklenirse App Store kuralları gereği Apple ile giriş (ya da eşdeğeri) de gerekir.
+
+## Bilinen sınırlar
+
+- **Hikâye kotası:** aynı anda gelen iki istek kotayı birlikte geçebilir; aşım en fazla bir hikâyedir.
+- **Hesap silme:** `delete_account()` doğrudan `auth.users` satırını siler. Projen buna izin vermezse aynı işi sunucuda Admin API ile yap.
+- **Sesli okuma:** iOS'ta cihaz sessiz moddayken ses çıkmaz.

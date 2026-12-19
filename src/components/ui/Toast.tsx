@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown, FadeOutDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -69,6 +69,10 @@ export function ToastHost() {
       key={message.id}
       entering={FadeInDown.duration(220)}
       exiting={FadeOutDown.duration(180)}
+      // Only the action is tappable. On tab screens the toast overlaps the
+      // bottom edge of the deck's answer buttons; a tap there must still
+      // reach the button, not die on the toast's body.
+      pointerEvents="box-none"
       accessibilityLiveRegion="polite"
       style={[
         styles.root,
@@ -78,9 +82,14 @@ export function ToastHost() {
           borderColor: message.tone === 'error' ? c.unknown : c.line,
         },
       ]}>
-      <Text variant="bodySm" color="text" style={styles.text}>
-        {message.text}
-      </Text>
+      {/* pointerEvents must be off on the message itself too: a touch that
+          lands on it would otherwise bubble only to its ancestors, never to
+          the sibling button underneath. */}
+      <View pointerEvents="none" style={styles.text}>
+        <Text variant="bodySm" color="text">
+          {message.text}
+        </Text>
+      </View>
       {message.actionLabel ? (
         <Text
           variant="button"

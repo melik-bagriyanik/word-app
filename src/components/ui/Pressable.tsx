@@ -12,6 +12,8 @@ import Animated, {
   withSpring,
 } from 'react-native-reanimated';
 
+import { useSettingsStore } from '@/store/useSettingsStore';
+
 const AnimatedPressable = Animated.createAnimatedComponent(RNPressable);
 
 export type PressableProps = RNPressableProps & {
@@ -34,6 +36,8 @@ export const Pressable = forwardRef<View, PressableProps>(function Pressable(
 ) {
   const scale = useSharedValue(1);
   const reduceMotion = useReducedMotion();
+  // The learner's "Titreşim" setting wins over every component's wish for a tick.
+  const hapticsOn = useSettingsStore((s) => s.haptics);
 
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ scale: scale.value }],
@@ -47,7 +51,7 @@ export const Pressable = forwardRef<View, PressableProps>(function Pressable(
         if (scaleOnPress && !reduceMotion) {
           scale.value = withSpring(0.97, { damping: 20, stiffness: 400 });
         }
-        if (haptic) {
+        if (haptic && hapticsOn) {
           void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
         }
         onPressIn?.(e);

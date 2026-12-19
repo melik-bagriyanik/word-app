@@ -46,3 +46,6 @@ example
 .env
 .env.*
 !.env.example
+
+# content pipeline working state (scripts/pipeline)
+scripts/pipeline/.work/
