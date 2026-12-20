@@ -46,10 +46,9 @@ Expo Go'da bildirimler sınırlıdır. Hatırlatmaları gerçekten denemek için
 npm run ios              # ya da npm run android; Xcode / Android Studio gerekir
 ```
 
-EAS ile derlemek için `eas.json` hazır. Önce bir Expo hesabıyla projeyi bağla:
+Proje EAS'a bağlı (`@melik90/lexio`). Development build'i bulutta derlemek için:
 
 ```bash
-npx eas-cli@latest init
 npx eas-cli@latest build --profile development --platform ios
 ```
 
@@ -162,6 +161,34 @@ Rotalar küçük harfle yazılır (birer URL oldukları için), bileşenler Pasc
 - **Bildirimler:** sunucudan gelmez, cihazda planlanır. Uygulama her arka plana geçtiğinde önümüzdeki 7 gün yeniden kurulur.
 - **Giriş:** yalnızca anonim başlangıç ve e-posta kodu var. Apple ve Google ile giriş yok.
 
+## APK olarak yayınlama
+
+`preview` profili, Play Store olmadan dağıtılabilen bir APK üretir. Uygulama kimliği `com.melikbagriyanik.lexio`. APK iki yoldan derlenebilir.
+
+**GitHub Actions (ücretsiz):** `v` ile başlayan bir etiket itildiğinde [`android-apk.yml`](.github/workflows/android-apk.yml) çalışır. APK'yı GitHub'ın sunucusunda derler ve bir GitHub sürümüne (*Releases*) `lexio.apk` olarak ekler. EAS'ın yerel derleme modunu kullandığı için EAS kotasından düşmez. Depoda `EXPO_TOKEN` adlı bir gizli değişken (expo.dev erişim anahtarı) bulunmalı.
+
+```bash
+git tag v1.0.1 && git push origin v1.0.1
+```
+
+En yeni APK'nın kalıcı bağlantısı: `https://github.com/melik-bagriyanik/word-app/releases/latest/download/lexio.apk`
+
+**EAS bulutu:** Ücretsiz planda aylık Android derleme hakkı sınırlıdır. Derleme bitince EAS bir sayfa bağlantısı verir; bağlantıyı bilen herkes uygulamayı oradan kurabilir.
+
+```bash
+npx eas-cli@latest build -p android --profile preview
+```
+
+İki yolda da:
+
+- **Sürüm kodu:** EAS tutar ve her derlemede artırır. Yeni APK eskisinin üstüne kurulur, cihazdaki ilerleme kalır.
+- **İmza anahtarı:** EAS'ta saklanır. Güncellemeler aynı anahtarla imzalanmazsa telefon kurmayı reddeder. Yedek için `eas credentials` → Android → preview → *Download credentials from EAS to credentials.json*. Bu dosyalar git'e girmez.
+- **Supabase değerleri:** `.env.local` bulut derlemesine gitmez. Değerleri EAS'a ekle:
+  ```bash
+  eas env:set --name EXPO_PUBLIC_SUPABASE_URL --value https://<proje-ref>.supabase.co --environment preview --visibility plaintext
+  eas env:set --name EXPO_PUBLIC_SUPABASE_ANON_KEY --value <anon-anahtar> --environment preview --visibility plaintext
+  ```
+
 ## Yayından önce
 
 Bunlar senin hesaplarını ya da kararını istiyor:
@@ -169,7 +196,7 @@ Bunlar senin hesaplarını ya da kararını istiyor:
 1. **Supabase projesi:** [`supabase/README.md`](supabase/README.md) adımları. Kurulana kadar hesap ekranı kapalı kalır, eşitleme çalışmaz, hikâyeler örnek üreticiden gelir.
 2. **Fotoğraflar:** Unsplash anahtarıyla `npm run corpus -- --photos`.
 3. **İçerik denetimi:** `scripts/pipeline/.work/review.md` listesini ana dili Türkçe olan biri okumalı. İçeriği yazarken şu kelimelerin karşılıkları özellikle kontrol edilmek üzere işaretlendi: memory, competition, interview, harvest, landscape, shelter, argue, gather, valuable, nervous, survive, wander, proud, fortune, workshop, assemble, genuine, vivid, isolated, consume, glimpse, commute, landmark, inherit, deliberate, cherish, market, warm, luggage, pack, deliver, rent, healthy, cross, carry.
-4. **Mağaza:** `com.lexio.app` kimliği geçici; mağazaya göndermeden önce kesinleştir. EAS projesi (`npx eas-cli@latest init`), Apple Developer ve Google Play hesapları gerekir.
+4. **Mağaza:** Play Store ve App Store için Google Play ve Apple Developer hesapları gerekir. `production` profili Play Store'a yüklenecek AAB dosyasını üretir.
 5. **Hata ve kullanım takibi:** Sentry ya da PostHog bağlı değil. Bağlantı noktaları hazır: [`setReporter`](src/lib/logger.ts) ve [`setAnalyticsSink`](src/lib/analytics.ts).
 6. **Apple / Google ile giriş:** yapılmadı. Google ile giriş eklenirse App Store kuralları gereği Apple ile giriş (ya da eşdeğeri) de gerekir.
 
