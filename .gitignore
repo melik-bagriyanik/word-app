@@ -49,3 +49,7 @@ example
 
 # content pipeline working state (scripts/pipeline)
 scripts/pipeline/.work/
+
+# EAS signing credentials downloaded with `eas credentials` (keystore + passwords)
+credentials.json
+credentials/

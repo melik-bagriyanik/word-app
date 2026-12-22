@@ -1,0 +1,78 @@
+name: Android APK
+
+# Builds the Android APK on a GitHub runner with EAS's local build mode, so it
+# uses no EAS build credits. The signing key and the version code still come
+# from EAS (project @melik90/lexio), so every APK installs over the last one.
+#
+# Push a tag such as v1.0.0 to build and publish a GitHub Release with
+# lexio.apk attached. "Run workflow" builds without publishing.
+# Needs the repository secret EXPO_TOKEN: an expo.dev access token.
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    name: Build APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check the EXPO_TOKEN secret
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "::error::Add the EXPO_TOKEN repository secret (an expo.dev access token) first."
+            exit 1
+          fi
+
+      - name: Free disk space for the native build
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /opt/hostedtoolcache/CodeQL
+
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build the APK
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: npx --yes eas-cli@21 build --local --non-interactive --platform android --profile preview --output lexio.apk
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: lexio-apk
+          path: lexio.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish the GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha=$(sha256sum lexio.apk | cut -d' ' -f1)
+          cat > notes.md <<EOF
+          Lexio'nun Android sürümü.
+
+          **Kurulum:** Telefonda \`lexio.apk\` dosyasını indirip aç. Android, tarayıcının uygulama yüklemesine izin vermeni isteyebilir.
+          Önceki bir sürüm kuruluysa bu sürüm onun üstüne kurulur; ilerlemen silinmez.
+
+          SHA-256: \`$sha\`
+          EOF
+          gh release create "$GITHUB_REF_NAME" lexio.apk --title "Lexio $GITHUB_REF_NAME" --notes-file notes.md
