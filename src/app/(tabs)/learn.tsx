@@ -125,7 +125,7 @@ export default function LearnScreen() {
           <Text
             variant="numberSm"
             color={today.goalMet ? 'know' : 'text2'}
-            accessibilityLabel={`Günlük hedef: ${today.goal} kartın ${today.cards} tanesi`}>
+            accessibilityLabel={`Günlük hedef: ${today.goal} kartın ${Math.min(today.cards, today.goal)} tanesi`}>
             {Math.min(today.cards, today.goal)} / {today.goal}
           </Text>
         </View>

@@ -161,7 +161,12 @@ export default function HomeScreen() {
             <Text variant="body" style={styles.grow}>
               Kaydedilenler
             </Text>
-            {today.saved > 0 ? <Chip label={String(today.saved)} tone="prose" /> : null}
+            {today.saved > 0 ? (
+              // Chip pins itself to the top of its parent; the wrapper lets the row centre it.
+              <View>
+                <Chip label={String(today.saved)} tone="prose" />
+              </View>
+            ) : null}
             <ChevronRight color={c.text3} size={20} />
           </Pressable>
           <Divider inset={spacing[4]} />
