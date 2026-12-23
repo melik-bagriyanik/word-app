@@ -52,6 +52,10 @@ export default function TabsLayout() {
         options={{
           title: 'Bugün',
           tabBarIcon: ({ color, size }) => <House color={color} size={size} strokeWidth={1.75} />,
+          // Reviews waiting right now — the one number worth a badge. They start
+          // from this tab's button; the deck only introduces new words.
+          tabBarBadge: due > 0 ? due : undefined,
+          tabBarBadgeStyle: { ...badgeStyle, backgroundColor: c.accent },
         }}
       />
       <Tabs.Screen
@@ -59,9 +63,6 @@ export default function TabsLayout() {
         options={{
           title: 'Öğren',
           tabBarIcon: ({ color, size }) => <Layers color={color} size={size} strokeWidth={1.75} />,
-          // Reviews waiting right now — the one number worth a badge.
-          tabBarBadge: due > 0 ? due : undefined,
-          tabBarBadgeStyle: { ...badgeStyle, backgroundColor: c.accent },
         }}
       />
       <Tabs.Screen

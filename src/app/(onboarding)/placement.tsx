@@ -101,7 +101,7 @@ export default function PlacementScreen() {
           </Text>
           {known < words.length ? (
             <Text variant="bodySm" color="text3" center>
-              Bilmediğin kelimeler ilk dersinde yeniden karşına çıkacak.
+              Bilmediğin kelimeler Bilmediklerim listene eklendi.
             </Text>
           ) : null}
           <View style={styles.resultActions}>

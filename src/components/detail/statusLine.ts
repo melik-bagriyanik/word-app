@@ -1,4 +1,5 @@
 import { formatDue } from '@/lib/format';
+import { drillLength } from '@/srs/scheduler';
 import type { UserWord, WordStatus } from '@/types/srs';
 
 export const STATUS_LABELS: Record<WordStatus, string> = {
@@ -11,11 +12,18 @@ export const STATUS_LABELS: Record<WordStatus, string> = {
 
 /**
  * Where a word stands, in one line under its tags: "Tekrarda · sonraki
- * tekrar: 4 gün sonra". A word with no row yet has never been answered.
+ * tekrar: 4 gün sonra", or for a word in a drill "Öğreniliyor (10 günlük
+ * tekrar) · …". A word with no row yet has never been answered.
  */
-export function statusLine(row: Pick<UserWord, 'status' | 'dueAt'> | null, now: number): string {
+export function statusLine(
+  row: (Pick<UserWord, 'status' | 'dueAt'> & { drill?: UserWord['drill'] }) | null,
+  now: number,
+): string {
   const status = row?.status ?? 'new';
-  const label = STATUS_LABELS[status];
+  const label =
+    status === 'learning' && row?.drill
+      ? `${STATUS_LABELS.learning} (${drillLength(row.drill)} günlük tekrar)`
+      : STATUS_LABELS[status];
   if (status === 'suspended') {
     return `${label} · tekrarlarda çıkmıyor`;
   }

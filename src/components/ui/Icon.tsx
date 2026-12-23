@@ -44,6 +44,7 @@ export {
   ChevronLeft,
   ChevronRight,
   CircleCheck,
+  CircleX,
   Clock,
   Cloud,
   CloudOff,

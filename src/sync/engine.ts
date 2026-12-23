@@ -41,7 +41,7 @@ const MAX_ROUNDS = 40;
 
 const COLUMNS: Record<SyncTable, string> = {
   user_words:
-    'word_id,status,is_saved,saved_at,box,ease,interval_days,due_at,reps,lapses,last_grade,first_seen_at,last_seen_at,updated_at,rev',
+    'word_id,status,is_saved,saved_at,box,ease,interval_days,due_at,reps,lapses,last_grade,first_seen_at,last_seen_at,updated_at,drill,drill_step,rev',
   daily_stats: 'day,cards,new_learned,reviewed,correct,goal,goal_met,seconds_active,updated_at,rev',
   review_events: 'id,word_id,grade,source,elapsed_ms,interval_before,interval_after,was_new,reviewed_at,day,rev',
 };

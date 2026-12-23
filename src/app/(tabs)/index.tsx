@@ -11,6 +11,7 @@ import {
   Bookmark,
   ChevronRight,
   Flame,
+  ListChecks,
   categoryIcon,
   RotateCcw,
   Sparkles,
@@ -156,6 +157,19 @@ export default function HomeScreen() {
         </View>
 
         <Card padded={false}>
+          <Pressable onPress={() => router.push('/unknown')} accessibilityRole="button" style={styles.savedRow}>
+            <ListChecks color={c.text2} size={20} strokeWidth={1.75} />
+            <Text variant="body" style={styles.grow}>
+              Bilmediklerim
+            </Text>
+            {today.struggling > 0 ? (
+              <View>
+                <Chip label={String(today.struggling)} tone="prose" />
+              </View>
+            ) : null}
+            <ChevronRight color={c.text3} size={20} />
+          </Pressable>
+          <Divider inset={spacing[4]} />
           <Pressable onPress={() => router.push('/saved')} accessibilityRole="button" style={styles.savedRow}>
             <Bookmark color={c.text2} size={20} strokeWidth={1.75} />
             <Text variant="body" style={styles.grow}>

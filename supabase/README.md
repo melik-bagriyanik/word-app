@@ -11,6 +11,7 @@ Uygulama hesapsız ve çevrimdışı çalışır. Supabase yalnızca üç iş i�
 | Dosya | Ne yapar |
 |---|---|
 | `migrations/20261219000000_lexio_init.sql` | Tablolar, satır düzeyi güvenlik (RLS) ve üç RPC. |
+| `migrations/20261223000000_lexio_drills.sql` | `user_words` tablosuna 10 ve 5 günlük tekrar planlarının `drill` ve `drill_step` sütunlarını ekler, `push_progress()` fonksiyonunu bu sütunları da taşıyacak şekilde yeniler. Uygulamanın bu sürümü sütunları çeker; projeye bu dosya uygulanmadan eşitleme hata verir. |
 | `functions/generate-story/index.ts` | Hikâye üreten Edge Function (Deno). |
 | `functions/_shared/story.ts` | İstek doğrulama, önbellek anahtarı, istem ve çıktı denetimi. İçe aktarması yoktur; aynı dosya `npm test` ile de sınanır. |
 

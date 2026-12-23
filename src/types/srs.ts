@@ -4,12 +4,20 @@
  *
  * Grades follow the plan's four-point scale. The deck's two buttons use only
  * 0 and 2; the review session offers all four.
- *   0 again — failed, the word drops back
- *   1 hard  — recalled with effort
+ *   0 again — failed: the word drops back and starts the ten-day drill
+ *   1 hard  — recalled with effort: the five-day drill, or a slower one
  *   2 good  — recalled normally
  *   3 easy  — instant, skip ahead
  */
 export type Grade = 0 | 1 | 2 | 3;
+
+/**
+ * A word that slipped is asked again on set days before it goes back to the
+ * interval ladder (DRILLS in src/srs/scheduler.ts):
+ *   unknown  after "Bilmiyorum": days 1, 2, 4, 7 and 10
+ *   hard     after "Zor": days 1, 3 and 5
+ */
+export type Drill = 'unknown' | 'hard';
 
 /**
  *   new        never answered
@@ -36,6 +44,10 @@ export type SrsState = {
   reps: number;
   lapses: number;
   lastGrade: Grade | null;
+  /** The drill the word is in; null while it follows the ladder. */
+  drill: Drill | null;
+  /** Which of the drill's days the word is waiting for: an index into DRILLS[drill]. 0 outside a drill. */
+  drillStep: number;
 };
 
 /** A whole user_words row. */

@@ -2,10 +2,12 @@ import * as Haptics from 'expo-haptics';
 import { Image } from 'expo-image';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, Keyboard, KeyboardAvoidingView, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 
-import { ANSWER_AREA_HEIGHT, GradeButtons, RevealButton } from '@/components/review/GradeButtons';
+import { AnswerInput } from '@/components/review/AnswerInput';
+import { AnswerStatus, type ReviewStatus } from '@/components/review/AnswerStatus';
+import { ANSWER_AREA_HEIGHT, GradeButtons } from '@/components/review/GradeButtons';
 import { ReviewSummary } from '@/components/review/ReviewSummary';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { CircleCheck, X } from '@/components/ui/Icon';
@@ -17,12 +19,14 @@ import { showToast } from '@/components/ui/Toast';
 import { WordCard } from '@/components/word/WordCard';
 import { getWordById } from '@/data/words';
 import { db, useLive } from '@/db';
-import { dueWordIds, getUserWord, nextDueAt } from '@/db/progress';
+import { dueWordIds, getUserWord, nextDueAt, type UndoToken } from '@/db/progress';
 import { track } from '@/lib/analytics';
 import { formatDue } from '@/lib/format';
 import { speak, stopSpeaking } from '@/services/speech';
+import { checkAnswer, type AnswerCheck } from '@/srs/answerCheck';
 import { REVIEW_CAP } from '@/srs/queue';
 import {
+  describeNext,
   EMPTY_TALLY,
   parseIdsParam,
   recordGrade,
@@ -30,6 +34,7 @@ import {
   summarize,
   type ReviewTally,
 } from '@/srs/reviewSession';
+import { NEW_STATE } from '@/srs/scheduler';
 import {
   advance,
   createSession,
@@ -47,11 +52,15 @@ import type { Grade } from '@/types/srs';
 /**
  * The review session (plan §6, screen 8): the same card, a different queue
  * and four grades instead of two. `/review` takes what is due; `/review?ids=
- * a,b,c` takes the given words (a story's, a selection of saved ones).
+ * a,b,c` takes the given words (a story's, Bilmediklerim, a selection of
+ * saved ones).
  *
- * Recall first: the Turkish meaning stays hidden until "Cevabı göster". Every
- * grade is saved the moment it is given, so closing halfway loses nothing,
- * and a missed word comes back a few cards later in the same sitting.
+ * Recall first, in writing: the Turkish meaning stays hidden while the
+ * learner types it. "Kontrol et" says right or wrong and shows the card's
+ * meaning; then the learner grades how hard it was. Every grade is saved the
+ * moment it is given, so closing halfway loses nothing. A word is asked once
+ * per sitting: a missed one goes into its drill and comes back on the coming
+ * days, not a few cards later.
  */
 export default function ReviewScreen() {
   const { ids } = useLocalSearchParams<{ ids?: string }>();
@@ -85,6 +94,12 @@ function useClose(): () => void {
   };
 }
 
+/** Where the current card is: waiting for the typed answer, or checked and waiting for a grade. */
+type Phase = { kind: 'ask' } | { kind: 'checked'; typed: string; check: AnswerCheck | null };
+
+/** The last grade, for "Geri al": the sitting as it was, and the database's own undo. */
+type LastGrade = { text: string; session: Session; tally: ReviewTally; phase: Phase; token: UndoToken };
+
 function ReviewRun({
   initial,
   requested,
@@ -96,8 +111,9 @@ function ReviewRun({
 }) {
   const router = useRouter();
   const [session, setSession] = useState(initial);
-  const [revealed, setRevealed] = useState(false);
+  const [phase, setPhase] = useState<Phase>({ kind: 'ask' });
   const [tally, setTally] = useState<ReviewTally>(EMPTY_TALLY);
+  const [last, setLast] = useState<LastGrade | null>(null);
   // When the current card came up: hesitation is a difficulty signal (review_events.elapsed_ms).
   const shownAt = useRef(0);
   const completionTracked = useRef(false);
@@ -138,37 +154,74 @@ function ReviewRun({
     }
   }, [prefetchKey]);
 
+  function check(typed: string) {
+    if (!word) {
+      return;
+    }
+    Keyboard.dismiss();
+    const result = checkAnswer(typed, word.meaningTr);
+    setPhase({ kind: 'checked', typed, check: result });
+    setLast(null);
+    if (haptics) {
+      void Haptics.notificationAsync(
+        result.verdict === 'wrong' ? Haptics.NotificationFeedbackType.Error : Haptics.NotificationFeedbackType.Success,
+      );
+    }
+    AccessibilityInfo.announceForAccessibility(
+      `${result.verdict === 'wrong' ? 'Yanlış' : 'Doğru'}. ${word.meaningTr}`,
+    );
+  }
+
   function reveal() {
-    setRevealed(true);
+    Keyboard.dismiss();
+    setPhase({ kind: 'checked', typed: '', check: null });
+    setLast(null);
     if (word) {
       AccessibilityInfo.announceForAccessibility(word.meaningTr);
     }
   }
 
   function grade(g: Grade) {
-    if (!card) {
+    if (!card || phase.kind !== 'checked') {
       return;
     }
     stopSpeaking();
+    const now = Date.now();
     const result = db.answer({
       wordId: card.wordId,
       grade: g,
       source: 'review',
-      elapsedMs: Date.now() - shownAt.current,
+      elapsedMs: now - shownAt.current,
       dailyGoal: getSettings().dailyGoal,
     });
-    track('card_answered', { known: g > 0, grade: g, kind: card.kind, source: 'review' });
+    track('card_answered', {
+      known: g > 0,
+      grade: g,
+      kind: card.kind,
+      source: 'review',
+      verdict: phase.check?.verdict ?? 'revealed',
+    });
     if (result.goalJustMet) {
       track('goal_met', { cards: result.day.cards });
     }
 
-    const before = session;
-    const tallyBefore = tally;
-    const next = advance(session, g === 0);
+    const next = advance(session);
     const nextTally = recordGrade(tally, card.wordId, g);
+    const name = getWordById(card.wordId)?.word ?? '';
+    const what = describeNext(result.undo.before ?? NEW_STATE, g, result.word, now);
+    setLast({
+      text:
+        what.kind === 'drill'
+          ? `“${name}” ${what.days} gün boyunca sorulacak`
+          : `“${name}” · sonraki tekrar ${what.label}`,
+      session,
+      tally,
+      phase,
+      token: result.undo,
+    });
     setSession(next);
     setTally(nextTally);
-    setRevealed(false);
+    setPhase({ kind: 'ask' });
 
     if (isFinished(next)) {
       if (haptics) {
@@ -185,57 +238,69 @@ function ReviewRun({
         });
       }
     }
-
-    const name = getWordById(card.wordId)?.word ?? '';
-    showToast(
-      g === 0
-        ? `“${name}” birazdan yeniden gelecek`
-        : `“${name}” · sonraki tekrar ${formatDue(result.word.dueAt, Date.now())}`,
-      {
-        actionLabel: 'Geri al',
-        duration: 4000,
-        onAction: () => {
-          db.undo(result.undo);
-          setSession(before);
-          setTally(tallyBefore);
-          // They had seen the answer; go straight back to the grades.
-          setRevealed(true);
-        },
-      },
-    );
   }
+
+  function undoLast() {
+    if (!last) {
+      return;
+    }
+    Keyboard.dismiss();
+    db.undo(last.token);
+    setSession(last.session);
+    setTally(last.tally);
+    // They had checked it already: straight back to the verdict and the grades.
+    setPhase(last.phase);
+    setLast(null);
+  }
+
+  const status: ReviewStatus =
+    phase.kind === 'checked'
+      ? { kind: 'verdict', typed: phase.typed, check: phase.check }
+      : last
+        ? { kind: 'answered', text: last.text, onUndo: undoLast }
+        : { kind: 'empty' };
 
   return (
     <Screen>
       <ReviewHeader words={distinctWords(session)} done={done} total={total} onClose={onClose} />
 
       {finished ? (
-        <ReviewSummary
-          tally={tally}
-          onDone={onClose}
-          onStory={(wordIds) =>
-            // Back to the tabs and into the story generator: a push from this
-            // modal would open the tabs underneath it.
-            router.dismissTo({ pathname: '/stories', params: { words: wordIds.join(',') } })
-          }
-        />
+        <View style={styles.fill}>
+          {last ? <AnswerStatus status={status} /> : null}
+          <ReviewSummary
+            tally={tally}
+            onDone={onClose}
+            onStory={(wordIds) =>
+              // Back to the tabs and into the story generator: a push from this
+              // modal would open the tabs underneath it.
+              router.dismissTo({ pathname: '/stories', params: { words: wordIds.join(',') } })
+            }
+          />
+        </View>
       ) : (
-        <>
+        // Edge-to-edge Android no longer resizes the window for the keyboard,
+        // so the padding is ours on both platforms (Expo's keyboard guide).
+        <KeyboardAvoidingView behavior="padding" style={styles.fill}>
           <View style={styles.cardArea}>
             {card && word ? (
               <Animated.View key={card.key} entering={FadeIn.duration(200)} style={styles.fill}>
-                <ReviewCard wordId={word.id} hideAnswer={!revealed} showTranslation={showTranslations} />
+                <ReviewCard
+                  wordId={word.id}
+                  hideAnswer={phase.kind === 'ask'}
+                  showTranslation={showTranslations}
+                />
               </Animated.View>
             ) : null}
           </View>
           <View style={styles.answer}>
-            {revealed && card ? (
+            <AnswerStatus status={status} />
+            {phase.kind === 'checked' && card ? (
               <GradeButtons wordId={card.wordId} onGrade={grade} haptics={haptics} />
-            ) : (
-              <RevealButton onReveal={reveal} haptics={haptics} />
-            )}
+            ) : card ? (
+              <AnswerInput key={card.key} onCheck={check} onReveal={reveal} />
+            ) : null}
           </View>
-        </>
+        </KeyboardAvoidingView>
       )}
     </Screen>
   );
@@ -353,5 +418,5 @@ const styles = StyleSheet.create({
   count: { minWidth: 44, textAlign: 'right' },
   cardArea: { flex: 1 },
   fill: { flex: 1 },
-  answer: { minHeight: ANSWER_AREA_HEIGHT, paddingTop: spacing[4], paddingBottom: spacing[2] },
+  answer: { minHeight: ANSWER_AREA_HEIGHT, paddingTop: spacing[2], paddingBottom: spacing[2] },
 });

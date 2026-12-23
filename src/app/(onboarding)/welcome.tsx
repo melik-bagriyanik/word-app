@@ -27,7 +27,7 @@ const PANELS = [
     wordId: 'habit',
     stamp: 'unknown' as const,
     title: 'Unutacağın anda geri gelir',
-    body: 'Bilmediğin kelime birkaç dakika sonra, bildiğin kelime günler sonra yeniden karşına çıkar. Günde birkaç dakika yeter.',
+    body: 'Bilmediğin kelime 10 gün boyunca aralıklarla, bildiğin kelime günler sonra yeniden karşına çıkar. Günde birkaç dakika yeter.',
   },
   {
     key: 'story',

@@ -92,6 +92,7 @@ export default function RootLayout() {
           <Stack.Screen name="review" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
           <Stack.Screen name="account" options={{ presentation: 'modal' }} />
           <Stack.Screen name="saved" />
+          <Stack.Screen name="unknown" />
           <Stack.Screen name="categories" />
           <Stack.Screen name="category/[slug]" />
           <Stack.Screen name="stats" />

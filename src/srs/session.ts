@@ -1,21 +1,19 @@
-import { MAX_REPEATS, requeueIndex } from '@/srs/queue';
-
 /**
  * One sitting of cards — the deck's or the review screen's.
  *
  * The queue is decided up front (src/srs/queue.ts); this tracks the walk
- * through it. A missed word comes back a few cards later in the same sitting
- * (plan §7: "left-swipes re-queue for ~10 minutes later"), at most
- * MAX_REPEATS times, after which it waits for its due date like any other.
+ * through it. Every word is asked once per sitting: a missed word is not
+ * queued again a few cards later, it is scheduled into its drill and asked
+ * on the coming days (src/srs/scheduler.ts).
  *
  * Immutable and pure, so undo is "put the previous value back" and the
  * whole thing is unit-tested without React.
  */
 
-export type CardKind = 'review' | 'new' | 'again';
+export type CardKind = 'review' | 'new';
 
 export type SessionCard = {
-  /** Unique within the session: the same word can appear twice. */
+  /** Unique within the session. */
   key: string;
   wordId: string;
   kind: CardKind;
@@ -25,8 +23,6 @@ export type Session = {
   cards: readonly SessionCard[];
   /** Index of the current card; equal to cards.length when the sitting is over. */
   position: number;
-  /** Requeues so far, per word. */
-  repeats: Readonly<Record<string, number>>;
   /** Next key suffix. */
   seq: number;
 };
@@ -39,7 +35,6 @@ export function createSession(queue: readonly string[], reviewIds: ReadonlySet<s
       kind: reviewIds.has(wordId) ? 'review' : 'new',
     })),
     position: 0,
-    repeats: {},
     seq: queue.length,
   };
 }
@@ -61,26 +56,12 @@ export function isFinished(s: Session): boolean {
   return s.position >= s.cards.length;
 }
 
-/** Moves past the current card. A miss is queued again REQUEUE_GAP cards later. */
-export function advance(s: Session, missed: boolean): Session {
-  const card = s.cards[s.position];
-  if (!card) {
+/** Moves past the current card. */
+export function advance(s: Session): Session {
+  if (!s.cards[s.position]) {
     return s;
   }
-  const position = s.position + 1;
-  const count = s.repeats[card.wordId] ?? 0;
-  if (!missed || count >= MAX_REPEATS) {
-    return { ...s, position };
-  }
-
-  const at = position + requeueIndex(s.cards.length - position);
-  const again: SessionCard = { key: `${card.wordId}:${s.seq}`, wordId: card.wordId, kind: 'again' };
-  return {
-    cards: [...s.cards.slice(0, at), again, ...s.cards.slice(at)],
-    position,
-    repeats: { ...s.repeats, [card.wordId]: count + 1 },
-    seq: s.seq + 1,
-  };
+  return { ...s, position: s.position + 1 };
 }
 
 /** "Biraz daha": appends new words that aren't already waiting in the sitting. */
@@ -97,13 +78,10 @@ export function extend(s: Session, wordIds: readonly string[]): Session {
   };
 }
 
-/**
- * Drops waiting cards whose word was answered somewhere else meanwhile (the
- * review screen, a story). Requeued misses stay: they belong to this sitting.
- */
+/** Drops waiting cards whose word was answered somewhere else meanwhile (the review screen, a story). */
 export function prune(s: Session, stillWanted: (card: SessionCard) => boolean): Session {
   const pending = s.cards.slice(s.position);
-  const kept = pending.filter((c) => c.kind === 'again' || stillWanted(c));
+  const kept = pending.filter(stillWanted);
   if (kept.length === pending.length) {
     return s;
   }
