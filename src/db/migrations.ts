@@ -91,6 +91,15 @@ export const MIGRATIONS: readonly string[] = [
     value TEXT NOT NULL
   );
   `,
+
+  /* 2 — drills: the set days a missed or hard word is asked on (src/srs/scheduler.ts) */ `
+  ALTER TABLE user_words ADD COLUMN drill TEXT;
+  ALTER TABLE user_words ADD COLUMN drill_step INTEGER NOT NULL DEFAULT 0;
+  -- Words missed under the old rule were due again ten minutes later; they
+  -- join the ten-day drill at its first day instead.
+  UPDATE user_words SET drill = 'unknown', drill_step = 0
+   WHERE last_grade = 0 AND status = 'learning' AND interval_days = 0;
+  `,
 ];
 
 export function schemaVersion(sql: Sql): number {

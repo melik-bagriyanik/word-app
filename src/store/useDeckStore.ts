@@ -3,7 +3,6 @@ import { create } from 'zustand';
 import { getAllWords } from '@/data/words';
 import { db } from '@/db';
 import {
-  dueWordIds,
   getDay,
   getUserWord,
   seenWordIds,
@@ -12,7 +11,7 @@ import {
 } from '@/db/progress';
 import { track } from '@/lib/analytics';
 import { dayKey } from '@/lib/date';
-import { buildQueue, orderNewWords, REVIEW_CAP } from '@/srs/queue';
+import { orderNewWords } from '@/srs/queue';
 import {
   advance,
   createSession,
@@ -29,8 +28,11 @@ import { getSettings } from '@/store/useSettingsStore';
  * (plan §5: "current deck queue and index" is Zustand's, not the database's).
  *
  * Not persisted. Every answer is already in SQLite, so after a cold start the
- * queue is simply rebuilt from what is due — that is what makes a sitting
- * resumable without saving it.
+ * queue is simply rebuilt from the words not seen yet — that is what makes a
+ * sitting resumable without saving it.
+ *
+ * The deck only introduces words. An answer, known or not, schedules the word;
+ * from then on it is asked on the review screen and never here again.
  */
 
 type LastAnswer = {
@@ -68,12 +70,11 @@ function buildSession(): Session {
   const now = Date.now();
   const { level, dailyGoal } = getSettings();
   return db.read((sql) => {
-    const due = dueWordIds(sql, now, REVIEW_CAP);
     const today = getDay(sql, dayKey(now));
     const fresh = orderNewWords(getAllWords(), level, seenWordIds(sql));
     // New words up to the daily goal (plan §10: LIMIT daily_goal − learned_today).
     const newQuota = Math.max(0, dailyGoal - (today?.newLearned ?? 0));
-    return createSession(buildQueue({ due, fresh, newQuota }), new Set(due));
+    return createSession(fresh.slice(0, newQuota), new Set());
   });
 }
 
@@ -111,7 +112,9 @@ export const useDeckStore = create<DeckStore>()((set, get) => ({
       track('goal_met', { cards: result.day.cards });
     }
     set({
-      session: advance(session, !known),
+      // A miss is not asked again in the deck: the answer above has put it in
+      // its drill, and it waits in Bilmediklerim and the story pool.
+      session: advance(session),
       last: { before: session, token: result.undo, wordId: card.wordId, direction: known ? 1 : -1 },
       goalMetNow: get().goalMetNow || result.goalJustMet,
     });
@@ -148,19 +151,10 @@ export const useDeckStore = create<DeckStore>()((set, get) => ({
     if (!session || isFinished(session)) {
       return;
     }
-    const now = Date.now();
     const next = db.read((sql) =>
       prune(session, (card) => {
         const row = getUserWord(sql, card.wordId);
-        if (card.kind === 'new') {
-          return row === null || row.status === 'new';
-        }
-        return (
-          row !== null &&
-          (row.status === 'learning' || row.status === 'review') &&
-          row.dueAt !== null &&
-          row.dueAt <= now
-        );
+        return row === null || row.status === 'new';
       }),
     );
     if (next !== session) {

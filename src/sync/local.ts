@@ -1,6 +1,6 @@
 import { getUserWord, writeUserWord } from '@/db/progress';
 import type { Sql } from '@/db/sql';
-import type { Grade, UserWord, WordStatus } from '@/types/srs';
+import type { Drill, Grade, UserWord, WordStatus } from '@/types/srs';
 
 /**
  * The local half of sync: what to send, what to mark sent, and how to merge
@@ -8,7 +8,7 @@ import type { Grade, UserWord, WordStatus } from '@/types/srs';
  * a real SQLite in Node; src/sync/engine.ts does the network part.
  *
  * Merge rules (plan §5, and supabase/migrations for the server's copy):
- *   user_words   schedule: last write wins on updated_at
+ *   user_words   schedule (drill included): last write wins on updated_at
  *                is_saved: last write wins on saved_at, independently, so a
  *                save is never lost to a review from a device that hadn't seen it
  *                first_seen_at: the earliest
@@ -31,6 +31,9 @@ export type WireWord = {
   first_seen_at: number | null;
   last_seen_at: number | null;
   updated_at: number;
+  /** Absent from a server that predates drills (migration 20261223000000). */
+  drill?: Drill | null;
+  drill_step?: number;
   rev?: number;
 };
 
@@ -82,7 +85,7 @@ export function dirtyWords(sql: Sql, limit: number): WireWord[] {
   return sql
     .all<WordRow>(
       `SELECT word_id, status, is_saved, saved_at, box, ease, interval_days, due_at, reps, lapses,
-              last_grade, first_seen_at, last_seen_at, updated_at
+              last_grade, first_seen_at, last_seen_at, updated_at, drill, drill_step
        FROM user_words WHERE dirty = 1 ORDER BY updated_at LIMIT ?`,
       [limit],
     )
@@ -178,6 +181,8 @@ function fromWire(r: WireWord): UserWord {
     firstSeenAt: r.first_seen_at,
     lastSeenAt: r.last_seen_at,
     updatedAt: r.updated_at,
+    drill: r.drill ?? null,
+    drillStep: r.drill_step ?? 0,
   };
 }
 

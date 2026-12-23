@@ -1,5 +1,5 @@
 import { formatDue } from '@/lib/format';
-import { RELEARN_MINUTES, schedule } from '@/srs/scheduler';
+import { drillLength, schedule } from '@/srs/scheduler';
 import type { Grade, SrsState } from '@/types/srs';
 
 /**
@@ -52,9 +52,9 @@ export function reviewQueue(input: {
 }
 
 /**
- * The first grade each word got in this sitting, in the order answered. The
- * first answer is the recall test; a missed word that comes back four cards
- * later and is then remembered still counts as forgotten.
+ * The grade each word got in this sitting, in the order answered. A sitting
+ * asks each word once, and an undo puts the tally back with the card, so the
+ * first grade recorded for a word is its only one.
  */
 export type ReviewTally = readonly { wordId: string; grade: Grade }[];
 
@@ -72,16 +72,28 @@ export function summarize(tally: ReviewTally): { retained: string[]; forgotten: 
 }
 
 /**
+ * What an answer does next: either it starts a drill, which lasts `days`,
+ * or the word is simply due again at `label` ("yarın", "4 gün sonra").
+ */
+export type NextReview = { kind: 'drill'; days: number } | { kind: 'due'; label: string };
+
+export function describeNext(before: SrsState, grade: Grade, after: SrsState, now: number): NextReview {
+  const startsDrill = after.drill !== null && (grade === 0 || (grade === 1 && before.drill === null));
+  if (startsDrill && after.drill !== null) {
+    return { kind: 'drill', days: drillLength(after.drill) };
+  }
+  return { kind: 'due', label: formatDue(after.dueAt, now) };
+}
+
+/**
  * When the word would come back after `grade`, for the line under each
  * button: "yarın", "4 gün sonra", "3 hafta sonra". The jitter is pinned to
  * its middle, so the label is what the ladder says, not a dice roll.
  *
- * A miss is shown as minutes: it is relearned ten minutes later (in this
- * sitting, a few cards on), which "bugün" would undersell.
+ * A grade that starts a drill says how long the drill lasts instead —
+ * "10 gün boyunca" — since that, not tomorrow, is what the button decides.
  */
 export function intervalPreview(state: SrsState, grade: Grade, now: number): string {
-  if (grade === 0) {
-    return `${RELEARN_MINUTES} dk sonra`;
-  }
-  return formatDue(schedule(state, grade, now, () => 0.5).dueAt, now);
+  const next = describeNext(state, grade, schedule(state, grade, now, () => 0.5), now);
+  return next.kind === 'drill' ? `${next.days} gün boyunca` : next.label;
 }

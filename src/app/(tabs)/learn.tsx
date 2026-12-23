@@ -6,7 +6,7 @@ import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
 import { SwipeDeck, type SwipeDeckHandle } from '@/components/deck/SwipeDeck';
 import { Button } from '@/components/ui/Button';
-import { Check, CircleCheck, Plus, RotateCcw, Sparkles, X } from '@/components/ui/Icon';
+import { Check, CircleCheck, ListChecks, Plus, RotateCcw, Sparkles, Undo2, X } from '@/components/ui/Icon';
 import { Pressable } from '@/components/ui/Pressable';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import { Screen } from '@/components/ui/Screen';
@@ -27,11 +27,16 @@ import { useTheme } from '@/theme/useTheme';
 /** Cards that show the "dokun: ayrıntı · kaydır: cevapla" hint (plan §6: first 3 only). */
 const HINT_CARDS = 3;
 
+/** How long the line under the buttons offers to undo the last answer. */
+const UNDO_MS = 5000;
+
 /**
- * Tab 2 — the deck (plan §6, screen 5). Due reviews and new words, three to
- * one, swiped right for "biliyorum" and left for "bilmiyorum". Two buttons
- * under the stack do the same for one-handed and assistive-tech use. Every
- * answer is a local transaction, undoable for four seconds.
+ * Tab 2 — the deck (plan §6, screen 5). New words only, swiped right for
+ * "biliyorum" and left for "bilmiyorum"; either way the word leaves the deck,
+ * and a missed one goes to Bilmediklerim (/unknown) and its ten-day drill.
+ * Two buttons under the stack do the same for one-handed and assistive-tech
+ * use. Every answer is a local transaction, undoable for a few seconds from
+ * the line under the buttons.
  */
 export default function LearnScreen() {
   const router = useRouter();
@@ -54,6 +59,17 @@ export default function LearnScreen() {
 
   const today = useToday();
   const [returnFrom, setReturnFrom] = useState<1 | -1 | undefined>(undefined);
+  // The last answer and its undo, shown in the line under the buttons. A
+  // floating toast here sat on the buttons' edge and caught the next tap.
+  const [lastAnswer, setLastAnswer] = useState<{ id: number; text: string } | null>(null);
+  const answerCount = useRef(0);
+  useEffect(() => {
+    if (!lastAnswer) {
+      return;
+    }
+    const timer = setTimeout(() => setLastAnswer(null), UNDO_MS);
+    return () => clearTimeout(timer);
+  }, [lastAnswer]);
 
   // Build the sitting on first focus, and drop cards answered elsewhere since.
   useFocusEffect(
@@ -102,16 +118,19 @@ export default function LearnScreen() {
       noteHint();
     }
     setReturnFrom(undefined);
-    showToast(direction === 1 ? `“${word.word}” — biliyorum` : `“${word.word}” birazdan tekrar gelecek`, {
-      actionLabel: 'Geri al',
-      duration: 4000,
-      onAction: () => {
-        const last = undo();
-        if (last) {
-          setReturnFrom(last.direction);
-        }
-      },
+    answerCount.current += 1;
+    setLastAnswer({
+      id: answerCount.current,
+      text: direction === 1 ? `“${word.word}” — biliyorum` : `“${word.word}” Bilmediklerim'e eklendi`,
     });
+  }
+
+  function undoLast() {
+    setLastAnswer(null);
+    const last = undo();
+    if (last) {
+      setReturnFrom(last.direction);
+    }
   }
 
   const finished = !session || isFinished(session);
@@ -122,12 +141,26 @@ export default function LearnScreen() {
       <View style={styles.header}>
         <View style={styles.headerRow}>
           <Text variant="title">Öğren</Text>
-          <Text
-            variant="numberSm"
-            color={today.goalMet ? 'know' : 'text2'}
-            accessibilityLabel={`Günlük hedef: ${today.goal} kartın ${Math.min(today.cards, today.goal)} tanesi`}>
-            {Math.min(today.cards, today.goal)} / {today.goal}
-          </Text>
+          <View style={styles.headerMeta}>
+            {today.struggling > 0 ? (
+              <Pressable
+                onPress={() => router.push('/unknown')}
+                hitSlop={12}
+                style={styles.headerLink}
+                accessibilityRole="button"
+                accessibilityLabel={`Bilmediklerim: ${today.struggling} kelime`}>
+                <Text variant="bodySm" color="accent">
+                  Bilmediklerim · {today.struggling}
+                </Text>
+              </Pressable>
+            ) : null}
+            <Text
+              variant="numberSm"
+              color={today.goalMet ? 'know' : 'text2'}
+              accessibilityLabel={`Günlük hedef: ${today.goal} kartın ${Math.min(today.cards, today.goal)} tanesi`}>
+              {Math.min(today.cards, today.goal)} / {today.goal}
+            </Text>
+          </View>
         </View>
         <ProgressBar progress={today.goal > 0 ? today.cards / today.goal : 0} tone={today.goalMet ? 'know' : 'accent'} />
       </View>
@@ -152,12 +185,15 @@ export default function LearnScreen() {
       ) : null}
 
       {finished ? (
-        <DeckComplete
-          goalMet={today.goalMet}
-          due={today.due}
-          struggling={today.struggling}
-          streak={today.streak.current}
-        />
+        <>
+          <DeckComplete
+            goalMet={today.goalMet}
+            due={today.due}
+            struggling={today.struggling}
+            streak={today.streak.current}
+          />
+          {lastAnswer ? <DeckFooter left={0} lastAnswer={lastAnswer} onUndo={undoLast} /> : null}
+        </>
       ) : (
         <>
           <View style={styles.deck}>
@@ -194,7 +230,7 @@ export default function LearnScreen() {
                 icon={X}
                 size="lg"
                 fullWidth
-                accessibilityHint="Kelime birazdan tekrar gelir"
+                accessibilityHint="Kelime Bilmediklerim listesine eklenir ve 10 gün boyunca aralıklarla sorulur"
                 onPress={() => deck.current?.swipe(-1)}
               />
             </View>
@@ -210,12 +246,55 @@ export default function LearnScreen() {
               />
             </View>
           </View>
-          <Text variant="caption" color="text3" center style={styles.left}>
-            Bu turda {left} kart kaldı
-          </Text>
+          <DeckFooter left={left} lastAnswer={lastAnswer} onUndo={undoLast} />
         </>
       )}
     </Screen>
+  );
+}
+
+/**
+ * The line under the answer buttons: how many cards are left, or for a few
+ * seconds after an answer, what happened and "Geri al". It is part of the
+ * layout, not an overlay, so the buttons above it always take the tap. The
+ * undo has no extra touch slop for the same reason.
+ */
+function DeckFooter({
+  left,
+  lastAnswer,
+  onUndo,
+}: {
+  left: number;
+  lastAnswer: { id: number; text: string } | null;
+  onUndo: () => void;
+}) {
+  const { c } = useTheme();
+  if (!lastAnswer) {
+    return (
+      <View style={styles.footer}>
+        <Text variant="caption" color="text3" center style={styles.grow}>
+          Bu turda {left} kart kaldı
+        </Text>
+      </View>
+    );
+  }
+  return (
+    <Animated.View key={lastAnswer.id} entering={FadeIn.duration(160)} style={styles.footer} accessibilityLiveRegion="polite">
+      <Text variant="bodySm" color="text2" numberOfLines={1} style={styles.grow}>
+        {lastAnswer.text}
+      </Text>
+      <Pressable
+        onPress={onUndo}
+        hitSlop={0}
+        accessibilityRole="button"
+        accessibilityLabel="Son cevabı geri al"
+        style={styles.undo}>
+        <Undo2 color={c.accent} size={16} strokeWidth={2} />
+        <Text variant="button" color="accent">
+          Geri al
+        </Text>
+      </Pressable>
+    </Animated.View>
   );
 }
 
@@ -265,7 +344,6 @@ function DeckComplete({
   const router = useRouter();
   const { c } = useTheme();
   const more = useDeckStore((s) => s.more);
-  const rebuild = useDeckStore((s) => s.rebuild);
 
   let title: string;
   let description: string;
@@ -283,7 +361,7 @@ function DeckComplete({
   function addMore() {
     const added = more(5);
     if (added === 0) {
-      showToast('Şimdilik yeni kelime kalmadı. Tekrar zamanı gelenler sırayla gelecek.');
+      showToast('Şimdilik yeni kelime kalmadı.');
     }
   }
 
@@ -298,13 +376,23 @@ function DeckComplete({
       </Text>
       <View style={styles.completeActions}>
         {due > 0 ? (
-          <Button label={`${due} kelime tekrar zamanı geldi`} icon={RotateCcw} size="lg" fullWidth onPress={rebuild} />
+          <Button label={`${due} kelime tekrar zamanı geldi`} icon={RotateCcw} size="lg" fullWidth onPress={() => router.push('/review')} />
+        ) : null}
+        {struggling > 0 ? (
+          <Button
+            label={`Bilmediklerim (${struggling})`}
+            icon={ListChecks}
+            variant={due > 0 ? 'secondary' : 'primary'}
+            size="lg"
+            fullWidth
+            onPress={() => router.push('/unknown')}
+          />
         ) : null}
         {struggling >= 5 ? (
           <Button
             label="Zorlandıklarınla hikâye oluştur"
             icon={Sparkles}
-            variant={due > 0 ? 'secondary' : 'primary'}
+            variant="secondary"
             size="lg"
             fullWidth
             onPress={() => router.navigate('/(tabs)/stories')}
@@ -319,6 +407,8 @@ function DeckComplete({
 const styles = StyleSheet.create({
   header: { gap: spacing[3], paddingTop: spacing[2], paddingBottom: spacing[4] },
   headerRow: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
+  headerMeta: { flexDirection: 'row', alignItems: 'baseline', gap: spacing[4] },
+  headerLink: { minHeight: 0 },
   banner: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -332,7 +422,9 @@ const styles = StyleSheet.create({
   deck: { flex: 1 },
   actions: { flexDirection: 'row', gap: spacing[3], paddingTop: spacing[4] },
   action: { flex: 1 },
-  left: { paddingVertical: spacing[2] },
+  // Fixed: the line changes between the count and the undo without moving the deck.
+  footer: { height: 44, flexDirection: 'row', alignItems: 'center', gap: spacing[3], marginTop: spacing[1] },
+  undo: { flexDirection: 'row', alignItems: 'center', gap: spacing[1], paddingHorizontal: spacing[2] },
   complete: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing[3] },
   completeText: { maxWidth: 320 },
   completeActions: { alignSelf: 'stretch', gap: spacing[3], marginTop: spacing[4] },

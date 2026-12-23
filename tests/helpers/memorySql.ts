@@ -6,6 +6,13 @@ import type { Sql, SqlValue } from '@/db/sql';
 
 /** The app's Sql interface over an in-memory node:sqlite database, already migrated. */
 export function memorySql(): Sql {
+  const sql = blankMemorySql();
+  migrate(sql);
+  return sql;
+}
+
+/** The same, before any migration: for testing the migrations themselves. */
+export function blankMemorySql(): Sql {
   const db = new DatabaseSync(':memory:');
   let depth = 0;
 
@@ -37,7 +44,6 @@ export function memorySql(): Sql {
     },
   };
 
-  migrate(sql);
   return sql;
 }
 

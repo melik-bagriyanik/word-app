@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { after, before, describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -7,15 +7,17 @@ import { fileURLToPath } from 'node:url';
 import { PGlite } from '@electric-sql/pglite';
 
 /**
- * The Supabase migration, run for real on PGlite (Postgres compiled to WASM),
- * under the same roles and claims the hosted API uses. Proves the RLS
- * boundaries and the push_progress merge rules without a Docker stack.
+ * The Supabase migrations, run for real on PGlite (Postgres compiled to
+ * WASM), in order, under the same roles and claims the hosted API uses.
+ * Proves the RLS boundaries and the push_progress merge rules without a
+ * Docker stack.
  */
 
-const MIGRATION = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  '../supabase/migrations/20261219000000_lexio_init.sql',
-);
+const MIGRATIONS_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../supabase/migrations');
+const MIGRATIONS = readdirSync(MIGRATIONS_DIR)
+  .filter((name) => name.endsWith('.sql'))
+  .sort()
+  .map((name) => path.join(MIGRATIONS_DIR, name));
 
 // What a Supabase project provides before any migration runs: the API roles,
 // an auth schema with users and auth.uid(), and default privileges that hand
@@ -165,7 +167,9 @@ const wordOf = (user: string, wordId: string) =>
 before(async () => {
   db = await PGlite.create();
   await db.exec(SUPABASE_STUB);
-  await db.exec(readFileSync(MIGRATION, 'utf8'));
+  for (const file of MIGRATIONS) {
+    await db.exec(readFileSync(file, 'utf8'));
+  }
 });
 
 after(async () => {
@@ -271,6 +275,28 @@ describe('push_progress', () => {
     await pushAs(u, { words: [word('habit', { box: 3, status: 'review', due_at: 555, updated_at: 1100 })] });
     row = await wordOf(u, 'habit');
     assert.deepEqual([row.box, row.status, row.due_at, row.updated_at], [3, 'review', 555, 1100]);
+  });
+
+  it('carries a drill with the rest of the schedule', async () => {
+    const u = await newUser();
+    await pushAs(u, { words: [word('storm', { drill: 'unknown', drill_step: 2, updated_at: 1000 })] });
+    let row = await wordOf(u, 'storm');
+    assert.deepEqual([row.drill, row.drill_step], ['unknown', 2]);
+
+    // An older copy, from a device that hasn't seen the drill, changes nothing.
+    await pushAs(u, { words: [word('storm', { updated_at: 900 })] });
+    row = await wordOf(u, 'storm');
+    assert.deepEqual([row.drill, row.drill_step], ['unknown', 2]);
+
+    // A newer schedule from an app that predates drills sends no drill fields at all.
+    await pushAs(u, { words: [word('storm', { box: 3, status: 'review', updated_at: 1100 })] });
+    row = await wordOf(u, 'storm');
+    assert.deepEqual([row.drill, row.drill_step, row.box], [null, 0, 3]);
+  });
+
+  it('refuses a drill it does not know', async () => {
+    const u = await newUser();
+    await assert.rejects(pushAs(u, { words: [word('storm', { drill: 'weekly', updated_at: 100 })] }), /check/);
   });
 
   it('merges the saved flag on saved_at, independently of the schedule', async () => {

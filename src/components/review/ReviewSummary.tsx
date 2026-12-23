@@ -10,7 +10,7 @@ import { db, useLive } from '@/db';
 import { getUserWord, nextDueAt } from '@/db/progress';
 import { formatDue } from '@/lib/format';
 import { summarize, type ReviewTally } from '@/srs/reviewSession';
-import { isLeech, LEECH_LAPSES } from '@/srs/scheduler';
+import { drillLength, isLeech, LEECH_LAPSES } from '@/srs/scheduler';
 import type { ColorToken } from '@/theme/tokens';
 import { radius, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
@@ -52,7 +52,7 @@ export function ReviewSummary({ tally, onDone, onStory }: Props) {
   const headline =
     forgotten.length === 0
       ? 'Hepsini hatırladın.'
-      : `${retained.length} kelimeyi hatırladın; ${forgotten.length} kelime yakında yeniden gelecek.`;
+      : `${retained.length} kelimeyi hatırladın; ${forgotten.length} kelime ${drillLength('unknown')} gün boyunca aralıklarla sorulacak.`;
 
   return (
     <ScrollView contentContainerStyle={styles.root} showsVerticalScrollIndicator={false}>

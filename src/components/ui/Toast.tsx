@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { FadeInDown, FadeOutDown } from 'react-native-reanimated';
+import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Text } from '@/components/ui/Text';
@@ -47,7 +47,12 @@ export function showToast(
   timer = setTimeout(() => listeners.forEach((l) => l(null)), options.duration ?? 4000);
 }
 
-/** Mounted once, in the root layout. */
+/**
+ * Mounted once, in the root layout. At the top of the screen: at the bottom
+ * it sat over the deck's and the review's answer buttons, and its "Geri al"
+ * caught taps meant for them. Answers have their own undo line in the layout
+ * now; this is for everything else (saved, removed, errors).
+ */
 export function ToastHost() {
   const { c } = useTheme();
   const insets = useSafeAreaInsets();
@@ -67,17 +72,16 @@ export function ToastHost() {
   return (
     <Animated.View
       key={message.id}
-      entering={FadeInDown.duration(220)}
-      exiting={FadeOutDown.duration(180)}
-      // Only the action is tappable. On tab screens the toast overlaps the
-      // bottom edge of the deck's answer buttons; a tap there must still
-      // reach the button, not die on the toast's body.
+      entering={FadeIn.duration(200)}
+      exiting={FadeOut.duration(160)}
+      // Only the action is tappable: a tap on the message's body reaches
+      // whatever is underneath it.
       pointerEvents="box-none"
       accessibilityLiveRegion="polite"
       style={[
         styles.root,
         {
-          bottom: insets.bottom + spacing[5],
+          top: insets.top + spacing[2],
           backgroundColor: c.surface2,
           borderColor: message.tone === 'error' ? c.unknown : c.line,
         },

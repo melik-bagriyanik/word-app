@@ -62,6 +62,8 @@ function local(partial: Partial<UserWord> & { wordId: string; updatedAt: number 
     lastGrade: 2,
     firstSeenAt: partial.updatedAt,
     lastSeenAt: partial.updatedAt,
+    drill: null,
+    drillStep: 0,
     ...partial,
   };
 }

@@ -1,7 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 
-import { Eye } from '@/components/ui/Icon';
 import { Pressable } from '@/components/ui/Pressable';
 import { Text } from '@/components/ui/Text';
 import { useLive } from '@/db';
@@ -16,8 +15,8 @@ import type { Grade } from '@/types/srs';
 const TILE_HEIGHT = 64;
 
 /**
- * The answer area keeps one height before and after the reveal, so the card
- * above it doesn't jump when the four grades replace the reveal button.
+ * The answer area keeps one height before and after the check, so the card
+ * above it doesn't jump when the four grades replace the typed answer.
  */
 export const ANSWER_AREA_HEIGHT = TILE_HEIGHT * 2 + spacing[3];
 
@@ -35,10 +34,11 @@ type Props = {
 };
 
 /**
- * Again / Hard / Good / Easy (plan §6, screen 8), two by two for the thumb.
- * Under each label, when the word would come back: a review is where the
- * extra signal is worth the extra tap, and seeing the interval is what makes
- * "Zor" and "Çok kolay" mean something.
+ * Again / Hard / Good / Easy (plan §6, screen 8), two by two for the thumb,
+ * asked after the typed answer has been checked: the check says right or
+ * wrong, the learner says how hard it was. Under each label, what the grade
+ * does: "10 gün boyunca" for the drill it starts, or when the word comes
+ * back. Seeing that is what makes "Zor" and "Çok kolay" mean something.
  */
 export function GradeButtons({ wordId, onGrade, haptics }: Props) {
   const { c } = useTheme();
@@ -77,29 +77,6 @@ export function GradeButtons({ wordId, onGrade, haptics }: Props) {
   );
 }
 
-/** Before the grades: recall first, then look. */
-export function RevealButton({ onReveal, haptics }: { onReveal: () => void; haptics: boolean }) {
-  const { c } = useTheme();
-
-  return (
-    <Pressable
-      haptic={haptics}
-      onPress={onReveal}
-      accessibilityRole="button"
-      accessibilityLabel="Cevabı göster"
-      accessibilityHint="Türkçe anlamı ve dört cevap seçeneğini açar"
-      style={[styles.reveal, { backgroundColor: c.surface2, borderColor: c.line }]}>
-      <Eye color={c.accent} size={24} strokeWidth={2} />
-      <Text variant="button" color="text">
-        Cevabı göster
-      </Text>
-      <Text variant="caption" color="text3">
-        Önce anlamını kendin hatırlamaya çalış
-      </Text>
-    </Pressable>
-  );
-}
-
 const styles = StyleSheet.create({
   grid: { height: ANSWER_AREA_HEIGHT, gap: spacing[3] },
   row: { flex: 1, flexDirection: 'row', gap: spacing[3] },
@@ -112,12 +89,4 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing[2],
   },
   interval: { opacity: 0.85 },
-  reveal: {
-    height: ANSWER_AREA_HEIGHT,
-    borderRadius: radius.control,
-    borderWidth: StyleSheet.hairlineWidth,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: spacing[1],
-  },
 });

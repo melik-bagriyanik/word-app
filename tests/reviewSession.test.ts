@@ -10,7 +10,7 @@ import {
   reviewQueue,
   summarize,
 } from '@/srs/reviewSession';
-import { NEW_STATE } from '@/srs/scheduler';
+import { NEW_STATE, schedule } from '@/srs/scheduler';
 import type { SrsState } from '@/types/srs';
 
 describe('parseIdsParam', () => {
@@ -61,17 +61,29 @@ describe('intervalPreview', () => {
   const now = new Date(2026, 2, 10, 9).getTime();
 
   it('labels a new word', () => {
-    assert.equal(intervalPreview(NEW_STATE, 0, now), '10 dk sonra');
-    assert.equal(intervalPreview(NEW_STATE, 1, now), 'yarın');
+    assert.equal(intervalPreview(NEW_STATE, 0, now), '10 gün boyunca');
+    assert.equal(intervalPreview(NEW_STATE, 1, now), '5 gün boyunca');
     assert.equal(intervalPreview(NEW_STATE, 2, now), 'yarın');
     assert.equal(intervalPreview(NEW_STATE, 3, now), '3 gün sonra');
   });
 
   it('labels a word in review', () => {
     const state: SrsState = { ...NEW_STATE, status: 'review', box: 3, intervalDays: 4, reps: 4 };
-    assert.equal(intervalPreview(state, 1, now), '2 gün sonra'); // box held, ease 2.35, ×0.6
+    assert.equal(intervalPreview(state, 0, now), '10 gün boyunca');
+    assert.equal(intervalPreview(state, 1, now), '5 gün boyunca');
     assert.equal(intervalPreview(state, 2, now), '8 gün sonra'); // box 4
     assert.equal(intervalPreview(state, 3, now), '3 hafta sonra'); // box 5, ×1.3 → 21 days
+  });
+
+  it('labels a word in its drill by the drill’s next day', () => {
+    const drilled = schedule(NEW_STATE, 0, now, () => 0.5); // due tomorrow
+    const tomorrow = new Date(2026, 2, 11, 9).getTime();
+    assert.equal(intervalPreview(drilled, 0, tomorrow), '10 gün boyunca'); // starts over
+    assert.equal(intervalPreview(drilled, 1, tomorrow), 'yarın'); // the same one-day gap
+    assert.equal(intervalPreview(drilled, 2, tomorrow), 'yarın'); // day 2 of the drill
+    assert.equal(intervalPreview(drilled, 3, tomorrow), '3 gün sonra'); // day 4: one day skipped
+    // The same evening it is practice: nothing moves.
+    assert.equal(intervalPreview(drilled, 2, now), 'yarın');
   });
 });
 
@@ -85,5 +97,16 @@ describe('the detail status line', () => {
     assert.equal(statusLine({ status: 'learning', dueAt: now - 1 }, now), 'Öğreniliyor · tekrar zamanı geldi');
     assert.equal(statusLine({ status: 'learned', dueAt: tomorrow }, now), 'Öğrenildi');
     assert.equal(statusLine({ status: 'suspended', dueAt: tomorrow }, now), 'Askıda · tekrarlarda çıkmıyor');
+  });
+
+  it('says when a word is in a drill', () => {
+    assert.equal(
+      statusLine({ status: 'learning', dueAt: tomorrow, drill: 'unknown' }, now),
+      'Öğreniliyor (10 günlük tekrar) · sonraki tekrar: yarın',
+    );
+    assert.equal(
+      statusLine({ status: 'learning', dueAt: tomorrow, drill: 'hard' }, now),
+      'Öğreniliyor (5 günlük tekrar) · sonraki tekrar: yarın',
+    );
   });
 });

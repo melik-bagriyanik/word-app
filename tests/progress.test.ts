@@ -31,7 +31,7 @@ import {
 import type { Sql } from '@/db/sql';
 import type { Grade } from '@/types/srs';
 
-import { memorySql, testClock } from './helpers/memorySql';
+import { blankMemorySql, memorySql, testClock } from './helpers/memorySql';
 
 const START = new Date(2026, 2, 10, 9, 0); // Tuesday 10 March 2026, 09:00 local
 const TODAY = '2026-03-10';
@@ -57,6 +57,31 @@ describe('migrations', () => {
     assert.equal(schemaVersion(sql), MIGRATIONS.length);
     migrate(sql);
     assert.equal(schemaVersion(sql), MIGRATIONS.length);
+  });
+
+  it('move words missed under the old ten-minute rule into the ten-day drill', () => {
+    const sql = blankMemorySql();
+    sql.exec(MIGRATIONS[0]!);
+    sql.exec('PRAGMA user_version = 1');
+    const insert = (wordId: string, lastGrade: number, intervalDays: number) =>
+      sql.run(
+        `INSERT INTO user_words (word_id, status, box, ease, interval_days, due_at, reps, lapses, last_grade, updated_at)
+         VALUES (?, 'learning', 0, 2.3, ?, 1000, 1, 1, ?, 1000)`,
+        [wordId, intervalDays, lastGrade],
+      );
+    insert('missed', 0, 0);
+    insert('tapped', 0, 2); // a story tap keeps the interval it had
+    insert('known', 2, 1);
+
+    migrate(sql);
+    assert.equal(schemaVersion(sql), MIGRATIONS.length);
+    const drill = (id: string) => {
+      const w = getUserWord(sql, id)!;
+      return [w.drill, w.drillStep, w.dueAt];
+    };
+    assert.deepEqual(drill('missed'), ['unknown', 0, 1000], 'still due when it was, now in the drill');
+    assert.deepEqual(drill('tapped'), [null, 0, 1000]);
+    assert.deepEqual(drill('known'), [null, 0, 1000]);
   });
 });
 
@@ -188,21 +213,22 @@ describe('undoAnswer', () => {
 });
 
 describe('due words', () => {
-  it('a missed word is due again ten minutes later', () => {
+  it('a missed word is not due again today, but tomorrow, the first day of its drill', () => {
     const { sql, clock, grade } = setup();
     grade('a', 0);
     const now = clock.now();
-    assert.deepEqual(dueWordIds(sql, now), []);
-    assert.deepEqual(dueWordIds(sql, now + 10 * MINUTE_MS), ['a']);
-    assert.equal(countDue(sql, now + 10 * MINUTE_MS), 1);
-    assert.equal(nextDueAt(sql, now), now + 10 * MINUTE_MS);
+    assert.deepEqual(dueWordIds(sql, now + 10 * MINUTE_MS), []);
+    assert.deepEqual(dueWordIds(sql, TOMORROW_MIDNIGHT), ['a']);
+    assert.equal(countDue(sql, TOMORROW_MIDNIGHT), 1);
+    assert.equal(nextDueAt(sql, now), TOMORROW_MIDNIGHT);
+    assert.deepEqual([getUserWord(sql, 'a')?.drill, getUserWord(sql, 'a')?.drillStep], ['unknown', 0]);
   });
 
   it('come earliest first', () => {
     const { sql, grade } = setup();
-    grade('later', 2); // tomorrow
-    grade('soon', 0); // in ten minutes
-    assert.deepEqual(dueWordIds(sql, TOMORROW_MIDNIGHT), ['soon', 'later']);
+    grade('later', 3); // two or three days on
+    grade('soon', 0); // tomorrow
+    assert.deepEqual(dueWordIds(sql, TOMORROW_MIDNIGHT + 30 * 24 * 60 * MINUTE_MS), ['soon', 'later']);
   });
 
   it('never include suspended or learned words', () => {
@@ -230,10 +256,26 @@ describe('the story pool', () => {
     assert.deepEqual(strugglingWordIds(sql), ['two-lapses', 'one-lapse']);
   });
 
-  it('lets a word go once it is answered correctly', () => {
+  it('keeps a missed word for the whole of its drill, and lets it go after', () => {
     const { sql, clock, grade } = setup();
     grade('a', 0);
-    clock.advance(10 * MINUTE_MS);
+    const asked: string[] = [];
+    // Answer it right on each of its days.
+    for (let i = 0; i < 10 && getUserWord(sql, 'a')!.drill !== null; i++) {
+      assert.deepEqual(strugglingWordIds(sql), ['a'], `still in the list before answer ${i + 1}`);
+      clock.set(getUserWord(sql, 'a')!.dueAt! + 9 * 60 * MINUTE_MS);
+      asked.push(new Date(clock.now()).toDateString());
+      grade('a', 2);
+    }
+    assert.equal(asked.length, 5, 'five times in ten days');
+    assert.deepEqual(strugglingWordIds(sql), []);
+  });
+
+  it('lets a story-tapped word go once it is answered correctly', () => {
+    const { sql, clock, grade } = setup();
+    grade('a', 2);
+    recordStoryTap(sql, clock, 'story-1', 'a');
+    assert.deepEqual(strugglingWordIds(sql), ['a']);
     grade('a', 2);
     assert.deepEqual(strugglingWordIds(sql), []);
   });
@@ -329,7 +371,8 @@ describe('importLegacyAnswers', () => {
 
     const borrow = getUserWord(sql, 'borrow')!;
     assert.equal(borrow.lapses, 1);
-    assert.equal(borrow.dueAt, clock.now() + 10 * MINUTE_MS);
+    assert.equal(borrow.drill, 'unknown');
+    assert.equal(borrow.dueAt, TOMORROW_MIDNIGHT);
     assert.deepEqual(strugglingWordIds(sql), ['borrow']);
 
     assert.equal(count(sql, 'review_events'), 0);

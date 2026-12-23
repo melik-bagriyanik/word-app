@@ -8,7 +8,7 @@ import {
   suspend,
 } from '@/srs/scheduler';
 import type { Sql, SqlValue } from '@/db/sql';
-import type { DayStats, Grade, ReviewSource, UserWord, WordStatus } from '@/types/srs';
+import type { DayStats, Drill, Grade, ReviewSource, UserWord, WordStatus } from '@/types/srs';
 
 /**
  * The learner's progress: every read and write of user_words, review_events
@@ -45,6 +45,8 @@ type UserWordRow = {
   first_seen_at: number | null;
   last_seen_at: number | null;
   updated_at: number;
+  drill: string | null;
+  drill_step: number;
 };
 
 type DayRow = {
@@ -59,7 +61,7 @@ type DayRow = {
 };
 
 const USER_WORD_COLUMNS =
-  'word_id, status, is_saved, saved_at, box, ease, interval_days, due_at, reps, lapses, last_grade, first_seen_at, last_seen_at, updated_at';
+  'word_id, status, is_saved, saved_at, box, ease, interval_days, due_at, reps, lapses, last_grade, first_seen_at, last_seen_at, updated_at, drill, drill_step';
 
 function toUserWord(r: UserWordRow): UserWord {
   return {
@@ -77,6 +79,8 @@ function toUserWord(r: UserWordRow): UserWord {
     firstSeenAt: r.first_seen_at,
     lastSeenAt: r.last_seen_at,
     updatedAt: r.updated_at,
+    drill: r.drill as Drill | null,
+    drillStep: r.drill_step,
   };
 }
 
@@ -136,17 +140,20 @@ export function writeUserWord(sql: Sql, w: UserWord, dirty = true): void {
     w.firstSeenAt,
     w.lastSeenAt,
     w.updatedAt,
+    w.drill,
+    w.drillStep,
     dirty ? 1 : 0,
   ];
   sql.run(
     `INSERT INTO user_words (${USER_WORD_COLUMNS}, dirty)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
      ON CONFLICT (word_id) DO UPDATE SET
        status = excluded.status, is_saved = excluded.is_saved, saved_at = excluded.saved_at,
        box = excluded.box, ease = excluded.ease, interval_days = excluded.interval_days,
        due_at = excluded.due_at, reps = excluded.reps, lapses = excluded.lapses,
        last_grade = excluded.last_grade, first_seen_at = excluded.first_seen_at,
-       last_seen_at = excluded.last_seen_at, updated_at = excluded.updated_at, dirty = excluded.dirty`,
+       last_seen_at = excluded.last_seen_at, updated_at = excluded.updated_at,
+       drill = excluded.drill, drill_step = excluded.drill_step, dirty = excluded.dirty`,
     values,
   );
 }
@@ -228,15 +235,16 @@ export function nextDueAt(sql: Sql, after: number): number | null {
 }
 
 /**
- * The story pool: words whose most recent answer was a miss, hardest first
- * (most lapses), then most recently seen. Answering one correctly later takes
- * it out of the pool — the learning loop closing.
+ * "Bilmediklerim", which is also the story pool: words in the ten-day drill
+ * that "Bilmiyorum" starts, and words whose most recent answer was a miss (a
+ * tap in a story), hardest first (most lapses), then most recently seen. A
+ * word leaves when its drill is over — the learning loop closing.
  */
 export function strugglingWordIds(sql: Sql, limit = 1000): string[] {
   return sql
     .all<{ word_id: string }>(
       `SELECT word_id FROM user_words
-       WHERE last_grade = 0 AND status NOT IN ('learned', 'suspended', 'new')
+       WHERE (last_grade = 0 OR drill = 'unknown') AND status NOT IN ('learned', 'suspended', 'new')
        ORDER BY lapses DESC, last_seen_at DESC, word_id LIMIT ?`,
       [limit],
     )

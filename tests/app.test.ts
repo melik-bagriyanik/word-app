@@ -92,23 +92,21 @@ describe('deck session', () => {
     assert.equal(remainingCount(s), 3);
   });
 
-  it('brings a missed word back a few cards later, at most twice', () => {
-    let s = createSession(['a', 'b', 'c', 'd', 'e', 'f'], new Set());
-    s = advance(s, true);
-    const again = s.cards.filter((c) => c.wordId === 'a');
-    assert.equal(again.length, 2);
-    assert.equal(again[1]!.kind, 'again');
-    // Miss it every time it comes back: it stops returning after two repeats.
-    for (let i = 0; i < 20 && !isFinished(s); i += 1) {
-      s = advance(s, currentCard(s)!.wordId === 'a');
-    }
-    assert.equal(s.cards.filter((c) => c.wordId === 'a').length, 3);
+  it('asks every word once: a missed one is not queued again', () => {
+    // A word answered "bilmiyorum" leaves the sitting like any other; its drill asks it on the coming days.
+    let s = createSession(['a', 'b', 'c'], new Set());
+    s = advance(s);
+    assert.deepEqual(s.cards.map((c) => c.wordId), ['a', 'b', 'c']);
+    assert.equal(currentCard(s)?.wordId, 'b');
+    assert.equal(remainingCount(s), 2);
+    s = advance(advance(s));
     assert.ok(isFinished(s));
+    assert.equal(advance(s), s, 'past the end it stays put');
   });
 
   it('extends and prunes without losing its place', () => {
     let s = createSession(['a', 'b'], new Set());
-    s = advance(s, false);
+    s = advance(s);
     s = extend(s, ['c', 'd']);
     assert.equal(remainingCount(s), 3);
     s = prune(s, (card) => card.wordId !== 'c');

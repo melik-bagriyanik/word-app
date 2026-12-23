@@ -1,12 +1,15 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { addDays, dayKey, MINUTE_MS, startOfDay } from '@/lib/date';
+import { addDays, dayKey, startOfDay } from '@/lib/date';
 import {
+  DRILLS,
+  drillLength,
   EASE_MAX,
   EASE_MIN,
   isLeech,
   LADDER,
+  markLearned,
   NEW_STATE,
   resume,
   schedule,
@@ -19,6 +22,7 @@ import type { Grade, SrsState } from '@/types/srs';
 const flat = () => 0.5;
 
 const day = (d: number, h = 9) => new Date(2026, 2, d, h, 0).getTime();
+const midnight = (d: number) => new Date(2026, 2, d).getTime();
 
 /** Answers `grade` on each given day-of-March in turn, starting from a fresh word. */
 function run(steps: [number, Grade][], start: SrsState = NEW_STATE): SrsState[] {
@@ -30,6 +34,9 @@ function run(steps: [number, Grade][], start: SrsState = NEW_STATE): SrsState[] 
   }
   return out;
 }
+
+/** The day of March each state is due on. */
+const dueDays = (states: SrsState[]) => states.map((s) => new Date(s.dueAt!).getDate());
 
 describe('schedule — the ladder', () => {
   it('walks a fresh word up the ladder as written when every answer is good', () => {
@@ -44,6 +51,7 @@ describe('schedule — the ladder', () => {
     assert.deepEqual(intervals, [1, 2, 4, 8, 16, 35, 90]);
     assert.equal(s.box, 7);
     assert.equal(s.reps, 7);
+    assert.equal(s.drill, null);
   });
 
   it('stays at the top box once there', () => {
@@ -60,48 +68,198 @@ describe('schedule — the ladder', () => {
     assert.equal(s.dueAt, new Date(2026, 2, 11).getTime());
     assert.equal(dayKey(s.dueAt!), '2026-03-11');
   });
+
+  it('easy skips a box and stretches the interval', () => {
+    const s = schedule({ ...NEW_STATE, box: 2, reps: 2, ease: 2.2, status: 'learning' }, 3, day(1), flat);
+    assert.equal(s.box, 4);
+    assert.equal(s.ease, 2.35);
+    // 8 × 2.35/2.5 × 1.3 = 9.776 → 10 days
+    assert.equal(s.intervalDays, 10);
+  });
 });
 
-describe('schedule — the day-8 curve from the plan', () => {
-  it('unknown on day 1, then good on days 2, 4 and 8', () => {
-    const [d1, d2, d4, d8] = run([
+describe('schedule — the ten-day drill after "Bilmiyorum"', () => {
+  it('is not back ten minutes later but tomorrow, the first of its days', () => {
+    const s = schedule(NEW_STATE, 0, day(1), flat);
+    assert.equal(s.status, 'learning');
+    assert.equal(s.drill, 'unknown');
+    assert.equal(s.drillStep, 0);
+    assert.equal(s.intervalDays, 1);
+    assert.equal(s.dueAt, midnight(2));
+    assert.equal(s.lapses, 1);
+    assert.equal(s.lastGrade, 0);
+  });
+
+  it('asks on days 1, 2, 4, 7 and 10 after the miss, then goes back to the ladder', () => {
+    const states = run([
       [1, 0],
       [2, 2],
-      [4, 2],
+      [3, 2],
+      [5, 2],
       [8, 2],
+      [11, 2],
     ]);
-
-    // Day 1: unknown → box 0, back in ten minutes, same session.
-    assert.equal(d1!.box, 0);
-    assert.equal(d1!.status, 'learning');
-    assert.equal(d1!.dueAt, day(1) + 10 * MINUTE_MS);
-    assert.equal(d1!.lapses, 1);
-
-    // Day 2 → +1 day, day 4 → +2 days, day 8 → +4 days: the doubling curve.
+    // Missed on the 1st: asked on the 2nd, 3rd, 5th, 8th and 11th.
+    assert.deepEqual(dueDays(states.slice(0, 5)), [2, 3, 5, 8, 11]);
     assert.deepEqual(
-      [d2, d4, d8].map((s) => [s!.box, s!.intervalDays]),
+      states.slice(0, 5).map((s) => [s.drill, s.drillStep, s.status]),
+      [
+        ['unknown', 0, 'learning'],
+        ['unknown', 1, 'learning'],
+        ['unknown', 2, 'learning'],
+        ['unknown', 3, 'learning'],
+        ['unknown', 4, 'learning'],
+      ],
+    );
+
+    // After the 11th it is on the ladder, at box 3: 4 × 2.3/2.5 = 3.68 → 4 days.
+    const out = states[5]!;
+    assert.equal(out.drill, null);
+    assert.equal(out.drillStep, 0);
+    assert.equal(out.box, 3);
+    assert.equal(out.intervalDays, 4);
+    assert.equal(out.status, 'review');
+    assert.equal(dayKey(out.dueAt!), '2026-03-15');
+  });
+
+  it('keeps climbing the ladder after the drill, with the ease the miss cost', () => {
+    let s = run([
+      [1, 0],
+      [2, 2],
+      [3, 2],
+      [5, 2],
+      [8, 2],
+      [11, 2],
+    ]).at(-1)!;
+    assert.equal(s.ease, 2.3);
+    const intervals: number[] = [];
+    for (let i = 0; i < 3; i++) {
+      s = schedule(s, 2, s.dueAt!, flat);
+      intervals.push(s.intervalDays);
+    }
+    // Boxes 4, 5, 6: LADDER × 2.3 / 2.5, rounded to whole days.
+    assert.deepEqual(intervals, [7, 15, 32]);
+  });
+
+  it('"Çok kolay" skips one of the days, but the drill still runs to its end', () => {
+    const states = run([
+      [1, 0],
+      [2, 3],
+      [5, 3],
+      [11, 3],
+    ]);
+    // Asked on the 2nd, then the 5th (day 4 of the drill), then the 11th (day 10).
+    assert.deepEqual(dueDays(states.slice(0, 3)), [2, 5, 11]);
+    assert.equal(states[2]!.drill, 'unknown');
+    const out = states[3]!;
+    assert.equal(out.drill, null);
+    assert.equal(out.box, 4); // box 3, one more for "Çok kolay"
+  });
+
+  it('"Zor" holds the step: the same gap once more', () => {
+    const states = run([
+      [1, 0],
+      [2, 2], // → step 1, due the 3rd
+      [3, 2], // → step 2, due the 5th (a two-day gap)
+      [5, 1], // hard: step 2 again, another two days
+      [7, 2], // → step 3, three days
+    ]);
+    assert.deepEqual(
+      states.slice(2).map((s) => [s.drillStep, s.intervalDays]),
+      [
+        [2, 2],
+        [2, 2],
+        [3, 3],
+      ],
+    );
+    assert.equal(states[3]!.ease, 2.15);
+  });
+
+  it('a miss inside the drill starts it over', () => {
+    const [, , again] = run([
+      [1, 0],
+      [2, 2],
+      [3, 0],
+    ]);
+    assert.equal(again!.drill, 'unknown');
+    assert.equal(again!.drillStep, 0);
+    assert.equal(again!.dueAt, midnight(4));
+    assert.equal(again!.lapses, 2);
+  });
+
+  it('treats an answer before the drill’s next day as practice', () => {
+    const missed = schedule(NEW_STATE, 0, day(1, 9), flat);
+    // The same evening, from Bilmediklerim: right every time.
+    let s = missed;
+    for (let i = 0; i < 5; i++) {
+      s = schedule(s, 2, day(1, 20), flat);
+    }
+    assert.equal(s.drillStep, 0);
+    assert.equal(s.dueAt, missed.dueAt);
+    assert.equal(s.ease, missed.ease);
+    assert.equal(s.reps, 6);
+    assert.equal(s.lastGrade, 2);
+  });
+});
+
+describe('schedule — the five-day drill after "Zor"', () => {
+  it('asks on days 1, 3 and 5 after the answer, then goes back to the ladder', () => {
+    const start: SrsState = { ...NEW_STATE, box: 4, reps: 4, status: 'review', intervalDays: 8, dueAt: day(1) };
+    const states = run(
       [
         [1, 1],
         [2, 2],
-        [3, 4],
+        [4, 2],
+        [6, 2],
+      ],
+      start,
+    );
+    assert.deepEqual(dueDays(states.slice(0, 3)), [2, 4, 6]);
+    assert.deepEqual(
+      states.slice(0, 3).map((s) => [s.drill, s.drillStep, s.box]),
+      [
+        ['hard', 0, 4],
+        ['hard', 1, 4],
+        ['hard', 2, 4],
       ],
     );
-    assert.equal(dayKey(d8!.dueAt!), '2026-03-12');
-    assert.equal(d8!.status, 'review');
+    assert.equal(states[0]!.ease, 2.35);
+    assert.equal(states[0]!.status, 'learning');
+    // Its own box 4 is above the drill's exit box: 8 × 2.35/2.5 = 7.52 → 8 days.
+    const out = states[3]!;
+    assert.deepEqual([out.drill, out.box, out.intervalDays, out.status], [null, 4, 8, 'review']);
   });
 
-  it('keeps doubling after the lapse, slightly shortened by the lower ease', () => {
-    let s = schedule(NEW_STATE, 0, day(1), flat);
-    assert.equal(s.ease, 2.3);
-    const intervals: number[] = [];
-    let now = day(2);
-    for (let i = 0; i < 7; i++) {
-      s = schedule(s, 2, now, flat);
-      intervals.push(s.intervalDays);
-      now = s.dueAt!;
-    }
-    // LADDER × 2.3 / 2.5, rounded to whole days.
-    assert.deepEqual(intervals, [1, 2, 4, 7, 15, 32, 83]);
+  it('a hard word stays in its drill until it is known on the last day', () => {
+    const states = run([
+      [1, 1],
+      [2, 2],
+      [4, 2],
+      [6, 1], // still hard on the last day: two more days
+      [8, 2],
+    ]);
+    assert.deepEqual(
+      states.slice(3).map((s) => [s.drill, s.drillStep]),
+      [
+        ['hard', 2],
+        [null, 0],
+      ],
+    );
+  });
+
+  it('a miss turns a hard word’s drill into the ten-day one', () => {
+    const [, missed] = run([
+      [1, 1],
+      [2, 0],
+    ]);
+    assert.equal(missed!.drill, 'unknown');
+    assert.equal(missed!.drillStep, 0);
+  });
+
+  it('the drills are the ones the learner was promised', () => {
+    assert.deepEqual(DRILLS, { unknown: [1, 2, 4, 7, 10], hard: [1, 3, 5] });
+    assert.equal(drillLength('unknown'), 10);
+    assert.equal(drillLength('hard'), 5);
   });
 });
 
@@ -110,7 +268,6 @@ describe('schedule — lapses', () => {
     const s = schedule({ ...NEW_STATE, box: 5, status: 'learned', reps: 5 }, 0, day(1), flat);
     assert.equal(s.box, 3);
     assert.equal(s.status, 'learning');
-    assert.equal(s.intervalDays, 0);
     assert.equal(s.lapses, 1);
     assert.equal(s.reps, 6);
     assert.equal(s.lastGrade, 0);
@@ -148,28 +305,6 @@ describe('schedule — ease', () => {
     }
     assert.equal(s.ease, EASE_MAX);
   });
-
-  it('hard holds the box and shortens the interval', () => {
-    const at4: SrsState = { ...NEW_STATE, box: 4, reps: 4, status: 'review' };
-    const s = schedule(at4, 1, day(1), flat);
-    assert.equal(s.box, 4);
-    assert.equal(s.ease, 2.35);
-    // 8 × 2.35/2.5 × 0.6 = 4.512 → 5 days
-    assert.equal(s.intervalDays, 5);
-  });
-
-  it('hard on box 0 still waits at least a day', () => {
-    const s = schedule({ ...NEW_STATE, reps: 1, status: 'learning' }, 1, day(1), flat);
-    assert.equal(s.intervalDays, 1);
-  });
-
-  it('easy skips a box and stretches the interval', () => {
-    const s = schedule({ ...NEW_STATE, box: 2, reps: 2, ease: 2.2, status: 'learning' }, 3, day(1), flat);
-    assert.equal(s.box, 4);
-    assert.equal(s.ease, 2.35);
-    // 8 × 2.35/2.5 × 1.3 = 9.776 → 10 days
-    assert.equal(s.intervalDays, 10);
-  });
 });
 
 describe('schedule — status', () => {
@@ -199,6 +334,12 @@ describe('schedule — jitter', () => {
     assert.equal(low, 32);
     assert.equal(high, 38);
   });
+
+  it('leaves the drills’ days alone', () => {
+    const a = schedule(NEW_STATE, 0, day(1), () => 0);
+    const b = schedule(NEW_STATE, 0, day(1), () => 0.999999);
+    assert.equal(a.dueAt, b.dueAt);
+  });
 });
 
 describe('storyTap', () => {
@@ -227,6 +368,17 @@ describe('storyTap', () => {
     assert.equal(storyTap(dueToday, day(1)).dueAt, day(1));
   });
 
+  it('keeps a drill where it is', () => {
+    const drilled = run([
+      [1, 0],
+      [2, 2],
+      [3, 2],
+    ]).at(-1)!;
+    const s = storyTap(drilled, day(4));
+    assert.deepEqual([s.drill, s.drillStep, s.status], ['unknown', 2, 'learning']);
+    assert.equal(s.dueAt, midnight(5));
+  });
+
   it('leaves unseen and suspended words alone', () => {
     assert.equal(storyTap(NEW_STATE, day(1)), NEW_STATE);
     const suspended = { ...NEW_STATE, status: 'suspended' as const, reps: 3, box: 2 };
@@ -234,12 +386,24 @@ describe('storyTap', () => {
   });
 });
 
-describe('suspend / resume', () => {
+describe('suspend / resume / markLearned', () => {
   it('resume puts a word back where the ladder says', () => {
     const s = { ...NEW_STATE, box: 3, reps: 3, status: 'review' as const };
     assert.equal(suspend(s).status, 'suspended');
     assert.equal(resume(suspend(s)).status, 'review');
     assert.equal(resume(suspend(NEW_STATE)).status, 'new');
+  });
+
+  it('resume puts a drilled word back in its drill', () => {
+    const drilled = schedule({ ...NEW_STATE, box: 4, reps: 4, status: 'review' }, 0, day(1), flat);
+    const back = resume(suspend(drilled));
+    assert.deepEqual([back.status, back.drill], ['learning', 'unknown']);
+  });
+
+  it('"Öğrendim" by hand ends a drill', () => {
+    const drilled = schedule(NEW_STATE, 0, day(1), flat);
+    const s = markLearned(drilled);
+    assert.deepEqual([s.status, s.drill, s.drillStep], ['learned', null, 0]);
   });
 
   it('the ladder constant is the plan’s', () => {

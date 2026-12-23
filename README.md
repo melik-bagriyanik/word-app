@@ -6,15 +6,31 @@ Türkçe konuşanlar için görsel odaklı İngilizce kelime uygulaması. Her ke
 
 ## Ne yapıyor
 
-- **Bugün:** günün özeti ve sıradaki adım: tekrar bekleyen kelimeler, günlük hedef, seri.
-- **Öğren:** kart destesi. Sağa kaydır "biliyorum", sola "bilmiyorum". Önce vadesi gelen tekrarlar gelir (bir oturumda en fazla 40), sonra günlük hedefin kadar yeni kelime. Üç tekrara bir yeni kelime düşer.
-- **Tekrar:** kart önce kapalı gelir. Açınca dört seçenek çıkar: Bilmiyorum · Zor · Biliyorum · Çok kolay. Her düğmenin altında kelimenin ne zaman döneceği yazar. Bilinmeyen kelime 10 dakika sonra aynı oturumda yeniden gelir.
+- **Bugün:** günün özeti ve sıradaki adım: tekrar bekleyen kelimeler, zorlandığın kelimeler, günlük hedef, seri. Sekmedeki sayı bugün tekrar bekleyen kelimelerin sayısıdır.
+- **Öğren:** yeni kelime destesi, günlük hedefin kadar. Sağa kaydır "biliyorum", sola "bilmiyorum". Cevap verilen kelime destede bir daha çıkmaz: bildiğin kelime ertesi gün Tekrar'a gelir, bilmediğin kelime *Bilmediklerim* listesine girer ve 10 gün boyunca sorulur.
+- **Tekrar:** kelimenin anlamı gizli gelir. Türkçe anlamını yazıp *Kontrol et*'e basarsın ya da *Cevabı göster*'i seçersin. Uygulama cevabın doğru, neredeyse doğru (küçük bir yazım hatası) ya da yanlış olduğunu söyler. Türkçe harfler, büyük-küçük harf ve noktalama önemsenmez; anlamlardan biri yeter, fiil "etmek/olmak" olmadan da kabul edilir. Sonra dört seçenek çıkar: Bilmiyorum · Zor · Biliyorum · Çok kolay. Her düğmenin altında kelimenin ne zaman döneceği yazar. Bir oturumda her kelime bir kez sorulur.
+- **Bilmediklerim:** 10 ya da 5 günlük planı süren kelimeler ve her birinin sıradaki tekrar günü. *Bu kelimeleri çalış* vakti gelmeden pratik yaptırır.
 - **Kelime detayı:** anlam, IPA ve sesli okuma, üç örnek cümle, eş ve zıt anlamlılar, "10 yaşındaymışım gibi anlat" açıklaması, kategoriler, kaydetme ve hatalı içeriği bildirme.
 - **Hikâyeler:** seçtiğin 3–8 kelimeyle, seviyene uygun bir hikâye. Vurgulu kelimeye dokununca anlamı açılır; hikâye sesli okunabilir. Günde 3 hikâye üretilebilir. Aynı kelimeler, seviye ve uzunlukla daha önce üretilmiş bir hikâye kotadan düşmez.
 - **Profil:** kaydedilenler, 12 konu kategorisi, istatistikler (seri, 12 haftalık ısı haritası, hatırlama oranı) ve ayarlar.
 - **Başlangıç:** karşılama → seviye seçimi ya da kısa seviye testi → günlük hedef (5, 10, 20 ya da 30 kelime) ve hatırlatma saati.
 - **Hesap:** uygulama hesapsız başlar. İstersen e-postana gelen 6 haneli kodla hesabını kaydedersin; ilerlemen cihazlar arasında eşitlenir.
 - **Hatırlatma:** seçtiğin saatte günde bir yerel bildirim. Tekrar bekleyen kelime varsa sayısını, yoksa günün yeni kelimelerini söyler.
+
+### Tekrar takvimi
+
+| Cevap | Kelime planda değilse | Kelime plandaysa |
+| --- | --- | --- |
+| Bilmiyorum | 10 günlük plan başlar: 1., 2., 4., 7. ve 10. gün sorulur | Plan baştan başlar |
+| Zor | 5 günlük plan başlar: 1., 3. ve 5. gün sorulur | Aynı aralık bir kez daha |
+| Biliyorum | Merdivende bir kutu ileri | Planın sıradaki günü |
+| Çok kolay | Merdivende iki kutu ileri | Planın bir günü atlanır |
+
+- **Merdiven:** 1, 2, 4, 8, 16, 35 ve 90 gün. Aralık, kelimenin kolaylık katsayısıyla ölçeklenir ve ±%10 kaydırılır.
+- **Plan bitince:** kelime merdivene en az 4 günlük kutudan döner.
+- **Erken pratik:** vakti gelmeden verilen cevap planı kaydırmaz. Yalnızca Bilmiyorum planı baştan başlatır.
+
+Kurallar [`src/srs/scheduler.ts`](src/srs/scheduler.ts), cevap kontrolü [`src/srs/answerCheck.ts`](src/srs/answerCheck.ts) dosyasında.
 
 ## Teknoloji
 
@@ -132,12 +148,14 @@ src/
 │  ├─ review            tekrar oturumu
 │  ├─ story/[id]        hikâye okuyucu
 │  ├─ category/[slug]   bir kategorinin kelimeleri
+│  ├─ unknown           Bilmediklerim
 │  ├─ saved · categories · stats · settings · account
 │  └─ dev/              tokens · seed (yalnızca geliştirme sürümünde)
 ├─ components/          ekran gruplarına göre: deck, word, detail, review, story, home,
 │                       browse, saved, stats, settings, onboarding; ui/ tasarım sistemi
 ├─ db/                  SQLite: şema, ilerleme yazma ve okuma, eski veriyi içe aktarma, örnek veri
-├─ srs/                 zamanlayıcı (SM-2 Lite), günlük kuyruk, oturumlar, seri
+├─ srs/                 zamanlayıcı (SM-2 Lite + 10 ve 5 günlük planlar), cevap kontrolü,
+│                       günlük kuyruk, oturumlar, seri
 ├─ sync/                eşitleme: gönderilecek satırlar, birleştirme, gönder ve çek motoru
 ├─ services/            supabase, giriş, hesap işlemleri, bildirimler, hikâye üretimi, sesli okuma
 ├─ store/               Zustand: ayarlar, deste, hikâyeler
@@ -155,7 +173,9 @@ Rotalar küçük harfle yazılır (birer URL oldukları için), bileşenler Pasc
 ## Plandan ayrılan kararlar
 
 - **Kategoriler:** sınav listeleri yerine 12 konu kategorisi var (Günlük hayat, Ev, Yemek, Seyahat…).
-- **Tekrar ekranı:** dört seçenek kart açılınca görünür, böylece önce hatırlamaya çalışırsın.
+- **Tekrar ekranı:** önce anlamı yazarsın; dört seçenek cevap kontrol edildikten sonra görünür. Takvimi uygulamanın kararı değil senin seçimin belirler, böylece eş anlamlı bir kelime yüzünden yanlış sayılan cevap kelimeyi geri atmaz.
+- **Bilinmeyen kelime:** planda 10 dakika sonra aynı oturumda geri geliyordu. Şimdi ertesi günden başlayan 10 günlük bir plana girer, Zor da 5 günlük bir plan başlatır ([Tekrar takvimi](#tekrar-takvimi)). Bir oturumda her kelime bir kez sorulur.
+- **Öğren destesi:** planda tekrarlar yeni kelimelerle karışıktı (üç tekrara bir yeni kelime). Şimdi destede yalnızca yeni kelimeler var; tekrarlar Tekrar ekranında.
 - **Kaydetme:** tekrar takviminden ayrı, kendi zamanına (`saved_at`) göre birleşir. İki cihazda aynı anda kaydetme ve çalışma birbirini ezmez.
 - **Seviyeler:** içerik A2–B2 aralığında. C2 seçeneği yok. C1 seçilebilir ama henüz C1 kelimesi yok; bu kullanıcıya en yakın seviyelerden kelime gelir. Seviye testi en çok B2 önerir.
 - **Bildirimler:** sunucudan gelmez, cihazda planlanır. Uygulama her arka plana geçtiğinde önümüzdeki 7 gün yeniden kurulur.

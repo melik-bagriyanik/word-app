@@ -18,12 +18,14 @@ type Props = {
   now: number;
   onOpen: () => void;
   onToggleSave: () => void;
+  /** What the badge says: where the word is in learning (the default), or when it comes back. */
+  show?: 'status' | 'due';
 };
 
 /** One word in a category or level list: thumb, word, meaning, where it stands, and a save toggle. */
-export function WordListRow({ word, status, dueAt, saved, now, onOpen, onToggleSave }: Props) {
+export function WordListRow({ word, status, dueAt, saved, now, onOpen, onToggleSave, show = 'status' }: Props) {
   const { c } = useTheme();
-  const badge = { status, dueAt, now, show: 'status' as const };
+  const badge = { status, dueAt, now, show };
 
   return (
     <View style={styles.root}>
