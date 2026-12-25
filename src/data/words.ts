@@ -37,13 +37,29 @@ export function getAllWords(): readonly Word[] {
   return allWords;
 }
 
+/**
+ * The learner's own words, from the notebook in SQLite. src/db keeps this in
+ * step: it registers them when the database opens and after every notebook
+ * change, so a lookup stays a synchronous read like the corpus's.
+ */
+let notebookById = new Map<string, Word>();
+
+export function setNotebookWords(words: readonly Word[]): void {
+  notebookById = new Map(words.map((w) => [w.id, w]));
+}
+
+export function isNotebookWord(word: Word): boolean {
+  return word.source === 'notebook';
+}
+
+/** A corpus word, or one from the learner's notebook. */
 export function getWordById(id: string): Word | undefined {
-  return byId.get(id);
+  return byId.get(id) ?? notebookById.get(id);
 }
 
 /** Preserves the order of `ids` and silently drops ids that no longer exist. */
 export function getWordsByIds(ids: readonly string[]): Word[] {
-  return ids.map((id) => byId.get(id)).filter((w): w is Word => w !== undefined);
+  return ids.map((id) => getWordById(id)).filter((w): w is Word => w !== undefined);
 }
 
 /** A synonym or antonym chip leads to that word's card, when the corpus has it. */

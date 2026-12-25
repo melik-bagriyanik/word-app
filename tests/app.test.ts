@@ -161,11 +161,11 @@ describe('formatting', () => {
 
 describe('next action on the home screen', () => {
   it('puts due reviews first, then the goal, then a story, then more', () => {
-    assert.equal(nextAction({ due: 3, goalMet: false, cards: 0, goal: 10, struggling: 9 }).kind, 'review');
-    assert.equal(nextAction({ due: 0, goalMet: false, cards: 0, goal: 10, struggling: 9 }).label, 'Bugüne başla');
-    assert.equal(nextAction({ due: 0, goalMet: false, cards: 4, goal: 10, struggling: 0 }).label, 'Devam et');
-    assert.equal(nextAction({ due: 0, goalMet: true, cards: 10, goal: 10, struggling: 5 }).kind, 'story');
-    assert.equal(nextAction({ due: 0, goalMet: true, cards: 10, goal: 10, struggling: 4 }).kind, 'more');
+    assert.equal(nextAction({ due: 3, goalMet: false, cards: 0, goal: 10, storyPool: 9 }).kind, 'review');
+    assert.equal(nextAction({ due: 0, goalMet: false, cards: 0, goal: 10, storyPool: 9 }).label, 'Bugüne başla');
+    assert.equal(nextAction({ due: 0, goalMet: false, cards: 4, goal: 10, storyPool: 0 }).label, 'Devam et');
+    assert.equal(nextAction({ due: 0, goalMet: true, cards: 10, goal: 10, storyPool: 5 }).kind, 'story');
+    assert.equal(nextAction({ due: 0, goalMet: true, cards: 10, goal: 10, storyPool: 4 }).kind, 'more');
   });
 });
 

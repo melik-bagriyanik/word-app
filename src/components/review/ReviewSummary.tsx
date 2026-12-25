@@ -20,6 +20,8 @@ const STORY_MIN_FORGOTTEN = 3;
 
 type Props = {
   tally: ReviewTally;
+  /** Words set aside with "Bir daha sorma": marked learned, not graded. */
+  retired: number;
   onDone: () => void;
   onStory: (wordIds: string[]) => void;
 };
@@ -29,7 +31,7 @@ type Props = {
  * the next review is. Words forgotten eight times or more are leeches; the
  * honest offer is to set them aside rather than fail them again tomorrow.
  */
-export function ReviewSummary({ tally, onDone, onStory }: Props) {
+export function ReviewSummary({ tally, retired, onDone, onStory }: Props) {
   const { c } = useTheme();
   const { retained, forgotten } = summarize(tally);
   const ids = tally.map((e) => e.wordId);
@@ -49,10 +51,14 @@ export function ReviewSummary({ tally, onDone, onStory }: Props) {
     [ids.join(',')],
   );
 
-  const headline =
-    forgotten.length === 0
-      ? 'Hepsini hatırladın.'
-      : `${retained.length} kelimeyi hatırladın; ${forgotten.length} kelime ${drillLength('unknown')} gün boyunca aralıklarla sorulacak.`;
+  const graded =
+    tally.length === 0
+      ? ''
+      : forgotten.length === 0
+        ? 'Hepsini hatırladın.'
+        : `${retained.length} kelimeyi hatırladın; ${forgotten.length} kelime ${drillLength('unknown')} gün boyunca aralıklarla sorulacak.`;
+  const set = retired > 0 ? `${retired} kelime öğrenildi olarak işaretlendi, bir daha sorulmayacak.` : '';
+  const headline = [graded, set].filter(Boolean).join(' ') || 'Tekrar bitti.';
 
   return (
     <ScrollView contentContainerStyle={styles.root} showsVerticalScrollIndicator={false}>

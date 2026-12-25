@@ -17,7 +17,8 @@ type Props = {
   saved: boolean;
   now: number;
   onOpen: () => void;
-  onToggleSave: () => void;
+  /** Absent for a notebook word, which can't be saved: the space stays, so the badges line up. */
+  onToggleSave?: () => void;
   /** What the badge says: where the word is in learning (the default), or when it comes back. */
   show?: 'status' | 'due';
 };
@@ -34,7 +35,7 @@ export function WordListRow({ word, status, dueAt, saved, now, onOpen, onToggleS
         scaleOnPress={false}
         accessibilityRole="button"
         accessibilityLabel={`${word.word}, ${word.meaningTr}, ${statusBadgeLabel(badge)}`}
-        accessibilityHint="Kelimenin ayrıntılarını açar"
+        accessibilityHint={word.source === 'notebook' ? 'Defterdeki kaydını açar' : 'Kelimenin ayrıntılarını açar'}
         style={styles.main}>
         <WordImage word={word} variant="thumb" style={styles.thumb} />
         <View style={styles.text}>
@@ -47,19 +48,23 @@ export function WordListRow({ word, status, dueAt, saved, now, onOpen, onToggleS
         </View>
         <WordStatusBadge {...badge} />
       </Pressable>
-      <Pressable
-        onPress={onToggleSave}
-        haptic
-        accessibilityRole="button"
-        accessibilityLabel={saved ? `${word.word}: kaydedilenlerden çıkar` : `${word.word}: kaydet`}
-        accessibilityState={{ selected: saved }}
-        style={styles.save}>
-        {saved ? (
-          <BookmarkCheck color={c.accent} size={22} strokeWidth={2} />
-        ) : (
-          <Bookmark color={c.text3} size={22} strokeWidth={1.75} />
-        )}
-      </Pressable>
+      {onToggleSave ? (
+        <Pressable
+          onPress={onToggleSave}
+          haptic
+          accessibilityRole="button"
+          accessibilityLabel={saved ? `${word.word}: kaydedilenlerden çıkar` : `${word.word}: kaydet`}
+          accessibilityState={{ selected: saved }}
+          style={styles.save}>
+          {saved ? (
+            <BookmarkCheck color={c.accent} size={22} strokeWidth={2} />
+          ) : (
+            <Bookmark color={c.text3} size={22} strokeWidth={1.75} />
+          )}
+        </Pressable>
+      ) : (
+        <View style={styles.save} />
+      )}
     </View>
   );
 }

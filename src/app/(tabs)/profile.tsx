@@ -10,13 +10,16 @@ import {
   Cloud,
   Flame,
   Layers,
+  NotebookPen,
   Settings,
   Target,
+  TreeDeciduous,
   Trophy,
 } from '@/components/ui/Icon';
 import { Screen } from '@/components/ui/Screen';
 import { Text } from '@/components/ui/Text';
 import { useLive } from '@/db';
+import { notebookCount } from '@/db/notebook';
 import { statusCounts } from '@/db/progress';
 import { useToday } from '@/hooks/useToday';
 import { goalMinutes } from '@/lib/format';
@@ -35,6 +38,7 @@ export default function ProfileScreen() {
   const reasons = useSettingsStore((s) => s.reasons);
   const today = useToday();
   const counts = useLive((sql) => statusCounts(sql), []);
+  const notebookSize = useLive((sql) => notebookCount(sql), []);
   const auth = useAuth();
   const kind = accountKind(auth.session);
 
@@ -96,6 +100,18 @@ export default function ProfileScreen() {
         ) : null}
 
         <Section title="İlerleme">
+          <Row
+            label="Kelime ağacım"
+            detail={`${counts.learned + counts.review} kelime biliyorsun · konu konu`}
+            icon={TreeDeciduous}
+            onPress={() => router.push('/tree')}
+          />
+          <Row
+            label="Kelime defterim"
+            detail={notebookSize > 0 ? `${notebookSize} kelime` : 'Bir yerde gördüğün kelimeyi not et'}
+            icon={NotebookPen}
+            onPress={() => router.push('/notebook')}
+          />
           <Row label="İstatistikler" icon={ChartColumn} onPress={() => router.push('/stats')} />
           <Row
             label="Kaydedilenler"

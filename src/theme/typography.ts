@@ -92,6 +92,17 @@ export const typography = {
     lineHeight: 22,
     fontVariant: ['tabular-nums'],
   },
+  /**
+   * The one figure a screen leads with (the word tree's count). The sans,
+   * never the display serif, and proportional digits: tabular ones look
+   * loose at this size.
+   */
+  hero: {
+    fontFamily: family.semibold,
+    fontSize: 56,
+    lineHeight: 60,
+    letterSpacing: -1.12,
+  },
   button: {
     fontFamily: family.medium,
     fontSize: 16,

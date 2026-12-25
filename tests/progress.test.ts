@@ -27,6 +27,7 @@ import {
   strugglingWordIds,
   totals,
   undoAnswer,
+  undoStatus,
 } from '@/db/progress';
 import type { Sql } from '@/db/sql';
 import type { Grade } from '@/types/srs';
@@ -242,6 +243,35 @@ describe('due words', () => {
     setStatus(sql, clock, 'a', 'resume');
     assert.deepEqual(dueWordIds(sql, far), ['a']);
     assert.equal(getUserWord(sql, 'a')?.status, 'learning');
+  });
+});
+
+describe('undoStatus', () => {
+  it('puts a word marked learned back in its drill, on the same day', () => {
+    const { sql, clock, grade } = setup();
+    grade('a', 0);
+    clock.set(TOMORROW_MIDNIGHT + 9 * 60 * MINUTE_MS);
+    grade('a', 2, { source: 'review' }); // the drill's second day
+    const before = getUserWord(sql, 'a')!;
+    assert.deepEqual([before.drill, before.drillStep], ['unknown', 1]);
+
+    const undo = setStatus(sql, clock, 'a', 'learned');
+    assert.equal(getUserWord(sql, 'a')?.status, 'learned');
+    assert.equal(getUserWord(sql, 'a')?.drill, null, '"Öğrendim" ends the drill');
+    clock.advance(1000);
+    undoStatus(sql, clock, undo);
+    assert.deepEqual(getUserWord(sql, 'a'), { ...before, updatedAt: clock.now() });
+    assert.deepEqual(dueWordIds(sql, before.dueAt!), ['a']);
+  });
+
+  it('leaves a word that had no row as a new word', () => {
+    const { sql, clock } = setup();
+    const undo = setStatus(sql, clock, 'fresh', 'learned');
+    assert.equal(undo.before, null);
+    assert.equal(statusCounts(sql).learned, 1);
+    undoStatus(sql, clock, undo);
+    assert.equal(getUserWord(sql, 'fresh')?.status, 'new');
+    assert.equal(statusCounts(sql).learned, 0);
   });
 });
 

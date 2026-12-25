@@ -1,3 +1,4 @@
+import { NOT_NOTEBOOK_ROW } from '@/db/notebook';
 import { getUserWord, writeUserWord } from '@/db/progress';
 import type { Sql } from '@/db/sql';
 import type { Drill, Grade, UserWord, WordStatus } from '@/types/srs';
@@ -14,6 +15,10 @@ import type { Drill, Grade, UserWord, WordStatus } from '@/types/srs';
  *                first_seen_at: the earliest
  *   daily_stats  counters: the larger; goal_met: either
  *   events       append-only, keyed by a client-generated id
+ *
+ * The word notebook (src/db/notebook.ts) stays on the device: its words'
+ * schedules and answers are never pushed, so another device holds no
+ * schedule for a word it has no text for.
  */
 
 export type WireWord = {
@@ -86,7 +91,7 @@ export function dirtyWords(sql: Sql, limit: number): WireWord[] {
     .all<WordRow>(
       `SELECT word_id, status, is_saved, saved_at, box, ease, interval_days, due_at, reps, lapses,
               last_grade, first_seen_at, last_seen_at, updated_at, drill, drill_step
-       FROM user_words WHERE dirty = 1 ORDER BY updated_at LIMIT ?`,
+       FROM user_words WHERE dirty = 1 AND ${NOT_NOTEBOOK_ROW} ORDER BY updated_at LIMIT ?`,
       [limit],
     )
     .map((r) => ({ ...r, is_saved: r.is_saved === 1 }));
@@ -106,7 +111,7 @@ export function unsyncedEvents(sql: Sql, limit: number): WireEvent[] {
   return sql
     .all<EventRow>(
       `SELECT id, word_id, grade, source, elapsed_ms, interval_before, interval_after, was_new, reviewed_at, day
-       FROM review_events WHERE synced = 0 ORDER BY reviewed_at LIMIT ?`,
+       FROM review_events WHERE synced = 0 AND ${NOT_NOTEBOOK_ROW} ORDER BY reviewed_at LIMIT ?`,
       [limit],
     )
     .map((r) => ({ ...r, was_new: r.was_new === 1 }));

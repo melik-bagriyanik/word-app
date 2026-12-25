@@ -72,6 +72,21 @@ export const palette: Record<ColorScheme, Colors> = {
   },
 };
 
+/**
+ * How far along a word is, for the word tree and its bars (src/lib/wordTree.ts).
+ * An ordinal ramp: one green, light→dark in the light scheme and dark→light in
+ * the dark one, so "Öğrenildi" is always the strongest step. Checked with the
+ * dataviz palette validator (`--ordinal`) against each scheme's `surface`:
+ * monotone lightness, steps ≥ 0.06 apart, the faintest step ≥ 2:1 on the
+ * surface (light 2.28:1, dark 5.43:1). Words not learning yet take `line`.
+ */
+export type MasteryStep = 'learning' | 'review' | 'learned';
+
+export const masteryRamp: Record<ColorScheme, Record<MasteryStep, string>> = {
+  dark: { learning: '#16A34A', review: '#22C55E', learned: '#4ADE80' },
+  light: { learning: '#22C55E', review: '#16A34A', learned: '#15803D' },
+};
+
 /** 4pt grid, exposed as named steps only. Arbitrary values are a review error. */
 export const spacing = {
   1: 4,

@@ -506,13 +506,31 @@ export function setSaved(sql: Sql, clock: Clock, wordId: string, saved: boolean)
 
 export type StatusAction = 'learned' | 'suspend' | 'resume';
 
-export function setStatus(sql: Sql, clock: Clock, wordId: string, action: StatusAction): void {
+/** The row a status change replaced, for "Geri al". */
+export type StatusUndo = { wordId: string; before: UserWord | null };
+
+export function setStatus(sql: Sql, clock: Clock, wordId: string, action: StatusAction): StatusUndo {
+  let undo: StatusUndo = { wordId, before: null };
   sql.transaction(() => {
     const now = clock.now();
-    const before = getUserWord(sql, wordId) ?? blankUserWord(wordId, now);
-    const next =
-      action === 'learned' ? markLearned(before) : action === 'suspend' ? suspend(before) : resume(before);
-    writeUserWord(sql, { ...before, ...next, updatedAt: now });
+    const before = getUserWord(sql, wordId);
+    const base = before ?? blankUserWord(wordId, now);
+    const next = action === 'learned' ? markLearned(base) : action === 'suspend' ? suspend(base) : resume(base);
+    writeUserWord(sql, { ...base, ...next, updatedAt: now });
+    undo = { wordId, before };
+  });
+  return undo;
+}
+
+/**
+ * Puts back the row a status change replaced, drill and all. `resume` alone
+ * can't: "Öğrendim" takes a word out of its drill, so the drill's day would
+ * be lost. Written as a fresh change, like an answer's undo, so it wins in sync.
+ */
+export function undoStatus(sql: Sql, clock: Clock, token: StatusUndo): void {
+  sql.transaction(() => {
+    const now = clock.now();
+    writeUserWord(sql, { ...(token.before ?? blankUserWord(token.wordId, now)), updatedAt: now });
   });
 }
 
@@ -571,12 +589,12 @@ export function setKv(sql: Sql, key: string, value: string): void {
   );
 }
 
-/** "Verilerimi sıfırla": every trace of progress, gone. */
+/** "Verilerimi sıfırla": every trace of progress, gone, the word notebook included. */
 export function resetProgress(sql: Sql): void {
   sql.transaction(() => {
     sql.exec(
       `DELETE FROM user_words; DELETE FROM review_events; DELETE FROM daily_stats;
-       DELETE FROM story_taps; DELETE FROM word_reports; DELETE FROM kv;`,
+       DELETE FROM story_taps; DELETE FROM word_reports; DELETE FROM kv; DELETE FROM notebook;`,
     );
   });
 }

@@ -16,6 +16,9 @@ export type AnalyticsEvent =
   | 'story_generated'
   | 'story_failed'
   | 'word_saved'
+  | 'word_retired'
+  | 'notebook_word_added'
+  | 'notebook_word_deleted'
   | 'word_reported'
   | 'account_linked';
 

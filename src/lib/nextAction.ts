@@ -18,7 +18,8 @@ export type DayState = {
   goalMet: boolean;
   cards: number;
   goal: number;
-  struggling: number;
+  /** Words a story can be made of (useToday's storyPool). */
+  storyPool: number;
 };
 
 /** Words in the pool before a story is suggested (plan §1: "5+ struggling words"). */
@@ -41,7 +42,7 @@ export function nextAction(t: DayState): NextAction {
       note: `Bugünkü hedef ${t.goal} kart; ${Math.max(0, t.goal - t.cards)} kaldı.`,
     };
   }
-  if (t.struggling >= STORY_SUGGEST_POOL) {
+  if (t.storyPool >= STORY_SUGGEST_POOL) {
     return {
       kind: 'story',
       label: 'Hikâye oluştur',

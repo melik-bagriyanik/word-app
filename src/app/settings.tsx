@@ -22,6 +22,8 @@ import { Screen } from '@/components/ui/Screen';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { Text } from '@/components/ui/Text';
 import { showToast } from '@/components/ui/Toast';
+import { db } from '@/db';
+import { notebookCount } from '@/db/notebook';
 import { goalMinutes } from '@/lib/format';
 import { LEVEL_INFO } from '@/lib/placement';
 import {
@@ -64,7 +66,7 @@ export default function SettingsScreen() {
   function confirmReset() {
     Alert.alert(
       'İlerleme sıfırlansın mı?',
-      'Öğrendiğin kelimeler, tekrar takvimin, serin ve istatistiklerin silinir. Bu geri alınamaz.',
+      'Öğrendiğin kelimeler, kelime defterin, tekrar takvimin, serin ve istatistiklerin silinir. Bu geri alınamaz.',
       [
         { text: 'Vazgeç', style: 'cancel' },
         {
@@ -83,11 +85,14 @@ export default function SettingsScreen() {
   function confirmSignOut() {
     void run(async () => {
       const flushed = await flushBeforeSignOut();
+      // The notebook never goes to the account (src/db/notebook.ts), so signing out deletes it.
+      const notebook =
+        db.read((sql) => notebookCount(sql)) > 0 ? ' Kelime defterin hesaba kaydedilmez; bu cihazdan silinir.' : '';
       Alert.alert(
         'Çıkış yapılsın mı?',
-        flushed
+        (flushed
           ? 'İlerlemen hesabında kayıtlı; tekrar giriş yaptığında geri gelir. Bu cihaz sıfırdan başlar.'
-          : 'Son değişikliklerin henüz eşitlenemedi. Şimdi çıkarsan bu cihazdaki son ilerleme kaybolur.',
+          : 'Son değişikliklerin henüz eşitlenemedi. Şimdi çıkarsan bu cihazdaki son ilerleme kaybolur.') + notebook,
         [
           { text: 'Vazgeç', style: 'cancel' },
           {
@@ -103,7 +108,7 @@ export default function SettingsScreen() {
   function confirmDelete() {
     Alert.alert(
       'Hesabın silinsin mi?',
-      'Hesabın ve sunucudaki tüm ilerlemen kalıcı olarak silinir; bu cihazdaki ilerleme de sıfırlanır.',
+      'Hesabın ve sunucudaki tüm ilerlemen kalıcı olarak silinir; bu cihazdaki ilerleme ve kelime defterin de silinir.',
       [
         { text: 'Vazgeç', style: 'cancel' },
         {

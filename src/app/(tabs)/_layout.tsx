@@ -22,7 +22,7 @@ import { useTheme } from '@/theme/useTheme';
 export default function TabsLayout() {
   const { c } = useTheme();
   const onboarded = useSettingsStore((s) => s.onboarded);
-  const { due, struggling } = useToday();
+  const { due, storyPool } = useToday();
 
   if (!onboarded) {
     return <Redirect href="/(onboarding)/welcome" />;
@@ -71,7 +71,7 @@ export default function TabsLayout() {
           title: 'Hikâyeler',
           tabBarIcon: ({ color, size }) => <BookOpen color={color} size={size} strokeWidth={1.75} />,
           // The pool unlocks a story at five; below that a badge would only nag.
-          tabBarBadge: struggling >= 5 ? struggling : undefined,
+          tabBarBadge: storyPool >= 5 ? storyPool : undefined,
           tabBarBadgeStyle: { ...badgeStyle, backgroundColor: c.learn },
         }}
       />

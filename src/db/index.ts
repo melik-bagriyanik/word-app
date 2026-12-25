@@ -1,7 +1,9 @@
 import * as Crypto from 'expo-crypto';
 import { useMemo, useSyncExternalStore } from 'react';
 
-import { getSql } from '@/db/client';
+import { setNotebookWords } from '@/data/words';
+import { getSql as openSql } from '@/db/client';
+import * as notebook from '@/db/notebook';
 import * as progress from '@/db/progress';
 import type { Sql } from '@/db/sql';
 
@@ -20,6 +22,27 @@ const clock: progress.Clock = {
   now: () => Date.now(),
   newId: () => Crypto.randomUUID(),
 };
+
+/** Hands the notebook's words to the word lookups (src/data/words.ts), so getWordById knows them. */
+function registerNotebook(sql: Sql): void {
+  setNotebookWords(notebook.listNotebook(sql).map(notebook.toWord));
+}
+
+let notebookRegistered = false;
+
+/**
+ * The database, opened and migrated on first use. The first call also
+ * registers the notebook's words; it runs behind the splash screen
+ * (src/db/bootstrap.ts), before any screen can look a word up.
+ */
+export function getSql(): Sql {
+  const sql = openSql();
+  if (!notebookRegistered) {
+    registerNotebook(sql);
+    notebookRegistered = true;
+  }
+  return sql;
+}
 
 let version = 0;
 const listeners = new Set<() => void>();
@@ -60,11 +83,40 @@ export const db = {
     write((sql) => progress.setSaved(sql, clock, wordId, saved)),
   setStatus: (wordId: string, action: progress.StatusAction) =>
     write((sql) => progress.setStatus(sql, clock, wordId, action)),
+  undoStatus: (token: progress.StatusUndo) => write((sql) => progress.undoStatus(sql, clock, token)),
   report: (wordId: string, reason: string, note: string | null) =>
     write((sql) => progress.addWordReport(sql, clock, wordId, reason, note)),
   importLegacy: (answers: Record<string, 'known' | 'unknown'>) =>
     write((sql) => progress.importLegacyAnswers(sql, clock, answers)),
-  reset: () => write((sql) => progress.resetProgress(sql)),
+  reset: () =>
+    write((sql) => {
+      progress.resetProgress(sql);
+      registerNotebook(sql);
+    }),
+  addNotebookWord: (input: notebook.NotebookInput) =>
+    write((sql) => {
+      const entry = notebook.addNotebookWord(sql, clock, input);
+      registerNotebook(sql);
+      return entry;
+    }),
+  updateNotebookWord: (id: string, input: notebook.NotebookInput) =>
+    write((sql) => {
+      const entry = notebook.updateNotebookWord(sql, clock, id, input);
+      registerNotebook(sql);
+      return entry;
+    }),
+  deleteNotebookWord: (id: string) =>
+    write((sql) => {
+      const undo = notebook.deleteNotebookWord(sql, id);
+      registerNotebook(sql);
+      return undo;
+    }),
+  restartNotebookWord: (id: string) => write((sql) => notebook.restartNotebookWord(sql, clock, id)),
+  restoreNotebookWord: (undo: notebook.NotebookUndo) =>
+    write((sql) => {
+      notebook.restoreNotebookWord(sql, clock, undo);
+      registerNotebook(sql);
+    }),
   getKv: (key: string) => progress.getKv(getSql(), key),
   setKv: (key: string, value: string) => progress.setKv(getSql(), key, value),
   /** For one-off reads outside React (notifications, sync). */
@@ -89,4 +141,3 @@ export function useLive<T>(query: (sql: Sql) => T, deps: readonly unknown[]): T 
   return useMemo(() => query(getSql()), [v, ...deps]);
 }
 
-export { getSql };

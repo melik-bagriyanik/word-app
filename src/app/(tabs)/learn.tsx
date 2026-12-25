@@ -190,6 +190,7 @@ export default function LearnScreen() {
             goalMet={today.goalMet}
             due={today.due}
             struggling={today.struggling}
+            storyPool={today.storyPool}
             streak={today.streak.current}
           />
           {lastAnswer ? <DeckFooter left={0} lastAnswer={lastAnswer} onUndo={undoLast} /> : null}
@@ -334,11 +335,14 @@ function DeckComplete({
   goalMet,
   due,
   struggling,
+  storyPool,
   streak,
 }: {
   goalMet: boolean;
   due: number;
   struggling: number;
+  /** Bilmediklerim without the notebook's words, which a story can't use. */
+  storyPool: number;
   streak: number;
 }) {
   const router = useRouter();
@@ -388,7 +392,7 @@ function DeckComplete({
             onPress={() => router.push('/unknown')}
           />
         ) : null}
-        {struggling >= 5 ? (
+        {storyPool >= 5 ? (
           <Button
             label="Zorlandıklarınla hikâye oluştur"
             icon={Sparkles}
