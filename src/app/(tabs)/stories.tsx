@@ -24,7 +24,7 @@ import { showToast } from '@/components/ui/Toast';
 import { PoolWordRow } from '@/components/word/PoolWordRow';
 import { WordSheet } from '@/components/word/WordSheet';
 import { MAX_STORY_WORDS, MIN_STORY_WORDS } from '@/constants/story';
-import { getWordsByIds } from '@/data/words';
+import { getWordsByIds as wordsByIds, isNotebookWord } from '@/data/words';
 import { useLive } from '@/db';
 import { savedWords, strugglingWordIds } from '@/db/progress';
 import { track } from '@/lib/analytics';
@@ -47,6 +47,15 @@ const STRUGGLING_SHOWN = 20;
 const SAVED_SHOWN = 20;
 /** The recommendation is the default (plan screen 9): the five hardest words. */
 const DEFAULT_PICK = 5;
+
+/**
+ * The words a story can use. Notebook words stay out: a story leans on a
+ * word's example sentence and its translation, and the notebook has neither
+ * for most entries.
+ */
+function getWordsByIds(ids: readonly string[]) {
+  return wordsByIds(ids).filter((w) => !isNotebookWord(w));
+}
 
 function unique(ids: readonly string[]): string[] {
   return [...new Set(ids)];

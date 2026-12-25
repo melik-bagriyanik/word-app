@@ -86,7 +86,8 @@ function drillGap(drill: Drill, from: number, to: number): number {
   return days[to]! - (from < 0 ? 0 : days[from]!);
 }
 
-function startDrill(state: SrsState, drill: Drill, now: number): SrsState {
+/** Into a drill at its first day: tomorrow. Also how a word written into the notebook starts. */
+export function startDrill(state: SrsState, drill: Drill, now: number): SrsState {
   const days = DRILLS[drill][0]!;
   return {
     ...state,

@@ -29,7 +29,7 @@ export function AnswerStatus({ status }: { status: ReviewStatus }) {
   if (status.kind === 'answered') {
     return (
       <Animated.View key={status.text} entering={FadeIn.duration(160)} style={styles.root}>
-        <Text variant="bodySm" color="text2" numberOfLines={1} style={styles.grow}>
+        <Text variant="bodySm" color="text2" numberOfLines={2} style={styles.grow}>
           {status.text}
         </Text>
         <Pressable

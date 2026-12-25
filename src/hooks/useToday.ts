@@ -1,4 +1,5 @@
 import { useLive } from '@/db';
+import { isNotebookId } from '@/db/notebook';
 import { countDue, getDay, goalDays, nextDueAt, savedWords, strugglingWordIds } from '@/db/progress';
 import { dayKey } from '@/lib/date';
 import { computeStreak, type Streak } from '@/srs/streak';
@@ -14,8 +15,10 @@ export type TodaySummary = {
   /** Reviews due right now. */
   due: number;
   nextDue: number | null;
-  /** The story pool: words whose last answer was a miss. */
+  /** Bilmediklerim: words in the ten-day drill, or whose last answer was a miss. */
   struggling: number;
+  /** The story pool: the same words without the notebook's, which a story can't use. */
+  storyPool: number;
   saved: number;
 };
 
@@ -28,6 +31,7 @@ export function useToday(): TodaySummary {
       const today = dayKey(now);
       const day = getDay(sql, today);
       const cards = day?.cards ?? 0;
+      const struggling = strugglingWordIds(sql, 100);
       return {
         cards,
         goal,
@@ -38,7 +42,8 @@ export function useToday(): TodaySummary {
         streak: computeStreak(goalDays(sql), today),
         due: countDue(sql, now),
         nextDue: nextDueAt(sql, now),
-        struggling: strugglingWordIds(sql, 100).length,
+        struggling: struggling.length,
+        storyPool: struggling.filter((id) => !isNotebookId(id)).length,
         saved: savedWords(sql).length,
       };
     },

@@ -49,6 +49,7 @@ export {
   Cloud,
   CloudOff,
   Eye,
+  EyeOff,
   Flag,
   Flame,
   GraduationCap,
@@ -119,3 +120,6 @@ export { BookmarkMinus, SearchX, Sprout, Trophy } from 'lucide-react-native';
 
 // Settings and profile.
 export { Code, Database, ImageOff, MessageSquareWarning, RefreshCw, ShieldCheck, Vibrate } from 'lucide-react-native';
+
+// The word tree and the notebook.
+export { NotebookPen, Search, TreeDeciduous } from 'lucide-react-native';

@@ -4,7 +4,7 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { Card } from '@/components/ui/Card';
 import { Divider } from '@/components/ui/Divider';
-import { Bookmark, BookmarkCheck } from '@/components/ui/Icon';
+import { Bookmark, BookmarkCheck, EyeOff } from '@/components/ui/Icon';
 import { Pressable } from '@/components/ui/Pressable';
 import { SpeakButton } from '@/components/ui/SpeakButton';
 import { Text } from '@/components/ui/Text';
@@ -29,6 +29,8 @@ type Props = {
    * hidden so the learner has to recall them.
    */
   hideAnswer?: boolean;
+  /** "Bir daha sorma", on the review screen: the word is marked learned and leaves the reviews. */
+  onRetire?: () => void;
 };
 
 /**
@@ -39,6 +41,10 @@ type Props = {
  *
  * The text half scrolls on its own so that on a small phone a long example
  * never pushes the answer buttons off screen.
+ *
+ * A word from the learner's notebook has only what they wrote: "Defterim"
+ * takes the place of the level line, and the IPA, the example and its
+ * translation are left out when empty. Their note shows with the answer.
  */
 export function WordCard({
   word,
@@ -48,8 +54,12 @@ export function WordCard({
   showHint = false,
   showTranslation = true,
   hideAnswer = false,
+  onRetire,
 }: Props) {
   const { c } = useTheme();
+  const mine = word.source === 'notebook';
+  const meta = mine ? 'Defterim' : `${word.level} · ${partOfSpeechTr[word.partOfSpeech]}`;
+  const note = mine && !hideAnswer && word.note ? word.note : null;
 
   return (
     <Card elevated padded={false} style={styles.card}>
@@ -67,7 +77,7 @@ export function WordCard({
 
         <View style={styles.meta} pointerEvents="none">
           <Text variant="label" style={styles.metaText}>
-            {`${word.level} · ${partOfSpeechTr[word.partOfSpeech]}`}
+            {meta}
           </Text>
         </View>
 
@@ -84,6 +94,21 @@ export function WordCard({
             ) : (
               <Bookmark color="#fff" size={22} strokeWidth={2} />
             )}
+          </Pressable>
+        ) : null}
+
+        {onRetire ? (
+          <Pressable
+            haptic
+            onPress={onRetire}
+            accessibilityRole="button"
+            accessibilityLabel="Bu kelimeyi bir daha sorma"
+            accessibilityHint="Öğrenildi olarak işaretlenir ve tekrarlarda çıkmaz"
+            style={styles.retire}>
+            <EyeOff color="#fff" size={18} strokeWidth={2} />
+            <Text variant="button" style={styles.retireText}>
+              Bir daha sorma
+            </Text>
           </Pressable>
         ) : null}
 
@@ -113,9 +138,11 @@ export function WordCard({
               <Text variant="display" numberOfLines={1} adjustsFontSizeToFit>
                 {word.word}
               </Text>
-              <Text variant="ipa" color="text3">
-                {word.phonetic}
-              </Text>
+              {word.phonetic ? (
+                <Text variant="ipa" color="text3">
+                  {word.phonetic}
+                </Text>
+              ) : null}
             </View>
             <SpeakButton
               text={word.word}
@@ -134,22 +161,29 @@ export function WordCard({
             <Text variant="body">{word.meaningTr}</Text>
           )}
 
-          <Divider />
+          {word.example || note ? <Divider /> : null}
 
-          <View style={styles.exampleRow}>
-            <Text variant="example" style={styles.grow}>
-              “{word.example}”
-            </Text>
-            <SpeakButton
-              size="sm"
-              text={word.example}
-              speechKey={`example:${word.id}`}
-              label="Örnek cümleyi dinle"
-            />
-          </View>
-          {showTranslation && !hideAnswer ? (
+          {word.example ? (
+            <View style={styles.exampleRow}>
+              <Text variant="example" style={styles.grow}>
+                “{word.example}”
+              </Text>
+              <SpeakButton
+                size="sm"
+                text={word.example}
+                speechKey={`example:${word.id}`}
+                label="Örnek cümleyi dinle"
+              />
+            </View>
+          ) : null}
+          {showTranslation && !hideAnswer && word.exampleTr ? (
             <Text variant="bodySm" color="text2">
               {word.exampleTr}
+            </Text>
+          ) : null}
+          {note ? (
+            <Text variant="bodySm" color="text2">
+              {`Notun: ${note}`}
             </Text>
           ) : null}
 
@@ -203,6 +237,20 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: 'rgba(0,0,0,0.35)',
   },
+  // Opposite the save button, on the same dark glass so it reads on any photo.
+  retire: {
+    position: 'absolute',
+    top: spacing[3],
+    left: spacing[3],
+    height: 44,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing[2],
+    paddingHorizontal: spacing[4],
+    borderRadius: radius.pill,
+    backgroundColor: 'rgba(0,0,0,0.35)',
+  },
+  retireText: { color: '#fff' },
   // Bottom-right corner of the photo, small enough not to compete with it.
   credit: {
     position: 'absolute',

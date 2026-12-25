@@ -96,6 +96,9 @@ export default function RootLayout() {
           <Stack.Screen name="categories" />
           <Stack.Screen name="category/[slug]" />
           <Stack.Screen name="stats" />
+          <Stack.Screen name="tree" />
+          <Stack.Screen name="notebook/index" />
+          <Stack.Screen name="notebook/edit" options={{ presentation: 'modal' }} />
           <Stack.Screen name="settings" />
           <Stack.Screen name="dev/tokens" />
           <Stack.Screen name="dev/seed" />

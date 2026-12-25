@@ -68,6 +68,12 @@ export function recentDays(n: number, today: DayKey): DayKey[] {
   return Array.from({ length: n }, (_, i) => shiftDay(today, i - (n - 1)));
 }
 
+/** The calendar week holding `day`, Monday to Sunday: Turkish weeks start on Monday. */
+export function weekOf(day: DayKey): DayKey[] {
+  const monday = shiftDay(day, -((new Date(parseDayKey(day)).getDay() + 6) % 7));
+  return Array.from({ length: 7 }, (_, i) => shiftDay(monday, i));
+}
+
 /** 'YYYY-MM' — the unit of the monthly streak freeze. */
 export function monthOf(key: DayKey): string {
   return key.slice(0, 7);

@@ -36,6 +36,15 @@ export type Word = {
   /** "10 yaşındaymışım gibi anlat": a plain Turkish explanation, written ahead of time. */
   explainerTr?: string;
   categories?: readonly CategorySlug[];
+  /**
+   * A word the learner wrote into their notebook (src/db/notebook.ts) rather
+   * than one from the corpus. It has no level, part of speech, photo or IPA:
+   * `level` and `partOfSpeech` hold placeholders that are never shown, and
+   * screens show "Defterim" instead.
+   */
+  source?: 'notebook';
+  /** The notebook's note: where the learner met the word. */
+  note?: string;
 };
 
 /** The two answers a card accepts. "unknown" puts the word into the story pool. */

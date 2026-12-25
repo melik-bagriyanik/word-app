@@ -13,8 +13,10 @@ import {
   Flame,
   ListChecks,
   categoryIcon,
+  NotebookPen,
   RotateCcw,
   Sparkles,
+  TreeDeciduous,
   type LucideIcon,
 } from '@/components/ui/Icon';
 import { Pressable } from '@/components/ui/Pressable';
@@ -22,6 +24,8 @@ import { ProgressRing } from '@/components/ui/ProgressRing';
 import { Screen } from '@/components/ui/Screen';
 import { Text } from '@/components/ui/Text';
 import { CATEGORIES } from '@/constants/categories';
+import { useLive } from '@/db';
+import { notebookCount } from '@/db/notebook';
 import { useToday } from '@/hooks/useToday';
 import { formatDue, formatLongDate } from '@/lib/format';
 import { nextAction, STORY_SUGGEST_POOL, type NextActionKind } from '@/lib/nextAction';
@@ -40,6 +44,7 @@ export default function HomeScreen() {
   const router = useRouter();
   const { c } = useTheme();
   const today = useToday();
+  const notebookSize = useLive((sql) => notebookCount(sql), []);
   const action = nextAction(today);
 
   return (
@@ -112,7 +117,7 @@ export default function HomeScreen() {
           />
         </View>
 
-        {today.struggling >= STORY_SUGGEST_POOL && action.kind !== 'story' ? (
+        {today.storyPool >= STORY_SUGGEST_POOL && action.kind !== 'story' ? (
           <Pressable onPress={() => router.navigate('/(tabs)/stories')} accessibilityRole="button">
             <Card>
               <View style={styles.linkRow}>
@@ -120,7 +125,7 @@ export default function HomeScreen() {
                 <View style={styles.grow}>
                   <Text variant="body">Hikâyen hazır olabilir</Text>
                   <Text variant="caption" color="text2">
-                    Zorlandığın {today.struggling} kelimeyle kısa bir hikâye oluştur.
+                    Zorlandığın {today.storyPool} kelimeyle kısa bir hikâye oluştur.
                   </Text>
                 </View>
                 <ChevronRight color={c.text3} size={20} />
@@ -181,6 +186,31 @@ export default function HomeScreen() {
                 <Chip label={String(today.saved)} tone="prose" />
               </View>
             ) : null}
+            <ChevronRight color={c.text3} size={20} />
+          </Pressable>
+          <Divider inset={spacing[4]} />
+          <Pressable
+            onPress={() => router.push('/notebook')}
+            accessibilityRole="button"
+            accessibilityHint="Bir yerde gördüğün kelimeleri not ettiğin defter"
+            style={styles.savedRow}>
+            <NotebookPen color={c.text2} size={20} strokeWidth={1.75} />
+            <Text variant="body" style={styles.grow}>
+              Kelime defterim
+            </Text>
+            {notebookSize > 0 ? (
+              <View>
+                <Chip label={String(notebookSize)} tone="prose" />
+              </View>
+            ) : null}
+            <ChevronRight color={c.text3} size={20} />
+          </Pressable>
+          <Divider inset={spacing[4]} />
+          <Pressable onPress={() => router.push('/tree')} accessibilityRole="button" style={styles.savedRow}>
+            <TreeDeciduous color={c.text2} size={20} strokeWidth={1.75} />
+            <Text variant="body" style={styles.grow}>
+              Kelime ağacım
+            </Text>
             <ChevronRight color={c.text3} size={20} />
           </Pressable>
           <Divider inset={spacing[4]} />

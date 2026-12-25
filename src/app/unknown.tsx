@@ -11,7 +11,7 @@ import { Screen } from '@/components/ui/Screen';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { Text } from '@/components/ui/Text';
 import { showToast } from '@/components/ui/Toast';
-import { getWordsByIds } from '@/data/words';
+import { getWordsByIds, isNotebookWord } from '@/data/words';
 import { db, useLive } from '@/db';
 import { getUserWordMap, strugglingWordIds } from '@/db/progress';
 import { REVIEW_CAP } from '@/srs/queue';
@@ -69,6 +69,8 @@ export default function UnknownScreen() {
         extraData={live}
         renderItem={({ item }) => {
           const row = live.userWords.get(item.id);
+          // A word from the notebook opens its entry there, and has no "Kaydet".
+          const mine = isNotebookWord(item);
           return (
             <WordListRow
               word={item}
@@ -77,8 +79,12 @@ export default function UnknownScreen() {
               saved={row?.isSaved ?? false}
               now={live.now}
               show="due"
-              onOpen={() => router.push({ pathname: '/word/[id]', params: { id: item.id } })}
-              onToggleSave={() => toggleSave(item, row?.isSaved ?? false)}
+              onOpen={() =>
+                mine
+                  ? router.push({ pathname: '/notebook/edit', params: { id: item.id } })
+                  : router.push({ pathname: '/word/[id]', params: { id: item.id } })
+              }
+              onToggleSave={mine ? undefined : () => toggleSave(item, row?.isSaved ?? false)}
             />
           );
         }}

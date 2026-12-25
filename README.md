@@ -6,13 +6,15 @@ Türkçe konuşanlar için görsel odaklı İngilizce kelime uygulaması. Her ke
 
 ## Ne yapıyor
 
-- **Bugün:** günün özeti ve sıradaki adım: tekrar bekleyen kelimeler, zorlandığın kelimeler, günlük hedef, seri. Sekmedeki sayı bugün tekrar bekleyen kelimelerin sayısıdır.
+- **Bugün:** günün özeti ve sıradaki adım: tekrar bekleyen kelimeler, zorlandığın kelimeler, günlük hedef, seri. *Bu hafta* şeridi pazartesiden pazara gider; bugün halkayla işaretlidir, gelmemiş günler soluk durur. Sekmedeki sayı bugün tekrar bekleyen kelimelerin sayısıdır.
 - **Öğren:** yeni kelime destesi, günlük hedefin kadar. Sağa kaydır "biliyorum", sola "bilmiyorum". Cevap verilen kelime destede bir daha çıkmaz: bildiğin kelime ertesi gün Tekrar'a gelir, bilmediğin kelime *Bilmediklerim* listesine girer ve 10 gün boyunca sorulur.
-- **Tekrar:** kelimenin anlamı gizli gelir. Türkçe anlamını yazıp *Kontrol et*'e basarsın ya da *Cevabı göster*'i seçersin. Uygulama cevabın doğru, neredeyse doğru (küçük bir yazım hatası) ya da yanlış olduğunu söyler. Türkçe harfler, büyük-küçük harf ve noktalama önemsenmez; anlamlardan biri yeter, fiil "etmek/olmak" olmadan da kabul edilir. Sonra dört seçenek çıkar: Bilmiyorum · Zor · Biliyorum · Çok kolay. Her düğmenin altında kelimenin ne zaman döneceği yazar. Bir oturumda her kelime bir kez sorulur.
+- **Tekrar:** kelimenin anlamı gizli gelir. Türkçe anlamını yazıp *Kontrol et*'e basarsın ya da *Cevabı göster*'i seçersin. Uygulama cevabın doğru, neredeyse doğru (küçük bir yazım hatası) ya da yanlış olduğunu söyler. Türkçe harfler, büyük-küçük harf ve noktalama önemsenmez; anlamlardan biri yeter, fiil "etmek/olmak" olmadan da kabul edilir. Sonra dört seçenek çıkar: Bilmiyorum · Zor · Biliyorum · Çok kolay. Her düğmenin altında kelimenin ne zaman döneceği yazar. Bir oturumda her kelime bir kez sorulur. Artık sorulmasını istemediğin kelimeyi kartın üstündeki *Bir daha sorma* ile çıkarırsın: kelime öğrenildi sayılır ve tekrarlara gelmez. *Geri al* kelimeyi planıyla birlikte geri getirir.
 - **Bilmediklerim:** 10 ya da 5 günlük planı süren kelimeler ve her birinin sıradaki tekrar günü. *Bu kelimeleri çalış* vakti gelmeden pratik yaptırır.
-- **Kelime detayı:** anlam, IPA ve sesli okuma, üç örnek cümle, eş ve zıt anlamlılar, "10 yaşındaymışım gibi anlat" açıklaması, kategoriler, kaydetme ve hatalı içeriği bildirme.
+- **Kelime defterim:** bir yerde gördüğün kelimeyi Türkçe anlamıyla not edersin; istersen nerede gördüğünü ve geçtiği cümleyi de yazarsın. Eklenen kelime 10 günlük plana girer: ertesi gün Tekrar'da sorulur, sonra 2., 4., 7. ve 10. günlerde. Aynı kelime defterde zaten varsa ikinci kez eklenmez, uygulama var olan kaydı açmayı önerir. Kelime sözlükte de varsa kartını gösterir; yine de kendi notunla ekleyebilirsin. *Defterimi çalış* yalnızca defterdeki kelimeleri sorar. Defter bu telefonda saklanır ([Bilinen sınırlar](#bilinen-sınırlar)).
+- **Kelime ağacım:** kaç kelime bildiğin ve hangi konuda ne kadar bildiğin. Her dal bir konu, her yaprak bir kelime; yaprağın rengi kelimenin durumunu gösterir: öğrenildi, tekrarda, öğreniliyor, henüz değil. Tekrarda ya da öğrenilmiş kelimeler "bildiğin" sayılır. Bir dala dokununca o konunun sayıları çıkar, *Kelimeler* konunun listesini açar. Altta konular en iyi bildiğinden başlayarak sıralanır. Defterdeki kelimeler *Defterim* dalında durur.
+- **Kelime detayı:** anlam, IPA ve sesli okuma, üç örnek cümle, eş ve zıt anlamlılar, "10 yaşındaymışım gibi anlat" açıklaması, kategoriler, kaydetme, hatalı içeriği bildirme, *Öğrendim* ve *Askıya al*. Bu iki düğmeye yeniden basmak değişikliği geri alır; kelime önceki planına döner.
 - **Hikâyeler:** seçtiğin 3–8 kelimeyle, seviyene uygun bir hikâye. Vurgulu kelimeye dokununca anlamı açılır; hikâye sesli okunabilir. Günde 3 hikâye üretilebilir. Aynı kelimeler, seviye ve uzunlukla daha önce üretilmiş bir hikâye kotadan düşmez.
-- **Profil:** kaydedilenler, 12 konu kategorisi, istatistikler (seri, 12 haftalık ısı haritası, hatırlama oranı) ve ayarlar.
+- **Profil:** kaydedilenler, kelime defteri, kelime ağacı, 12 konu kategorisi, istatistikler (seri, 12 haftalık ısı haritası, hatırlama oranı) ve ayarlar.
 - **Başlangıç:** karşılama → seviye seçimi ya da kısa seviye testi → günlük hedef (5, 10, 20 ya da 30 kelime) ve hatırlatma saati.
 - **Hesap:** uygulama hesapsız başlar. İstersen e-postana gelen 6 haneli kodla hesabını kaydedersin; ilerlemen cihazlar arasında eşitlenir.
 - **Hatırlatma:** seçtiğin saatte günde bir yerel bildirim. Tekrar bekleyen kelime varsa sayısını, yoksa günün yeni kelimelerini söyler.
@@ -149,18 +151,22 @@ src/
 │  ├─ story/[id]        hikâye okuyucu
 │  ├─ category/[slug]   bir kategorinin kelimeleri
 │  ├─ unknown           Bilmediklerim
+│  ├─ tree              Kelime ağacım
+│  ├─ notebook/         index (Kelime defterim) · edit (kelime ekleme ve düzenleme)
 │  ├─ saved · categories · stats · settings · account
 │  └─ dev/              tokens · seed (yalnızca geliştirme sürümünde)
 ├─ components/          ekran gruplarına göre: deck, word, detail, review, story, home,
-│                       browse, saved, stats, settings, onboarding; ui/ tasarım sistemi
-├─ db/                  SQLite: şema, ilerleme yazma ve okuma, eski veriyi içe aktarma, örnek veri
+│                       browse, saved, stats, settings, onboarding, tree; ui/ tasarım sistemi
+├─ db/                  SQLite: şema, ilerleme yazma ve okuma, kelime defteri, eski veriyi
+│                       içe aktarma, örnek veri
 ├─ srs/                 zamanlayıcı (SM-2 Lite + 10 ve 5 günlük planlar), cevap kontrolü,
 │                       günlük kuyruk, oturumlar, seri
 ├─ sync/                eşitleme: gönderilecek satırlar, birleştirme, gönder ve çek motoru
 ├─ services/            supabase, giriş, hesap işlemleri, bildirimler, hikâye üretimi, sesli okuma
 ├─ store/               Zustand: ayarlar, deste, hikâyeler
 ├─ data/                corpus.ts (betik üretir) · mockWords · words (erişim)
-├─ lib/                 saf yardımcılar: tarih, biçim, istatistik, seviye testi, kapak, …
+├─ lib/                 saf yardımcılar: tarih, biçim, istatistik, seviye testi, kapak,
+│                       kelime ağacının sayımı ve çizimi, …
 └─ constants/ · types/ · theme/ · hooks/
 supabase/               şema + RLS + RPC'ler, generate-story fonksiyonu, kurulum rehberi
 scripts/pipeline/       içerik betiği, kelime listesi ve içerik dosyaları
@@ -225,3 +231,5 @@ Bunlar senin hesaplarını ya da kararını istiyor:
 - **Hikâye kotası:** aynı anda gelen iki istek kotayı birlikte geçebilir; aşım en fazla bir hikâyedir.
 - **Hesap silme:** `delete_account()` doğrudan `auth.users` satırını siler. Projen buna izin vermezse aynı işi sunucuda Admin API ile yap.
 - **Sesli okuma:** iOS'ta cihaz sessiz moddayken ses çıkmaz.
+- **Kelime defteri:** yalnızca bu telefonda saklanır. Hesaba eşitlenmez, başka bir cihaza geçmez. Hesaptan çıkmak, ilerlemeyi sıfırlamak ya da uygulamayı silmek defteri de siler; uygulama çıkış ve sıfırlama öncesinde bunu söyler.
+- **Android'de kelime sayfası:** alttan açılan kelime sayfası açıkken kısa bildirimler (toast) sayfanın arkasında kalır, *Geri al* orada görünmez. *Öğrendim* ve *Askıya al* için aynı düğmeye yeniden basmak yeter.

@@ -1,4 +1,4 @@
-import { useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
+import { Redirect, useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
 import { openBrowserAsync } from 'expo-web-browser';
 import { useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -23,7 +23,8 @@ import { getCategory, type Category, type CategorySlug } from '@/constants/categ
 import { partOfSpeechTr } from '@/constants/story';
 import { getWordById } from '@/data/words';
 import { db, useLive } from '@/db';
-import { getUserWord } from '@/db/progress';
+import { isNotebookId } from '@/db/notebook';
+import { getUserWord, type StatusUndo } from '@/db/progress';
 import { track } from '@/lib/analytics';
 import { radius, screenPadding, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
@@ -45,6 +46,11 @@ export default function WordDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const word = typeof id === 'string' ? getWordById(id) : undefined;
   const close = useClose();
+
+  // A notebook word has no dictionary page: its entry is where it lives.
+  if (typeof id === 'string' && isNotebookId(id)) {
+    return <Redirect href={{ pathname: '/notebook/edit', params: { id } }} />;
+  }
 
   if (!word) {
     return (
@@ -85,6 +91,8 @@ function WordDetail({ word }: { word: Word }) {
 
   const [reporting, setReporting] = useState(false);
   const [reported, setReported] = useState(false);
+  /** This sheet's last "Öğrendim" or "Askıya al", for pressing the button again. */
+  const lastChange = useRef<StatusUndo | null>(null);
 
   const { row, now } = useLive((sql) => ({ row: getUserWord(sql, word.id), now: Date.now() }), [word.id]);
   const status = row?.status ?? 'new';
@@ -123,32 +131,57 @@ function WordDetail({ word }: { word: Word }) {
     showToast(next ? 'Kaydedildi' : 'Kaydedilenlerden çıkarıldı', { duration: 1800 });
   }
 
+  /**
+   * Pressing "Öğrendim" or "Askıya al" again right after takes back this
+   * sheet's own last change exactly, drill included, as the toast's "Geri al"
+   * does. On Android the sheet covers the toasts, so the button is the undo
+   * people actually reach. Anything older goes through "resume".
+   */
+  function takeBack(): boolean {
+    const undo = lastChange.current;
+    lastChange.current = null;
+    if (!undo) {
+      return false;
+    }
+    db.undoStatus(undo);
+    return true;
+  }
+
+  function change(action: 'learned' | 'suspend', text: string) {
+    const undo = db.setStatus(word.id, action);
+    lastChange.current = undo;
+    showToast(text, {
+      actionLabel: 'Geri al',
+      duration: 4000,
+      onAction: () => {
+        if (lastChange.current === undo) {
+          lastChange.current = null;
+        }
+        db.undoStatus(undo);
+      },
+    });
+  }
+
   function toggleLearned() {
     if (status === 'learned') {
-      db.setStatus(word.id, 'resume');
+      if (!takeBack()) {
+        db.setStatus(word.id, 'resume');
+      }
       showToast('Tekrarlara geri alındı', { duration: 2400 });
       return;
     }
-    db.setStatus(word.id, 'learned');
-    showToast('Öğrenildi olarak işaretlendi', {
-      actionLabel: 'Geri al',
-      duration: 4000,
-      onAction: () => db.setStatus(word.id, 'resume'),
-    });
+    change('learned', 'Öğrenildi olarak işaretlendi');
   }
 
   function toggleSuspend() {
     if (status === 'suspended') {
-      db.setStatus(word.id, 'resume');
+      if (!takeBack()) {
+        db.setStatus(word.id, 'resume');
+      }
       showToast('Askıdan çıkarıldı; tekrarlarda yine çıkacak', { duration: 2400 });
       return;
     }
-    db.setStatus(word.id, 'suspend');
-    showToast('Askıya alındı; tekrarlarda çıkmayacak', {
-      actionLabel: 'Geri al',
-      duration: 4000,
-      onAction: () => db.setStatus(word.id, 'resume'),
-    });
+    change('suspend', 'Askıya alındı; tekrarlarda çıkmayacak');
   }
 
   function startReport() {

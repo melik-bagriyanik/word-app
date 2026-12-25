@@ -11,6 +11,7 @@ import {
   recentDays,
   shiftDay,
   startOfDay,
+  weekOf,
 } from '@/lib/date';
 
 // A zone with daylight saving time, so the 23- and 25-hour days are exercised
@@ -42,6 +43,15 @@ describe('day keys', () => {
   it('list the recent days oldest first, ending today', () => {
     assert.deepEqual(recentDays(3, '2026-03-09'), ['2026-03-07', '2026-03-08', '2026-03-09']);
     assert.equal(monthOf('2026-03-09'), '2026-03');
+  });
+
+  it('give the calendar week Monday to Sunday, whatever day it is', () => {
+    const week = ['2026-12-21', '2026-12-22', '2026-12-23', '2026-12-24', '2026-12-25', '2026-12-26', '2026-12-27'];
+    assert.deepEqual(weekOf('2026-12-24'), week, 'a Thursday sits fourth');
+    assert.deepEqual(weekOf('2026-12-21'), week, 'a Monday opens its week');
+    assert.deepEqual(weekOf('2026-12-27'), week, 'a Sunday closes it');
+    assert.deepEqual(weekOf('2027-01-01').slice(0, 1), ['2026-12-28'], 'across a year end');
+    assert.deepEqual(weekOf('2026-03-08').at(-1), '2026-03-08', 'and the 23-hour DST Sunday');
   });
 });
 

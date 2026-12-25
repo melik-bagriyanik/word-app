@@ -17,9 +17,9 @@ import { Screen } from '@/components/ui/Screen';
 import { Text } from '@/components/ui/Text';
 import { showToast } from '@/components/ui/Toast';
 import { WordCard } from '@/components/word/WordCard';
-import { getWordById } from '@/data/words';
+import { getWordById, isNotebookWord } from '@/data/words';
 import { db, useLive } from '@/db';
-import { dueWordIds, getUserWord, nextDueAt, type UndoToken } from '@/db/progress';
+import { dueWordIds, getUserWord, nextDueAt } from '@/db/progress';
 import { track } from '@/lib/analytics';
 import { formatDue } from '@/lib/format';
 import { speak, stopSpeaking } from '@/services/speech';
@@ -97,8 +97,18 @@ function useClose(): () => void {
 /** Where the current card is: waiting for the typed answer, or checked and waiting for a grade. */
 type Phase = { kind: 'ask' } | { kind: 'checked'; typed: string; check: AnswerCheck | null };
 
-/** The last grade, for "Geri al": the sitting as it was, and the database's own undo. */
-type LastGrade = { text: string; session: Session; tally: ReviewTally; phase: Phase; token: UndoToken };
+/**
+ * The last grade or "Bir daha sorma", for "Geri al": the sitting as it was,
+ * and the database's own undo for what was written.
+ */
+type LastGrade = {
+  text: string;
+  session: Session;
+  tally: ReviewTally;
+  retired: number;
+  phase: Phase;
+  undo: () => void;
+};
 
 function ReviewRun({
   initial,
@@ -114,6 +124,8 @@ function ReviewRun({
   const [phase, setPhase] = useState<Phase>({ kind: 'ask' });
   const [tally, setTally] = useState<ReviewTally>(EMPTY_TALLY);
   const [last, setLast] = useState<LastGrade | null>(null);
+  /** Words set aside with "Bir daha sorma" this sitting, for the summary. */
+  const [retired, setRetired] = useState(0);
   // When the current card came up: hesitation is a difficulty signal (review_events.elapsed_ms).
   const shownAt = useRef(0);
   const completionTracked = useRef(false);
@@ -216,27 +228,61 @@ function ReviewRun({
           : `“${name}” · sonraki tekrar ${what.label}`,
       session,
       tally,
+      retired,
       phase,
-      token: result.undo,
+      undo: () => db.undo(result.undo),
     });
     setSession(next);
     setTally(nextTally);
     setPhase({ kind: 'ask' });
+    onAdvanced(next, nextTally);
+  }
 
-    if (isFinished(next)) {
-      if (haptics) {
-        void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-      }
-      if (!completionTracked.current) {
-        completionTracked.current = true;
-        const { retained, forgotten } = summarize(nextTally);
-        track('review_completed', {
-          words: nextTally.length,
-          retained: retained.length,
-          forgotten: forgotten.length,
-          requested,
-        });
-      }
+  /**
+   * "Bir daha sorma": the word is marked learned, as "Öğrendim" on its page
+   * does, and leaves every review. Not a grade, so it adds nothing to the
+   * tally; "Geri al" puts the word back with its schedule, drill and all.
+   */
+  function retire() {
+    if (!card) {
+      return;
+    }
+    Keyboard.dismiss();
+    stopSpeaking();
+    const undo = db.setStatus(card.wordId, 'learned');
+    track('word_retired', { wordId: card.wordId, from: 'review', checked: phase.kind === 'checked' });
+    const next = advance(session);
+    const name = getWordById(card.wordId)?.word ?? '';
+    setLast({
+      text: `“${name}” öğrenildi, bir daha sorulmayacak`,
+      session,
+      tally,
+      retired,
+      phase,
+      undo: () => db.undoStatus(undo),
+    });
+    setSession(next);
+    setRetired(retired + 1);
+    setPhase({ kind: 'ask' });
+    onAdvanced(next, tally);
+  }
+
+  function onAdvanced(next: Session, nextTally: ReviewTally) {
+    if (!isFinished(next)) {
+      return;
+    }
+    if (haptics) {
+      void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+    }
+    if (!completionTracked.current) {
+      completionTracked.current = true;
+      const { retained, forgotten } = summarize(nextTally);
+      track('review_completed', {
+        words: nextTally.length,
+        retained: retained.length,
+        forgotten: forgotten.length,
+        requested,
+      });
     }
   }
 
@@ -245,9 +291,10 @@ function ReviewRun({
       return;
     }
     Keyboard.dismiss();
-    db.undo(last.token);
+    last.undo();
     setSession(last.session);
     setTally(last.tally);
+    setRetired(last.retired);
     // They had checked it already: straight back to the verdict and the grades.
     setPhase(last.phase);
     setLast(null);
@@ -269,6 +316,7 @@ function ReviewRun({
           {last ? <AnswerStatus status={status} /> : null}
           <ReviewSummary
             tally={tally}
+            retired={retired}
             onDone={onClose}
             onStory={(wordIds) =>
               // Back to the tabs and into the story generator: a push from this
@@ -288,6 +336,7 @@ function ReviewRun({
                   wordId={word.id}
                   hideAnswer={phase.kind === 'ask'}
                   showTranslation={showTranslations}
+                  onRetire={retire}
                 />
               </Animated.View>
             ) : null}
@@ -350,10 +399,12 @@ function ReviewCard({
   wordId,
   hideAnswer,
   showTranslation,
+  onRetire,
 }: {
   wordId: string;
   hideAnswer: boolean;
   showTranslation: boolean;
+  onRetire: () => void;
 }) {
   const word = getWordById(wordId);
   const saved = useLive((sql) => getUserWord(sql, wordId)?.isSaved ?? false, [wordId]);
@@ -364,13 +415,19 @@ function ReviewCard({
     <WordCard
       word={word}
       saved={saved}
-      onToggleSave={() => {
-        db.setSaved(wordId, !saved);
-        track('word_saved', { wordId, saved: !saved, from: 'review' });
-        showToast(saved ? 'Kaydedilenlerden çıkarıldı' : 'Kaydedildi', { duration: 1800 });
-      }}
+      // A notebook word is already the learner's own list; it has no "Kaydet".
+      onToggleSave={
+        isNotebookWord(word)
+          ? undefined
+          : () => {
+              db.setSaved(wordId, !saved);
+              track('word_saved', { wordId, saved: !saved, from: 'review' });
+              showToast(saved ? 'Kaydedilenlerden çıkarıldı' : 'Kaydedildi', { duration: 1800 });
+            }
+      }
       hideAnswer={hideAnswer}
       showTranslation={showTranslation}
+      onRetire={onRetire}
     />
   );
 }

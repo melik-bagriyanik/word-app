@@ -100,6 +100,23 @@ export const MIGRATIONS: readonly string[] = [
   UPDATE user_words SET drill = 'unknown', drill_step = 0
    WHERE last_grade = 0 AND status = 'learning' AND interval_days = 0;
   `,
+
+  /* 3 — "Kelime defterim": words the learner met somewhere and wrote down (src/db/notebook.ts) */ `
+  -- The schedule of each entry is an ordinary user_words row under the same
+  -- id ('my-…'), so the reviews, the drills and the statistics treat it like
+  -- any other word. The notebook stays on this device: src/sync/local.ts
+  -- leaves these rows out of the push.
+  CREATE TABLE notebook (
+    id         TEXT PRIMARY KEY NOT NULL,
+    word       TEXT NOT NULL,
+    meaning_tr TEXT NOT NULL,
+    note       TEXT,
+    example    TEXT,
+    created_at INTEGER NOT NULL,
+    updated_at INTEGER NOT NULL
+  );
+  CREATE INDEX notebook_created ON notebook (created_at);
+  `,
 ];
 
 export function schemaVersion(sql: Sql): number {
